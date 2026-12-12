@@ -1,102 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f46b35">
-  <title>DROPi — Le commerce sans frontières</title>
+  <meta name="theme-color" content="#f46b3f">
+  <title>DROPI — Le commerce sans frontières</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #fff7f1;
-      color: #252525;
+    :root{
+      --orange:#f46b3f;--coral:#ff8a65;--ink:#20242b;--muted:#727781;
+      --cream:#fff8f3;--white:#fff;--line:#f0e7e1;--green:#16845b;
+      --shadow:0 10px 30px rgba(72,42,26,.08);
     }
-    header {
-      background: linear-gradient(120deg, #f46b35, #f28b52);
-      color: white;
-      padding: 24px 18px;
-      border-radius: 0 0 25px 25px;
-    }
-    .logo { font-size: 30px; font-weight: 800; }
-    header p { line-height: 1.5; }
-    main { padding: 20px 16px; }
-    .search {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #eee;
-      border-radius: 14px;
-      font-size: 16px;
-    }
-    h2 { margin-top: 28px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .card {
-      background: white;
-      border-radius: 16px;
-      padding: 18px 12px;
-      box-shadow: 0 3px 12px #0000000d;
-    }
-    .emoji { font-size: 30px; }
-    .card h3 { font-size: 16px; }
-    .card p { color: #666; font-size: 13px; }
-    .notice {
-      background: #fff0e7;
-      padding: 16px;
-      border-radius: 15px;
-      margin-top: 22px;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
-      font-size: 12px;
-    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .topbar{background:linear-gradient(120deg,var(--orange),var(--coral));color:#fff;padding:18px 18px 25px;border-radius:0 0 28px 28px}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
+    .brand{font-size:27px;font-weight:900;letter-spacing:-1.2px}
+    .brand span{color:#ffe6d9}
+    .top-actions{display:flex;gap:8px}
+    .round-btn{width:40px;height:40px;border:1px solid #ffffff55;background:#ffffff20;color:#fff;border-radius:14px;font-size:18px}
+    .hero{max-width:1100px;margin:24px auto 0;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff0e8}
+    h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:9px 0 12px}
+    .hero p{margin:0;color:#fff4ee;line-height:1.55;max-width:490px}
+    .hero-art{min-height:170px;border-radius:24px;background:linear-gradient(135deg,#ffd6c3,#fff0e7);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff8; width:150px;height:150px;right:-30px;top:-55px}
+    .hero-art:after{width:95px;height:95px;left:-20px;bottom:-35px}
+    .parcel{position:relative;z-index:1;font-size:82px;filter:drop-shadow(0 12px 10px #9d543b30)}
+    .main{max-width:1100px;margin:auto;padding:20px 16px 105px}
+    .search-wrap{display:flex;gap:9px;margin-top:-1px}
+    .search{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px;outline:none;box-shadow:var(--shadow)}
+    .search:focus{border-color:var(--orange)}
+    .search-btn{border:0;border-radius:15px;background:var(--ink);color:#fff;padding:0 17px;font-weight:700}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}
+    h2{font-size:22px;letter-spacing:-.5px;margin:0}
+    .sub{color:var(--muted);font-size:13px;margin:5px 0 0}
+    .text-btn{border:0;background:transparent;color:var(--orange);font-weight:800;padding:8px 0}
+    .chips{display:flex;gap:8px;overflow:auto;padding:2px 0 7px;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;color:#555;font-size:13px;font-weight:700}
+    .chip.active{background:#fff0e9;border-color:#ffc4ad;color:#c84c28}
+    .spaces{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+    .space{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px 13px;box-shadow:var(--shadow);text-align:left;min-height:118px;color:var(--ink)}
+    .space .ico{font-size:27px;display:block;margin-bottom:9px}
+    .space b{display:block;font-size:14px}
+    .space small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.35}
+    .promo{margin-top:24px;border-radius:22px;padding:18px;background:linear-gradient(110deg,#fff0e8,#ffe1d3);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .promo strong{font-size:17px}
+    .promo p{margin:5px 0 0;color:#76594d;font-size:13px;line-height:1.4}
+    .promo .shield{font-size:42px}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .product{overflow:hidden;border:1px solid var(--line);background:#fff;border-radius:18px;box-shadow:var(--shadow)}
+    .product img{display:block;width:100%;height:145px;object-fit:cover;background:#f2e8e2}
+    .product-info{padding:11px}
+    .product-title{font-size:14px;font-weight:800;margin:0 0 5px}
+    .product-meta{font-size:12px;color:var(--muted)}
+    .price{font-size:15px;font-weight:900;color:#c94d2a;margin-top:9px}
+    .product button{width:100%;border:0;background:#fff0e9;color:#c94d2a;border-radius:10px;padding:9px;margin-top:9px;font-weight:800;font-size:12px}
+    .trust{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;display:flex;gap:13px;align-items:center}
+    .trust-icon{font-size:30px}
+    .trust p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+    .footer-note{text-align:center;color:#92949a;font-size:11px;margin:22px 0 0}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+    .nav-item{border:0;background:transparent;color:#7b7e86;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}
+    .nav-item span{font-size:20px}
+    .nav-item.active{color:var(--orange)}
+    .toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#252932;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);display:none;z-index:10;max-width:90%;text-align:center}
+    .empty{display:none;color:var(--muted);padding:18px;text-align:center;background:#fff;border-radius:14px}
+    @media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{min-height:115px}.parcel{font-size:62px}.spaces{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.product img{height:135px}}
+    @media(min-width:701px){.topbar{padding-left:28px;padding-right:28px}.main{padding-left:28px;padding-right:28px}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">DROPi</div>
-    <p>Le commerce sans frontières,<br>la livraison en confiance.</p>
+  <header class="topbar">
+    <div class="topline">
+      <div class="brand">DRO<span>PI</span></div>
+      <div class="top-actions">
+        <button class="round-btn" aria-label="Notifications" onclick="notify('Les notifications seront disponibles dans une prochaine version.')">♧</button>
+        <button class="round-btn" aria-label="Compte" onclick="notify('La création de compte sera activée avec le backend.')">♙</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Marketplace • Côte d’Ivoire</div>
+        <h1>Le commerce sans frontières, la livraison en confiance.</h1>
+        <p>Découvrez des boutiques, explorez des produits et préparez vos achats dans un espace pensé pour des échanges plus sûrs.</p>
+      </div>
+      <div class="hero-art" aria-label="Colis prêt à être livré"><div class="parcel">📦</div></div>
+    </div>
   </header>
-  <main>
-    <input class="search" type="search"
-      placeholder="Rechercher un produit ou une boutique...">
-    <h2>Bienvenue sur DROPi</h2>
-    <p>Découvrez, achetez et recevez vos produits en toute confiance.</p>
-    <h2>Nos espaces</h2>
-    <div class="cards">
-      <div class="card">
-        <div class="emoji">🛍️</div>
-        <h3>Dropi Market</h3>
-        <p>Découvrez les produits.</p>
-      </div>
-      <div class="card">
-        <div class="emoji">🏪</div>
-        <h3>Dropi Business</h3>
-        <p>Créez votre boutique.</p>
-      </div>
-      <div class="card">
-        <div class="emoji">🚚</div>
-        <h3>Dropi Delivery</h3>
-        <p>Suivez vos livraisons.</p>
-      </div>
-      <div class="card">
-        <div class="emoji">🛡️</div>
-        <h3>Dropi Protection</h3>
-        <p>Des transactions mieux protégées.</p>
-      </div>
+
+  <main class="main">
+    <div class="search-wrap">
+      <input id="search" class="search" type="search" placeholder="Rechercher un produit ou une boutique…" aria-label="Rechercher">
+      <button class="search-btn" onclick="filterProducts()">Chercher</button>
     </div>
-    <div class="notice">
-      <strong>Une livraison en confiance.</strong>
-      <p>DROPi prépare une expérience de commerce et de livraison sécurisée, en commençant par la Côte d’Ivoire.</p>
+
+    <div class="section-head">
+      <div><h2>Explorez DROPI</h2><p class="sub">Les espaces essentiels de la plateforme</p></div>
     </div>
+    <section class="spaces">
+      <button class="space" onclick="notify('Dropi Market : le catalogue et les commandes seront activés progressivement.')"><span class="ico">🛍️</span><b>Dropi Market</b><small>Découvrez les produits.</small></button>
+      <button class="space" onclick="notify('Dropi Business : l’ouverture de boutique sera disponible prochainement.')"><span class="ico">🏬</span><b>Dropi Business</b><small>Créez votre boutique.</small></button>
+      <button class="space" onclick="notify('Dropi Delivery : le suivi réel nécessite le service de livraison.')"><span class="ico">🚚</span><b>Dropi Delivery</b><small>Suivez vos livraisons.</small></button>
+      <button class="space" onclick="notify('Dropi Protection : les paiements sécurisés ne sont pas encore activés.')"><span class="ico">🛡️</span><b>Dropi Protection</b><small>Des transactions mieux protégées.</small></button>
+    </section>
+
+    <section class="promo">
+      <div><strong>Une livraison en confiance.</strong><p>Les preuves de remise, le QR de réception et la protection des paiements font partie de la vision Dropi.</p></div>
+      <div class="shield">🔐</div>
+    </section>
+
+    <div class="section-head">
+      <div><h2>À découvrir</h2><p class="sub">Exemples visuels pour la maquette</p></div>
+      <button class="text-btn" onclick="resetFilters()">Tout voir</button>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all">Tout</button>
+      <button class="chip" data-cat="mode">Mode</button>
+      <button class="chip" data-cat="tech">Technologie</button>
+      <button class="chip" data-cat="maison">Maison</button>
+      <button class="chip" data-cat="beaute">Beauté</button>
+    </div>
+    <section class="products" id="products">
+      <article class="product" data-cat="mode" data-name="sac élégant mode">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" alt="Sac élégant" loading="lazy">
+        <div class="product-info"><p class="product-title">Sac élégant</p><div class="product-meta">Mode • Exemple</div><div class="price">Prix à confirmer</div><button onclick="notify('Exemple de produit : les achats ne sont pas encore activés.')">Voir le produit</button></div>
+      </article>
+      <article class="product" data-cat="tech" data-name="casque audio technologie">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Casque audio" loading="lazy">
+        <div class="product-info"><p class="product-title">Casque audio</p><div class="product-meta">Technologie • Exemple</div><div class="price">Prix à confirmer</div><button onclick="notify('Exemple de produit : les achats ne sont pas encore activés.')">Voir le produit</button></div>
+      </article>
+      <article class="product" data-cat="maison" data-name="décoration maison">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Décoration intérieure" loading="lazy">
+        <div class="product-info"><p class="product-title">Décoration maison</p><div class="product-meta">Maison • Exemple</div><div class="price">Prix à confirmer</div><button onclick="notify('Exemple de produit : les achats ne sont pas encore activés.')">Voir le produit</button></div>
+      </article>
+      <article class="product" data-cat="beaute" data-name="soin beauté">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" alt="Produits de soin" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80'">
+        <div class="product-info"><p class="product-title">Soin & beauté</p><div class="product-meta">Beauté • Exemple</div><div class="price">Prix à confirmer</div><button onclick="notify('Exemple de produit : les achats ne sont pas encore activés.')">Voir le produit</button></div>
+      </article>
+    </section>
+    <div class="empty" id="empty">Aucun exemple ne correspond à cette recherche.</div>
+
+    <section class="trust">
+      <div class="trust-icon">🤝</div>
+      <div><strong>La confiance au cœur de chaque échange</strong><p>Cette version est une maquette publique. Les comptes, paiements, QR sécurisés, commandes et livraisons réelles nécessiteront un backend et des services vérifiés.</p></div>
+    </section>
+    <p class="footer-note">DROPI © 2026 — Prototype de présentation</p>
   </main>
-  <footer>DROPi © 2026 — Version prototype</footer>
+
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <button class="nav-item active" onclick="setNav(this,'Accueil')"><span>⌂</span>Accueil</button>
+    <button class="nav-item" onclick="setNav(this,'Explorer')"><span>⌕</span>Explorer</button>
+    <button class="nav-item" onclick="setNav(this,'Favoris')"><span>♡</span>Favoris</button>
+    <button class="nav-item" onclick="setNav(this,'Compte')"><span>♙</span>Compte</button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const search = document.getElementById('search');
+    const productCards = [...document.querySelectorAll('.product')];
+    let activeCategory = 'all';
+    function notify(message){
+      const toast=document.getElementById('toast');
+      toast.textContent=message;toast.style.display='block';
+      clearTimeout(window.dropiToastTimer);
+      window.dropiToastTimer=setTimeout(()=>toast.style.display='none',2800);
+    }
+    function filterProducts(){
+      const term=search.value.trim().toLowerCase();let shown=0;
+      productCards.forEach(card=>{
+        const matchesCategory=activeCategory==='all'||card.dataset.cat===activeCategory;
+        const matchesText=!term||(card.dataset.name+' '+card.innerText).toLowerCase().includes(term);
+        card.style.display=matchesCategory&&matchesText?'':'none';
+        if(matchesCategory&&matchesText)shown++;
+      });
+      document.getElementById('empty').style.display=shown?'none':'block';
+    }
+    search.addEventListener('input',filterProducts);
+    document.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');activeCategory=chip.dataset.cat;filterProducts();
+    }));
+    function resetFilters(){
+      activeCategory='all';search.value='';
+      document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.cat==='all'));
+      filterProducts();
+    }
+    function setNav(button,label){
+      document.querySelectorAll('.nav-item').forEach(item=>item.classList.remove('active'));
+      button.classList.add('active');
+      if(label!=='Accueil')notify(label+' : cette rubrique sera développée dans une prochaine version.');
+      else window.scrollTo({top:0,behavior:'smooth'});
+    }
+  </script>
 </body>
 </html>
