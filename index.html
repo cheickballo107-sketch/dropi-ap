@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>Dropi — Le commerce sans frontières, la livraison en confiance</title>
 <meta name="description" content="Découvrez des produits, des boutiques et une livraison suivie avec Dropi.">
+
 <style>
 :root{
   --ink:#17191c;--muted:#777b80;--line:#eceef0;--paper:#fff;
@@ -38,9 +40,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .hero h1{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-2.5px;margin:17px 0 14px;max-width:520px}
 .hero p{color:#e1e1e1;line-height:1.65;max-width:410px;font-size:15px;margin:0 0 25px}
 .hero .primary-btn{background:white;color:#17191c;padding:15px 22px}
-.hero-photo{min-height:370px;background:
-linear-gradient(90deg,#222 0%,rgba(34,34,34,.05) 38%),
-url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=85') center 43%/cover}
+.hero-photo{min-height:370px;background:linear-gradient(90deg,#222 0%,rgba(34,34,34,.05) 38%),url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=85') center 43%/cover}
 .hero-tag{position:absolute;right:28px;bottom:25px;background:rgba(255,255,255,.93);color:var(--ink);padding:12px 16px;border-radius:13px;font-size:12px;font-weight:700;box-shadow:var(--shadow)}
 .trust-row{display:flex;gap:26px;flex-wrap:wrap;padding:18px 2px 5px;color:#555b60;font-size:12px}
 .trust-row span{display:flex;align-items:center;gap:8px}
@@ -84,27 +84,63 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--muted);
 .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .bottom-nav{display:none}
 .empty{display:none;padding:24px;text-align:center;color:var(--muted);font-size:13px}
+
+/* CONNEXION DROPI */
+.login-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:18px}
+.login-overlay.open{display:flex}
+.login-box{background:white;border-radius:22px;padding:26px;width:100%;max-width:420px;box-shadow:0 20px 60px #0004;max-height:90vh;overflow-y:auto}
+.login-box h2{margin:14px 0 8px}
+.login-box p{font-size:13px;color:var(--muted);line-height:1.5}
+.login-box label{display:block;font-size:12px;font-weight:700;margin:16px 0 6px}
+.login-box input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;outline:0;background:white;color:var(--ink)}
+.login-box input:focus{border-color:var(--orange)}
+.login-submit{width:100%;margin-top:20px;padding:14px;background:var(--ink);color:white;border:0;border-radius:11px;font-weight:700}
+.login-submit:disabled{opacity:.6;cursor:wait}
+.login-close{float:right;border:0;background:#f1f1f1;border-radius:50%;width:34px;height:34px}
+.login-message{font-size:12px!important;margin-top:13px;min-height:18px}
+.account-status{font-size:12px;color:var(--green);font-weight:700;margin-top:10px}
+
 @media(max-width:850px){
- .shell{padding:0 16px}.header-inner{height:66px;gap:12px}.location,.header-actions .desktop{display:none}
- .brand{font-size:24px}.search{height:42px;padding:0 12px}.header-actions{gap:6px}
- .hero{padding-top:18px}.hero-card{grid-template-columns:1fr;min-height:490px}
- .hero-copy{min-height:270px;padding:28px}.hero-photo{position:absolute;inset:0;opacity:.48;min-height:0;background-image:linear-gradient(90deg,rgba(20,20,20,.95),rgba(20,20,20,.15)),url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85')}
- .hero-tag{right:16px;bottom:15px}.trust-row{gap:12px 18px}
- .category-grid{grid-template-columns:repeat(3,1fr);gap:9px}.category{min-height:82px;padding:14px 11px}
- .products{grid-template-columns:repeat(2,1fr);gap:11px}.product-photo{height:190px}
- .seller-band{grid-template-columns:1fr}.seller-copy{padding:26px}.seller-image{min-height:190px}
- .delivery{grid-template-columns:1fr;padding:22px}.delivery-image{height:180px}
+ .shell{padding:0 16px}
+ .header-inner{height:66px;gap:12px}
+ .location,.header-actions .desktop{display:none}
+ .brand{font-size:24px}
+ .search{height:42px;padding:0 12px}
+ .header-actions{gap:6px}
+ .hero{padding-top:18px}
+ .hero-card{grid-template-columns:1fr;min-height:490px}
+ .hero-copy{min-height:270px;padding:28px}
+ .hero-photo{position:absolute;inset:0;opacity:.48;min-height:0;background-image:linear-gradient(90deg,rgba(20,20,20,.95),rgba(20,20,20,.15)),url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85')}
+ .hero-tag{right:16px;bottom:15px}
+ .trust-row{gap:12px 18px}
+ .category-grid{grid-template-columns:repeat(3,1fr);gap:9px}
+ .category{min-height:82px;padding:14px 11px}
+ .products{grid-template-columns:repeat(2,1fr);gap:11px}
+ .product-photo{height:190px}
+ .seller-band{grid-template-columns:1fr}
+ .seller-copy{padding:26px}
+ .seller-image{min-height:190px}
+ .delivery{grid-template-columns:1fr;padding:22px}
+ .delivery-image{height:180px}
  h2{font-size:22px}
  .bottom-nav{display:flex;position:fixed;z-index:30;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);height:68px;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
- .bottom-nav a{font-size:10px;color:#656a70;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+ .bottom-nav a,.bottom-nav button{font-size:10px;color:#656a70;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;background:none;border:0}
  .bottom-nav b{font-size:18px;font-weight:500;color:#222}
  footer{padding-bottom:90px}
 }
-@media(max-width:380px){.product-photo{height:160px}.search{max-width:150px}.header-inner{gap:8px}}
+@media(max-width:380px){
+ .product-photo{height:160px}
+ .search{max-width:150px}
+ .header-inner{gap:8px}
+}
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 <div class="topline"></div>
+
 <header>
  <div class="shell header-inner">
   <a class="brand" href="#" aria-label="Dropi accueil">drop<span>i</span></a>
@@ -115,11 +151,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--muted);
   </label>
   <div class="header-actions">
    <button class="icon-btn desktop" aria-label="Favoris">♡</button>
-   <button class="icon-btn" aria-label="Panier">⌑</button>
-   <button class="primary-btn desktop" onclick="notify('La création de compte sera bientôt disponible.')">Se connecter</button>
+   <button class="icon-btn" aria-label="Panier" onclick="notify('Le panier sera connecté lors de la prochaine étape.')">⌑</button>
+   <button class="primary-btn desktop" id="loginButton" onclick="openLogin()">Se connecter</button>
   </div>
  </div>
 </header>
+
 <main class="shell">
  <section class="hero">
   <div class="hero-card">
@@ -140,7 +177,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--muted);
  </section>
 
  <section class="section">
-  <div class="section-head"><div><div class="kicker">Explorer</div><h2>Des univers à découvrir</h2><p class="sub">Trouvez ce qui vous correspond.</p></div><a class="text-link" href="#decouvrir">Tout explorer →</a></div>
+  <div class="section-head">
+   <div>
+    <div class="kicker">Explorer</div>
+    <h2>Des univers à découvrir</h2>
+    <p class="sub">Trouvez ce qui vous correspond.</p>
+   </div>
+   <a class="text-link" href="#decouvrir">Tout explorer →</a>
+  </div>
   <div class="category-grid">
    <a class="category" href="#decouvrir" data-filter="Mode"><strong>Mode</strong><small>Vêtements & accessoires</small></a>
    <a class="category" href="#decouvrir" data-filter="Technologie"><strong>Technologie</strong><small>Électronique & mobile</small></a>
@@ -152,23 +196,58 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--muted);
  </section>
 
  <section class="section" id="decouvrir">
-  <div class="section-head"><div><div class="kicker">Sélection visuelle</div><h2>À découvrir maintenant</h2><p class="sub">Exemples photographiques pour la maquette — les vendeurs publieront leurs propres produits.</p></div><a class="text-link" href="#decouvrir">Voir la sélection →</a></div>
+  <div class="section-head">
+   <div>
+    <div class="kicker">Sélection visuelle</div>
+    <h2>À découvrir maintenant</h2>
+    <p class="sub">Exemples photographiques pour la maquette — les vendeurs publieront leurs propres produits.</p>
+   </div>
+   <a class="text-link" href="#decouvrir">Voir la sélection →</a>
+  </div>
   <div class="products" id="products">
    <article class="product" data-name="sac cuir femme mode">
-    <div class="product-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85" alt="Sac à main en cuir photographié en studio"><button class="save" aria-label="Ajouter aux favoris">♡</button></div>
-    <div class="product-info"><div class="product-meta">MODE · ACCESSOIRES</div><div class="product-name">Sac à main en cuir</div><div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div></div>
+    <div class="product-photo">
+     <img loading="lazy" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85" alt="Sac à main en cuir photographié en studio">
+     <button class="save" aria-label="Ajouter aux favoris">♡</button>
+    </div>
+    <div class="product-info">
+     <div class="product-meta">MODE · ACCESSOIRES</div>
+     <div class="product-name">Sac à main en cuir</div>
+     <div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div>
+    </div>
    </article>
    <article class="product" data-name="chaussures sneakers mode">
-    <div class="product-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" alt="Chaussures présentées en photographie produit"><button class="save" aria-label="Ajouter aux favoris">♡</button></div>
-    <div class="product-info"><div class="product-meta">MODE · CHAUSSURES</div><div class="product-name">Sneakers contemporaines</div><div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div></div>
+    <div class="product-photo">
+     <img loading="lazy" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" alt="Chaussures présentées en photographie produit">
+     <button class="save" aria-label="Ajouter aux favoris">♡</button>
+    </div>
+    <div class="product-info">
+     <div class="product-meta">MODE · CHAUSSURES</div>
+     <div class="product-name">Sneakers contemporaines</div>
+     <div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div>
+    </div>
    </article>
    <article class="product" data-name="casque audio technologie">
-    <div class="product-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1505787140699-9e5f4f5d5c6b?auto=format&fit=crop&w=700&q=85" alt="Casque audio sur fond neutre"><button class="save" aria-label="Ajouter aux favoris">♡</button></div>
-    <div class="product-info"><div class="product-meta">TECHNOLOGIE · AUDIO</div><div class="product-name">Casque audio sans fil</div><div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div></div>
+    <div class="product-photo">
+     <img loading="lazy" src="https://images.unsplash.com/photo-1505787140699-9e5f4f5d5c6b?auto=format&fit=crop&w=700&q=85" alt="Casque audio sur fond neutre">
+     <button class="save" aria-label="Ajouter aux favoris">♡</button>
+    </div>
+    <div class="product-info">
+     <div class="product-meta">TECHNOLOGIE · AUDIO</div>
+     <div class="product-name">Casque audio sans fil</div>
+     <div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div>
+    </div>
    </article>
    <article class="product" data-name="décoration maison vase">
-    <div class="product-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=85" alt="Objet de décoration intérieure"><button class="save" aria-label="Ajouter aux favoris">♡</button></div>
-    <div class="product-info"><div class="product-meta">MAISON · DÉCORATION</div><div class="product-name">Décoration pour la maison</div><div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div></div>
+    <div class="product-photo">
+     <img loading="lazy" src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=85" alt="Objet de décoration intérieure">
+     <button class="save" aria-label="Ajouter aux favoris">♡</button>
+    </div>
+    <div class="product-info">
+     <div class="product-meta">MAISON · DÉCORATION</div>
+     <div class="product-name">Décoration pour la maison</div>
+     <div class="price-row"><span class="price">Prix vendeur</span><button class="add" aria-label="Ajouter au panier">+</button></div>
+    </div>
    </article>
   </div>
   <div class="empty" id="empty">Aucun produit ne correspond à votre recherche.</div>
@@ -176,52 +255,306 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--muted);
 
  <section class="section">
   <div class="seller-band">
-   <div class="seller-copy"><div class="kicker">Dropi Business</div><h2>Votre boutique mérite une belle vitrine.</h2><p>Présentez vos produits avec vos propres photos, partagez votre boutique et développez votre activité auprès de nouveaux clients.</p><button class="dark-btn" onclick="notify('L’espace vendeur sera activé dans une prochaine étape.')">Découvrir l’espace vendeur →</button></div>
+   <div class="seller-copy">
+    <div class="kicker">Dropi Business</div>
+    <h2>Votre boutique mérite une belle vitrine.</h2>
+    <p>Présentez vos produits avec vos propres photos, partagez votre boutique et développez votre activité auprès de nouveaux clients.</p>
+    <button class="dark-btn" onclick="notify('L’espace vendeur sera activé dans une prochaine étape.')">Découvrir l’espace vendeur →</button>
+   </div>
    <div class="seller-image" role="img" aria-label="Vendeur préparant une commande"></div>
   </div>
  </section>
 
  <section class="section">
   <div class="delivery">
-   <div><div class="kicker">Dropi Delivery & Protection</div><h2>Une livraison suivie. Une réception confirmée.</h2><p>Dropi met l’accent sur la traçabilité de la commande, les preuves de remise et la confirmation de réception par QR code. Les paiements et les validations seront connectés aux services sécurisés lors de la mise en place du backend.</p><a class="text-link" href="#footer">Comprendre la vision Dropi →</a></div>
+   <div>
+    <div class="kicker">Dropi Delivery & Protection</div>
+    <h2>Une livraison suivie. Une réception confirmée.</h2>
+    <p>Dropi met l’accent sur la traçabilité de la commande, les preuves de remise et la confirmation de réception par QR code. Les paiements et les validations seront connectés aux services sécurisés lors de la mise en place du backend.</p>
+    <a class="text-link" href="#footer">Comprendre la vision Dropi →</a>
+   </div>
    <div class="delivery-image" role="img" aria-label="Colis prêt pour expédition"></div>
   </div>
  </section>
 </main>
-<footer id="footer"><div class="shell footer-inner"><div><div class="brand">drop<span>i</span></div><p>Le commerce sans frontières, la livraison en confiance.</p></div><div>© 2026 Dropi · Maquette de présentation</div></div></footer>
+
+<footer id="footer">
+ <div class="shell footer-inner">
+  <div>
+   <div class="brand">drop<span>i</span></div>
+   <p>Le commerce sans frontières, la livraison en confiance.</p>
+  </div>
+  <div>© 2026 Dropi · Maquette de présentation</div>
+ </div>
+</footer>
+
 <nav class="bottom-nav" aria-label="Navigation principale">
- <a href="#"><b>⌂</b>Accueil</a><a href="#decouvrir"><b>⌕</b>Explorer</a><a href="#decouvrir"><b>♡</b>Favoris</a><a href="#"><b>◯</b>Compte</a>
+ <a href="#"><b>⌂</b>Accueil</a>
+ <a href="#decouvrir"><b>⌕</b>Explorer</a>
+ <a href="#decouvrir"><b>♡</b>Favoris</a>
+ <button onclick="openLogin()"><b>◯</b>Compte</button>
 </nav>
+
+<!-- FENÊTRE DE CONNEXION -->
+<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+ <div class="login-box">
+  <button class="login-close" onclick="closeLogin()" aria-label="Fermer">✕</button>
+  <div class="brand">drop<span>i</span></div>
+  <h2 id="loginTitle">Connexion acheteur</h2>
+  <p>Connectez-vous avec les identifiants de votre compte DROPI existant.</p>
+  <form id="loginForm">
+   <label for="loginEmail">Adresse e-mail</label>
+   <input id="loginEmail" type="email" autocomplete="username" required placeholder="Votre adresse e-mail">
+   <label for="loginPassword">Mot de passe</label>
+   <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Votre mot de passe">
+   <button class="login-submit" id="loginSubmit" type="submit">Se connecter</button>
+   <p class="login-message" id="loginMessage" aria-live="polite"></p>
+  </form>
+  <div id="accountStatus" class="account-status"></div>
+  <button id="logoutButton" class="login-submit" style="display:none;background:#777" onclick="logout()">Se déconnecter</button>
+ </div>
+</div>
+
 <script>
-const search=document.getElementById('search');
-const cards=[...document.querySelectorAll('.product')];
-const empty=document.getElementById('empty');
-function filterProducts(){
- const q=search.value.trim().toLocaleLowerCase('fr');
- let shown=0;
- cards.forEach(card=>{
-  const ok=card.dataset.name.toLocaleLowerCase('fr').includes(q);
-  card.style.display=ok?'':'none'; if(ok) shown++;
- });
- empty.style.display=shown?'none':'block';
+/* CONFIGURATION SUPABASE */
+const SUPABASE_URL = 'https://dvdxyxbysgdxuvupooow.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zrBjtHQ_uA1NUmYBRWo9_w_D2R0ExjR';
+
+const supabaseClient =
+  window.supabase && typeof window.supabase.createClient === 'function'
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
+
+/* RECHERCHE DES PRODUITS */
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.product')];
+const empty = document.getElementById('empty');
+
+function filterProducts() {
+  const q = search.value.trim().toLocaleLowerCase('fr');
+  let shown = 0;
+  cards.forEach(card => {
+    const ok = card.dataset.name.toLocaleLowerCase('fr').includes(q);
+    card.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  empty.style.display = shown ? 'none' : 'block';
 }
-search.addEventListener('input',filterProducts);
-document.querySelectorAll('[data-filter]').forEach(link=>{
- link.addEventListener('click',()=>{
-  search.value=link.dataset.filter.toLocaleLowerCase('fr');
-  filterProducts();
- });
+search.addEventListener('input', filterProducts);
+
+document.querySelectorAll('[data-filter]').forEach(link => {
+  link.addEventListener('click', () => {
+    search.value = link.dataset.filter.toLocaleLowerCase('fr');
+    filterProducts();
+  });
 });
-document.querySelectorAll('.save').forEach(btn=>btn.addEventListener('click',()=>{
- btn.textContent=btn.textContent==='♡'?'♥':'♡';
-}));
-document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>notify('Le panier sera connecté lors de la prochaine étape.')));
-function notify(message){
- let toast=document.getElementById('toast');
- if(!toast){toast=document.createElement('div');toast.id='toast';toast.style.cssText='position:fixed;z-index:50;bottom:85px;left:50%;transform:translateX(-50%);background:#17191c;color:white;padding:13px 18px;border-radius:12px;font-size:12px;box-shadow:0 8px 25px #0002;max-width:90%;text-align:center';document.body.appendChild(toast);}
- toast.textContent=message;toast.style.display='block';
- clearTimeout(window.dropiToast);window.dropiToast=setTimeout(()=>toast.style.display='none',2600);
+
+/* FAVORIS */
+document.querySelectorAll('.save').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+  });
+});
+
+/* PANIER */
+document.querySelectorAll('.add').forEach(btn => {
+  btn.addEventListener('click', () => {
+    notify('Le panier sera connecté lors de la prochaine étape.');
+  });
+});
+
+/* NOTIFICATIONS */
+function notify(message) {
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.style.cssText = 'position:fixed;z-index:150;bottom:85px;left:50%;transform:translateX(-50%);background:#17191c;color:white;padding:13px 18px;border-radius:12px;font-size:12px;box-shadow:0 8px 25px #0002;max-width:90%;text-align:center';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(window.dropiToast);
+  window.dropiToast = setTimeout(() => toast.style.display = 'none', 2600);
 }
+
+/* INTERFACE DE CONNEXION */
+const overlay = document.getElementById('loginOverlay');
+const loginForm = document.getElementById('loginForm');
+const loginMessage = document.getElementById('loginMessage');
+const loginSubmit = document.getElementById('loginSubmit');
+const accountStatus = document.getElementById('accountStatus');
+const logoutButton = document.getElementById('logoutButton');
+const loginButton = document.getElementById('loginButton');
+
+function openLogin() {
+  overlay.classList.add('open');
+  loginMessage.textContent = '';
+  if (!supabaseClient) {
+    loginMessage.style.color = '#c0392b';
+    loginMessage.textContent = 'Service de connexion indisponible. Rechargez la page.';
+    loginSubmit.disabled = true;
+  }
+}
+
+function closeLogin() {
+  overlay.classList.remove('open');
+}
+
+overlay.addEventListener('click', event => {
+  if (event.target === overlay) closeLogin();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeLogin();
+});
+
+/* AFFICHAGE DU COMPTE */
+function showConnectedAccount(user, profile) {
+  const name = profile.full_name || user.email || 'Acheteur';
+  accountStatus.textContent = 'Connecté : ' + name;
+  loginButton.textContent = 'Mon compte';
+  logoutButton.style.display = 'block';
+}
+
+/* CONNEXION ACHETEUR */
+loginForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!supabaseClient) {
+    loginMessage.style.color = '#c0392b';
+    loginMessage.textContent = 'Service Supabase indisponible. Rechargez la page.';
+    return;
+  }
+
+  loginSubmit.disabled = true;
+  loginSubmit.textContent = 'Connexion en cours…';
+  loginMessage.style.color = '#777b80';
+  loginMessage.textContent = '';
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  let authenticated = false;
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+    if (!data.user) throw new Error('Utilisateur non trouvé.');
+
+    authenticated = true;
+
+    const { data: profile, error: profileError } = await supabaseClient
+      .from('profiles')
+      .select('role, full_name')
+      .eq('id', data.user.id)
+      .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    if (!profile || profile.role !== 'buyer') {
+      throw new Error('Ce compte ne possède pas le rôle acheteur.');
+    }
+
+    showConnectedAccount(data.user, profile);
+    loginMessage.style.color = '#247b59';
+    loginMessage.textContent = 'Connexion acheteur réussie.';
+    loginForm.reset();
+    notify('Bienvenue sur DROPI !');
+    setTimeout(closeLogin, 1200);
+
+  } catch (error) {
+    if (authenticated) {
+      const { error: signOutError } = await supabaseClient.auth.signOut();
+      if (signOutError) {
+        loginMessage.textContent = 'Vérification du compte impossible. Fermez puis rechargez la page.';
+      }
+    }
+
+    accountStatus.textContent = '';
+    logoutButton.style.display = 'none';
+    loginButton.textContent = 'Se connecter';
+    loginMessage.style.color = '#c0392b';
+
+    if (!loginMessage.textContent) {
+      loginMessage.textContent = error.message || 'Connexion impossible. Vérifiez vos identifiants.';
+    }
+
+  } finally {
+    loginSubmit.disabled = false;
+    loginSubmit.textContent = 'Se connecter';
+  }
+});
+
+/* DÉCONNEXION */
+async function logout() {
+  if (!supabaseClient) {
+    notify('Service de connexion indisponible.');
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    notify('La déconnexion a échoué.');
+    return;
+  }
+
+  accountStatus.textContent = '';
+  logoutButton.style.display = 'none';
+  loginButton.textContent = 'Se connecter';
+  loginMessage.textContent = '';
+  closeLogin();
+  notify('Vous êtes déconnecté.');
+}
+
+/* RESTAURATION ET VÉRIFICATION DE SESSION */
+async function restoreSession() {
+  if (!supabaseClient) {
+    loginSubmit.disabled = true;
+    loginMessage.style.color = '#c0392b';
+    loginMessage.textContent = 'Service de connexion indisponible. Rechargez la page.';
+    return;
+  }
+
+  try {
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+    if (!session) return;
+
+    const { data: profile, error } = await supabaseClient
+      .from('profiles')
+      .select('role, full_name')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (error || !profile || profile.role !== 'buyer') {
+      await supabaseClient.auth.signOut();
+      accountStatus.textContent = '';
+      logoutButton.style.display = 'none';
+      loginButton.textContent = 'Se connecter';
+      return;
+    }
+
+    showConnectedAccount(session.user, profile);
+
+  } catch (error) {
+    accountStatus.textContent = '';
+    logoutButton.style.display = 'none';
+    loginButton.textContent = 'Se connecter';
+    console.error('Erreur de restauration de session :', error);
+  }
+}
+
+/* DÉMARRAGE */
+restoreSession();
 </script>
+
 </body>
 </html>
