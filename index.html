@@ -422,6 +422,26 @@ body{background-color:#f6f1e8;background-image:radial-gradient(ellipse at 8% 3%,
  #view-home .hero-pills span{font-size:9px;padding:6px 8px}
 }
 
+
+/* DROPI — cohérence des visuels et confort de lecture */
+.campaign-slide{background-position:center 42%;background-size:cover}
+.campaign-slide:before{background:linear-gradient(90deg,rgba(17,27,24,.88),rgba(17,27,24,.48) 48%,rgba(17,27,24,.12))}
+.tier-grid{gap:15px}
+.tier-card{background-position:center;background-size:cover;min-height:215px}
+.photo-chip img,.category img{background-color:#edf0f1}
+.photo-chip img{object-position:center}
+.discovery-card,.visual-tile,.value-card{background-position:center;background-size:cover}
+@media(max-width:820px){
+ .tier-grid{gap:10px}
+ .tier-card{min-height:175px;padding:12px}
+ .campaign-slide{background-position:58% center}
+ .campaign-copy{max-width:100%}
+ .photo-ribbon{margin:4px 0 12px}
+}
+@media(max-width:390px){
+ .tier-card{min-height:155px}
+}
+
 </style>
 </head>
 <body>
@@ -436,7 +456,7 @@ body{background-color:#f6f1e8;background-image:radial-gradient(ellipse at 8% 3%,
 </div>
 <section class="campaign-wrap" aria-label="Campagnes et inspirations DROPI">
  <div class="campaign" id="campaignCarousel">
-  <article class="campaign-slide active" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=88')"><div class="campaign-copy"><div class="kicker">DROPI · le commerce en mouvement</div><h2>Vos envies trouvent leur place.</h2><p>Mode, technologie, maison et produits du quotidien : explorez les boutiques et les offres disponibles.</p><button class="btn orange" onclick="navigate('marketplace')">Découvrir les boutiques →</button></div></article>
+  <article class="campaign-slide active" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=88')"><div class="campaign-copy"><div class="kicker">DROPI · le commerce en mouvement</div><h2>Vos envies trouvent leur place.</h2><p>Mode, technologie, maison et produits du quotidien : explorez les boutiques et les offres disponibles.</p><button class="btn orange" onclick="navigate('marketplace')">Découvrir les boutiques →</button></div></article>
   <article class="campaign-slide" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=88')"><div class="campaign-copy"><div class="kicker">Style · énergie · mouvement</div><h2>Affirmez votre style, chaque jour.</h2><p>Mode, sneakers, sacs et accessoires : explorez les sélections des boutiques DROPI.</p><button class="btn orange" onclick="navigate('world')">Découvrir les tendances →</button></div></article>
   <article class="campaign-slide" style="background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=88')"><div class="campaign-copy"><div class="kicker">Tech · maison · quotidien</div><h2>Les essentiels qui font avancer.</h2><p>Téléphones, informatique, électroménager et équipements : trouvez votre prochain indispensable.</p><button class="btn orange" onclick="navigate('explore')">Explorer les catégories →</button></div></article>
   <div class="campaign-controls"><button class="campaign-arrow" type="button" aria-label="Campagne précédente" onclick="moveCampaign(-1)">‹</button><div id="campaignDots" style="display:flex;gap:7px"></div><button class="campaign-arrow" type="button" aria-label="Campagne suivante" onclick="moveCampaign(1)">›</button></div>
@@ -516,11 +536,11 @@ body{background-color:#f6f1e8;background-image:radial-gradient(ellipse at 8% 3%,
  <p class="muted">Du bon essentiel à la pièce d’exception : comparez les sélections par budget, finition et positionnement.</p>
  <div class="tier-grid">
   <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('chaussure','accessible')"><span class="tier-copy"><span class="tier-tag">Chaussures · essentiel</span><strong>Style accessible</strong><small>Des modèles pratiques pour tous les jours.</small></span></button>
-  <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('chaussure','premium')"><span class="tier-copy"><span class="tier-tag">Chaussures · premium</span><strong>Signature & performance</strong><small>Finitions, confort et style affirmé.</small></span></button>
+  <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('chaussure','premium')"><span class="tier-copy"><span class="tier-tag">Chaussures · premium</span><strong>Signature & performance</strong><small>Finitions, confort et style affirmé.</small></span></button>
   <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('chaussure','prestige')"><span class="tier-copy"><span class="tier-tag luxury-mark">Chaussures · prestige</span><strong>Éditions remarquables</strong><small>Pièces rares et collections recherchées.</small></span></button>
   <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('sac','accessible')"><span class="tier-copy"><span class="tier-tag">Sacs · essentiel</span><strong>Élégance quotidienne</strong><small>Pratique, soigné et facile à porter.</small></span></button>
   <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('sac','premium')"><span class="tier-copy"><span class="tier-tag">Sacs · premium</span><strong>Maroquinerie raffinée</strong><small>Matières, détails et belles finitions.</small></span></button>
-  <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('sac','prestige')"><span class="tier-copy"><span class="tier-tag luxury-mark">Sacs · prestige</span><strong>Pièces de collection</strong><small>Sélection haut de gamme et rareté.</small></span></button>
+  <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('sac','prestige')"><span class="tier-copy"><span class="tier-tag luxury-mark">Sacs · prestige</span><strong>Pièces de collection</strong><small>Sélection haut de gamme et rareté.</small></span></button>
   <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('vêtement','accessible')"><span class="tier-copy"><span class="tier-tag">Mode · essentiel</span><strong>Les indispensables</strong><small>Des pièces pour tous les jours.</small></span></button>
   <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1539102294362-6e6c1f2c6c8a?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('vêtement','premium')"><span class="tier-copy"><span class="tier-tag">Mode · premium</span><strong>Créateurs & belles matières</strong><small>Coupe, confort et caractère.</small></span></button>
   <button class="tier-card" style="background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=88')" onclick="tierCategorySearch('vêtement','prestige')"><span class="tier-copy"><span class="tier-tag luxury-mark">Mode · prestige</span><strong>Tradition d’exception</strong><small>Tenues de cérémonie et créations rares.</small></span></button>
