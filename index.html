@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5ef">
-<title>DROPI — Le commerce sans frontières</title>
-<meta name="description" content="DROPI, marketplace africaine et internationale : mode, traditions, grandes marques, technologie et maison.">
+<title>DROPI — Le commerce sans frontières | Version 12</title>
+<meta name="description" content="DROPI — marketplace internationale, univers africain, commerce de proximité, livraison et outils vendeurs.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#202522;--muted:#72766f;--line:#e9e4dc;--paper:#f8f6f1;--white:#fff;--orange:#e96b3b;--coral:#f2a184;--green:#2c6651;--dark:#202c29;--shadow:0 14px 38px rgba(35,39,34,.08)}
@@ -252,10 +252,45 @@ body.low-data .category img{filter:none}
 @media(max-width:820px){.culture-stage{grid-template-columns:1fr}.culture-stage img{min-height:220px;max-height:250px}.culture-copy{padding:22px}}
 @media(prefers-reduced-data:reduce){.photo-ribbon{display:none!important}.campaign-slide:not(.active){display:none!important}}
 
+
+/* DROPI V12 — finition visuelle premium, lisibilité produit prioritaire */
+:root{--dropi-pearl:#f6f5f2;--dropi-silver:#e7eaec;--dropi-champagne:#eee5d7}
+body{
+ background:
+ radial-gradient(ellipse at 12% 7%,rgba(255,255,255,.98) 0,rgba(255,255,255,0) 34%),
+ radial-gradient(ellipse at 88% 12%,rgba(220,225,228,.52) 0,rgba(220,225,228,0) 30%),
+ radial-gradient(ellipse at 50% 92%,rgba(244,231,211,.32) 0,rgba(244,231,211,0) 38%),
+ linear-gradient(135deg,#f7f8f8 0%,#e9edef 30%,#fbfaf8 58%,#e8e9e8 82%,#f8f7f4 100%);
+ background-attachment:fixed;
+}
+main.wrap{position:relative}
+main.wrap:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 42%,rgba(255,255,255,.12))}
+.product{background:rgba(255,255,255,.96);border:1px solid rgba(220,222,222,.9);box-shadow:0 12px 30px rgba(38,43,45,.07)}
+.product img{object-fit:contain;background:#fff}
+.category,.pagecard,.universe,.campaign{box-shadow:0 14px 36px rgba(38,43,45,.075)}
+.hero,.campaign,.universe{background-color:#e9ecee}
+.hero-content{backdrop-filter:blur(3px)}
+.logo{letter-spacing:-.06em}
+.logo span{color:#e96b3b}
+.studio-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(300px,1.15fr);gap:16px;align-items:start}
+.studio-guide ol{padding-left:20px;line-height:1.75;color:var(--ink);font-size:13px}
+.studio-guide li{padding:3px 0}
+.studio-preview{position:relative;display:grid;place-items:center;min-height:250px;aspect-ratio:9/7;overflow:hidden;border-radius:15px;background:linear-gradient(135deg,#f0f1f1,#fff);border:1px solid var(--line)}
+.studio-preview canvas{display:none;width:100%;height:100%;object-fit:contain}
+#studioPlaceholder{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.studio-controls{display:grid;gap:12px;margin:16px 0}
+.studio-controls label{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:12px;font-weight:650}
+.studio-controls output{color:var(--orange);font-variant-numeric:tabular-nums}
+.studio-controls input{grid-column:1/-1;width:100%;accent-color:var(--orange)}
+.studio-actions{display:flex;gap:9px;flex-wrap:wrap}
+.studio-note{font-size:11px;line-height:1.55;margin-top:12px}
+.upload-btn{display:inline-flex;margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--orange);color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+@media(max-width:760px){.studio-layout{grid-template-columns:1fr}.studio-preview{min-height:210px}.studio-actions .btn{flex:1}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap top"><a class="logo" href="#" onclick="navigate('home');return false">drop<span>i</span></a><div class="location">CÔTE D’IVOIRE · ABIDJAN</div><label class="search">⌕ <input id="search" type="search" placeholder="Rechercher sacs, chaussures, produits…"></label><button class="btn orange" id="accountBtn" onclick="openLogin()">Connexion</button></div><nav class="wrap mainnav" id="topnav"><button class="active" data-view="home">Accueil</button><button data-view="explore">Exploration</button><button data-view="africa">Afrique & traditions</button><button data-view="world">Mode mondiale</button><button data-view="marketplace">Marketplace</button><button data-view="brands">Grandes marques</button><button data-view="watches">Montres</button><button data-view="wholesale">Grossistes</button><button data-view="delivery">Livraison</button><button class="data-mode" id="dataModeBtn" type="button" aria-pressed="true" onclick="toggleDataMode()">Économie de données : activée</button></nav></header>
+<header><div class="wrap top"><a class="logo" href="#" onclick="navigate('home');return false">drop<span>i</span></a><div class="location">CÔTE D’IVOIRE · ABIDJAN</div><label class="search">⌕ <input id="search" type="search" placeholder="Rechercher sacs, chaussures, produits…"></label><button class="btn orange" id="accountBtn" onclick="openLogin()">Connexion</button></div><nav class="wrap mainnav" id="topnav"><button class="active" data-view="home">Accueil</button><button data-view="explore">Exploration</button><button data-view="africa">Afrique & traditions</button><button data-view="world">Mode mondiale</button><button data-view="marketplace">Marketplace</button><button data-view="brands">Grandes marques</button><button data-view="watches">Montres</button><button data-view="wholesale">Grossistes</button><button data-view="delivery">Livraison</button><button data-view="adjamestreet">Adjamé Street</button><button data-view="photostudio">Photo Studio</button><button class="data-mode" id="dataModeBtn" type="button" aria-pressed="true" onclick="toggleDataMode()">Économie de données : activée</button></nav></header>
 <main class="wrap">
 <div class="view active" id="view-home">
 <section class="hero"><div class="hero-content"><div class="eyebrow">L’Afrique rencontre le monde</div><h1>Le style, les envies et les découvertes se rencontrent ici.</h1><p>Des créations ivoiriennes aux grandes tendances internationales, explorez des univers de produits réunis dans une expérience de commerce simple et élégante.</p><button class="btn" onclick="navigate('explore')">Explorer les univers →</button><div class="hero-pills"><span>Créations africaines</span><span>Grandes marques & tendances</span><span>Livraison en confiance</span></div></div></section>
@@ -410,6 +445,38 @@ body.low-data .category img{filter:none}
 <div class="view" id="view-brands"><div class="pageintro"><div class="kicker">Sport · mode · technologie</div><h1>Les grandes marques</h1><p class="muted">Retrouvez les offres de marques recherchées dans les boutiques DROPI. Les vendeurs restent responsables de la preuve d’origine et de l’authenticité des articles.</p></div><div class="brand-hero"><div class="kicker">Vos marques, vos découvertes</div><h2>Un espace clair pour chaque univers.</h2><p>Adidas, Nike, Puma, Apple, Samsung, Zara et d’autres marques pourront disposer de sélections dédiées à partir des produits réellement publiés au catalogue.</p></div><div class="brand-strip">
 <button class="brand-tile" onclick="brandSearch('Adidas')"><span class="brand-mark">adidas</span><small>SPORT</small></button><button class="brand-tile" onclick="brandSearch('Nike')"><span class="brand-mark">NIKE</span><small>SPORT</small></button><button class="brand-tile" onclick="brandSearch('Puma')"><span class="brand-mark">PUMA</span><small>SPORT</small></button><button class="brand-tile" onclick="brandSearch('Apple')"><span class="brand-mark">Apple</span><small>TECH</small></button><button class="brand-tile" onclick="brandSearch('Samsung')"><span class="brand-mark">SAMSUNG</span><small>TECH</small></button><button class="brand-tile" onclick="brandSearch('Zara')"><span class="brand-mark">ZARA</span><small>MODE</small></button></div><div class="section-head" style="margin-top:25px"><h2>Offres du catalogue</h2></div><div class="product-grid" id="brandProducts"></div></div>
 <div class="view" id="view-watches"><div class="pageintro"><div class="kicker">Horlogerie</div><h1>Montres & élégance</h1><p class="muted">Choisissez une gamme de prix pour découvrir les montres publiées par les boutiques.</p></div><div class="value-grid"><button class="value-card" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85')" onclick="watchSearch('accessible')"><div class="kicker">Quotidien</div><h3>Accessible</h3><p>Les montres pour tous les jours.</p></button><button class="value-card" style="background-image:url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85')" onclick="watchSearch('premium')"><div class="kicker">Élégance</div><h3>Premium</h3><p>Un style plus affirmé.</p></button><button class="value-card" style="background-image:url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85')" onclick="watchSearch('prestige')"><div class="kicker">Collection</div><h3>Prestige</h3><p>Les pièces haut de gamme.</p></button></div><div class="section-head" style="margin-top:24px"><h2>Montres disponibles</h2></div><div class="product-grid" id="watchProducts"></div><div class="notice">Les seuils de prix et les marques exactes seront configurés après vérification des produits du catalogue. Le prix seul ne prouve jamais l’authenticité.</div></div>
+
+<div class="view" id="view-adjamestreet">
+ <div class="pageintro"><div class="kicker">Le marché populaire, connecté</div><h1>Adjamé Street</h1>
+ <p class="muted">Découvrez les boutiques, comparez les offres publiées et préparez vos achats dans l’esprit du grand marché d’Adjamé.</p></div>
+ <div class="pagecards">
+  <div class="pagecard"><b>Explorer les vendeurs</b><p>Retrouvez les produits réellement publiés par les boutiques accessibles sur DROPI.</p><button class="btn orange" onclick="navigate('marketplace')">Voir le catalogue</button></div>
+  <div class="pagecard"><b>Comparer les offres</b><p>Comparez les prix, les quantités et les informations communiquées par les vendeurs.</p><button class="btn ghost" onclick="navigate('marketplace')">Comparer les produits</button></div>
+  <div class="pagecard"><b>Négociation vocale</b><p>La négociation par messages vocaux est prévue. Elle sera activée après raccordement et vérification du service.</p><span class="notice">Fonctionnalité à raccorder — pas encore active.</span></div>
+ </div>
+</div>
+<div class="view" id="view-photostudio">
+ <div class="pageintro"><div class="kicker">Outil vendeur · accessible à tous</div><h1>DROPI Photo Studio</h1>
+ <p class="muted">Un téléphone simple suffit. Améliorez doucement vos photos sans changer la vraie apparence de vos produits.</p></div>
+ <div class="studio-layout">
+  <div class="pagecard studio-guide"><div class="kicker">Le petit guide photo</div><h2>Une belle photo, sans appareil coûteux.</h2>
+   <ol><li>Nettoyez le produit et l’objectif du téléphone.</li><li>Placez le produit près d’une fenêtre, avec une lumière douce.</li><li>Choisissez un fond propre, simple et non distrayant.</li><li>Montrez le produit de face, de côté et ses détails importants.</li><li>Photographiez aussi les défauts visibles : ils doivent rester honnêtes.</li></ol>
+   <div class="notice">Le produit doit rester bien visible. Le fond est conservé : aucun détourage automatique ni remplacement qui pourrait cacher un détail.</div>
+   <label class="upload-btn" for="studioFile">Choisir une photo depuis mon téléphone</label><input id="studioFile" type="file" accept="image/*" hidden>
+  </div>
+  <div class="pagecard studio-editor"><div class="studio-preview"><canvas id="studioCanvas" width="900" height="700" aria-label="Aperçu corrigé de la photo"></canvas><div id="studioPlaceholder">Votre photo apparaîtra ici.</div></div>
+   <div class="studio-controls">
+    <label>Luminosité <output id="studioBrightVal">100%</output><input id="studioBright" type="range" min="90" max="112" value="100"></label>
+    <label>Contraste <output id="studioContrastVal">100%</output><input id="studioContrast" type="range" min="95" max="110" value="100"></label>
+    <label>Saturation <output id="studioSatVal">100%</output><input id="studioSat" type="range" min="92" max="105" value="100"></label>
+   </div>
+   <div class="studio-actions"><button class="btn ghost" type="button" onclick="resetStudio()">Réinitialiser</button><button class="btn orange" type="button" onclick="downloadStudio()">Télécharger la photo corrigée</button></div>
+   <p class="muted studio-note" id="studioStatus">Correction locale dans le navigateur. La photo n’est pas envoyée à Supabase et n’est pas publiée automatiquement.</p>
+  </div>
+ </div>
+ <div class="pagecard" style="margin-top:16px"><b>Notre règle de confiance</b><p>Correction légère uniquement : luminosité, contraste, couleurs naturelles, recadrage et compression. Pas de saturation excessive, pas de changement de couleur, pas de suppression de défauts et aucun détail inventé. Le vendeur garde le contrôle de la photo avant toute publication.</p></div>
+</div>
+
 <div class="view" id="view-wholesale"><div class="pageintro"><div class="kicker">Commerce en volume</div><h1>Grossistes</h1><p class="muted">Une zone pensée pour les commerçants, revendeurs et fournisseurs.</p></div><div class="pagecards"><div class="pagecard"><b>Tarifs par quantité</b><p>Des paliers de prix configurés par le vendeur selon le volume.</p></div><div class="pagecard"><b>Minimum de commande</b><p>Une quantité minimale clairement indiquée avant la demande.</p></div><div class="pagecard"><b>Fournisseurs & boutiques</b><p>Une vitrine dédiée aux offres de gros et aux vendeurs professionnels.</p></div></div><div class="notice">La présentation est prête. L’affichage des offres grossistes attend la confirmation des tables et champs existants dans Supabase.</div></div>
 <div class="view" id="view-delivery"><div class="pageintro"><div class="kicker">Dropi Delivery</div><h1>Livraison & suivi</h1><p class="muted">Du point de vente jusqu’à la remise au client, avec suivi et preuves sécurisées.</p></div><div class="pagecards"><div class="pagecard"><b>Suivi de commande</b><p>Consulter les étapes réelles de préparation et de livraison.</p></div><div class="pagecard"><b>Missions livreur</b><p>Afficher les missions attribuées au livreur connecté.</p></div><div class="pagecard"><b>Confirmation QR</b><p>Vérifier un jeton unique côté serveur avant la confirmation.</p></div></div><div class="notice">Aucune livraison fictive n’est affichée. L’activation dépend des fonctions et permissions backend.</div></div>
 <section id="dashboard" class="dashboard"><div class="section-head"><div><div class="kicker">Mon espace DROPI</div><h2 id="dashTitle">Tableau de bord</h2><div class="muted" id="dashUser"></div></div><button class="btn ghost" onclick="logout()">Déconnexion</button></div><div class="notice" id="roleNotice"></div><div class="dashgrid" id="dashCards"></div></section>
@@ -477,6 +544,45 @@ function showDashboard(user,profile){currentUser=user;currentProfile=profile;doc
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){$('loginMessage').textContent='Supabase indisponible';return}const btn=$('loginSubmit');btn.disabled=true;btn.textContent='Connexion…';try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(!data.user)throw new Error('Utilisateur introuvable');const {data:p,error:pe}=await db.from('profiles').select('role,full_name').eq('id',data.user.id).maybeSingle();if(pe)throw pe;if(!p||!['buyer','seller','deliverer','admin'].includes(p.role))throw new Error('Profil ou rôle non reconnu');$('loginForm').reset();closeLogin();showDashboard(data.user,p)}catch(err){$('loginMessage').textContent=err.message||'Connexion impossible'}finally{btn.disabled=false;btn.textContent='Se connecter'}});
 async function restore(){if(!db)return;try{const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session)return;const {data:p,error:pe}=await db.from('profiles').select('role,full_name').eq('id',data.session.user.id).maybeSingle();if(pe||!p||!['buyer','seller','deliverer','admin'].includes(p.role)){await db.auth.signOut();return}showDashboard(data.session.user,p)}catch(e){console.warn(e)}}
 async function logout(){if(!db)return;const {error}=await db.auth.signOut();if(error){alert(error.message);return}currentUser=null;currentProfile=null;$('accountBtn').textContent='Connexion';$('dashboard').classList.remove('show');navigate('home')}
+
+// DROPI Photo Studio : corrections locales, modérées et réversibles.
+let studioImage=null;
+function studioValues(){
+ return {b:Number($('studioBright')?.value||100),c:Number($('studioContrast')?.value||100),s:Number($('studioSat')?.value||100)};
+}
+function drawStudio(){
+ if(!studioImage)return;
+ const canvas=$('studioCanvas'),ctx=canvas.getContext('2d');
+ const vals=studioValues();canvas.width=studioImage.naturalWidth;canvas.height=studioImage.naturalHeight;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.filter=`brightness(${vals.b}%) contrast(${vals.c}%) saturate(${vals.s}%)`;
+ ctx.drawImage(studioImage,0,0,canvas.width,canvas.height);ctx.filter='none';
+ $('studioPlaceholder').style.display='none';canvas.style.display='block';
+ $('studioBrightVal').textContent=vals.b+'%';$('studioContrastVal').textContent=vals.c+'%';$('studioSatVal').textContent=vals.s+'%';
+ $('studioStatus').textContent='Aperçu local prêt. Vérifiez que les couleurs et l’apparence correspondent toujours au produit réel.';
+}
+function resetStudio(){
+ ['studioBright','studioContrast','studioSat'].forEach(id=>{if($(id))$(id).value=100});
+ drawStudio();
+}
+function downloadStudio(){
+ if(!studioImage){$('studioStatus').textContent='Choisissez d’abord une photo.';return}
+ $('studioCanvas').toBlob(blob=>{
+  if(!blob){$('studioStatus').textContent='Export impossible sur ce navigateur.';return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dropi-photo-corrigee.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  $('studioStatus').textContent='Photo corrigée téléchargée sur votre appareil. Comparez-la à l’original avant publication.';
+ },'image/jpeg',.90);
+}
+$('studioFile')?.addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!file.type.startsWith('image/')){$('studioStatus').textContent='Veuillez choisir une image.';return}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{studioImage=img;resetStudio();URL.revokeObjectURL(url)};
+ img.onerror=()=>{$('studioStatus').textContent='Cette photo n’a pas pu être ouverte.';URL.revokeObjectURL(url)};
+ img.src=url;
+});
+['studioBright','studioContrast','studioSat'].forEach(id=>$(id)?.addEventListener('input',drawStudio));
+
 let campaignIndex=0,campaignTimer=null;function showCampaign(n){const slides=[...document.querySelectorAll('.campaign-slide')];if(!slides.length)return;campaignIndex=(n+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===campaignIndex));const dots=$('campaignDots');if(dots){dots.replaceChildren();slides.forEach((_,i)=>{const b=document.createElement('button');b.className='campaign-dot'+(i===campaignIndex?' active':'');b.type='button';b.setAttribute('aria-label','Afficher la campagne '+(i+1));b.onclick=()=>{showCampaign(i);restartCampaign()};dots.append(b)})}}function moveCampaign(step){showCampaign(campaignIndex+step);restartCampaign()}function restartCampaign(){if(campaignTimer)clearInterval(campaignTimer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)campaignTimer=setInterval(()=>showCampaign(campaignIndex+1),5600)}const campaign=$('campaignCarousel');if(campaign){campaign.addEventListener('mouseenter',()=>{if(campaignTimer)clearInterval(campaignTimer)});campaign.addEventListener('mouseleave',restartCampaign);campaign.addEventListener('focusin',()=>{if(campaignTimer)clearInterval(campaignTimer)});campaign.addEventListener('focusout',restartCampaign);showCampaign(0);restartCampaign();document.addEventListener('visibilitychange',()=>{if(document.hidden){if(campaignTimer)clearInterval(campaignTimer)}else restartCampaign()})}
 $('loginOverlay').addEventListener('click',e=>{if(e.target===$('loginOverlay'))closeLogin()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin()});document.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('loading'))img.loading='lazy';img.decoding='async'});buildCategoryPages();renderRecipe();loadProducts();restore();startGuidance();
 </script>
