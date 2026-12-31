@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5ef">
-<title>DROPI V17 — DROPI — Le commerce sans frontières | Édition Signature V15</title>
+<title>DROPI V19 — Le commerce sans frontières, la livraison en confiance</title>
 <meta name="description" content="DROPI — marketplace internationale, univers africain, commerce de proximité, livraison et outils vendeurs.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -381,6 +381,14 @@ header{background:rgba(250,247,241,.91);border-bottom:1px solid rgba(180,151,119
 body{background-color:#f6f1e8;background-image:radial-gradient(ellipse at 8% 3%,#fff 0,transparent 31%),radial-gradient(ellipse at 92% 12%,rgba(230,194,151,.20) 0,transparent 33%),linear-gradient(145deg,#fbf8f1,#f0ece4 40%,#fffdfa 68%,#eee6d9);background-attachment:fixed}
 @media(max-width:760px){.professional-entry{grid-template-columns:1fr}.portal-grid,.driver-layout{grid-template-columns:1fr}.portal-mark{width:60px;height:60px;font-size:30px}.portal-head{align-items:flex-start}.driver-map{min-height:230px}}
 
+
+/* DROPI V19 — accueil orienté par rôle et confort mobile */
+.professional-entry{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.professional-entry button{min-width:0;min-height:88px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.professional-entry button:focus-visible{outline:3px solid #e96b3b;outline-offset:3px}
+.professional-entry button:hover{transform:translateY(-2px);border-color:#d7a17f;box-shadow:0 10px 24px rgba(60,45,29,.09)}
+@media(max-width:760px){.professional-entry{grid-template-columns:1fr;gap:9px;margin:13px 0 20px}.professional-entry button{min-height:70px;padding:14px 16px}.professional-entry b{font-size:14px}.professional-entry span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.professional-entry button{transition:none}.professional-entry button:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -388,10 +396,10 @@ body{background-color:#f6f1e8;background-image:radial-gradient(ellipse at 8% 3%,
 <main class="wrap">
 <div class="view active" id="view-home">
 <section class="hero"><div class="hero-content"><div class="eyebrow">L’Afrique rencontre le monde</div><h1>Le commerce, simplement. Le monde, à portée de main.</h1><p>Découvrez des produits, comparez les offres des boutiques et organisez vos achats et livraisons dans une expérience claire, moderne et accueillante.</p><button class="btn" onclick="navigate('explore')">Explorer les univers →</button><div class="hero-pills"><span>Créations africaines</span><span>Grandes marques & tendances</span><span>Livraison en confiance</span></div></div></section>
-<div class="professional-entry">
- <button onclick="navigate('seller-space')"><b>Vous vendez ?</b><span>Ouvrez votre espace vendeur →</span></button>
- <button onclick="navigate('deliverer-space')"><b>Vous livrez ?</b><span>Découvrez l’espace livreur →</span></button>
- <button onclick="navigate('admin-space')"><b>Administration</b><span>Accès réservé aux administrateurs →</span></button>
+<div class="professional-entry" aria-label="Choisir son espace DROPI">
+ <button type="button" onclick="openLogin()"><b>Je veux acheter</b><span>Connectez-vous pour retrouver vos achats →</span></button>
+ <button type="button" onclick="navigate('seller-space')"><b>Je veux vendre</b><span>Découvrez votre espace vendeur →</span></button>
+ <button type="button" onclick="navigate('deliverer-space')"><b>Je veux livrer</b><span>Découvrez votre espace livreur →</span></button>
 </div>
 <section class="campaign-wrap" aria-label="Campagnes et inspirations DROPI">
  <div class="campaign" id="campaignCarousel">
