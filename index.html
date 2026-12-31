@@ -521,6 +521,38 @@ button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:trans
  .mobilebar{display:none!important}
  body{background-attachment:fixed}
 }
+
+
+/* DROPI — correctif de défilement et nouvelle finition visuelle */
+html{height:auto;min-height:100%;overflow-x:clip;overflow-y:auto;scroll-behavior:smooth}
+body{height:auto;min-height:100vh;min-height:100dvh;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+main.wrap{height:auto;min-height:0;overflow:visible}
+.view.active{height:auto;min-height:0;overflow:visible}
+@media(max-width:820px){
+ html,body{overscroll-behavior-y:auto}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .mobilebar{touch-action:pan-x}
+}
+/* Palette plus nette : fond clair, texte lisible et orange réservé aux actions. */
+:root{--ink:#202923;--muted:#68736d;--line:#e5e9e5;--paper:#f7f8f5;--orange:#e76535;--coral:#f0a17e;--green:#28634d;--dark:#1f3029;--shadow:0 14px 36px rgba(31,45,37,.09)}
+body{background:#f6f7f4;background-image:radial-gradient(ellipse at 8% 0%,#fff 0,transparent 38%),linear-gradient(180deg,#f6f7f4 0%,#f0f3ef 100%);color:var(--ink)}
+header{background:rgba(250,251,249,.94);border-bottom-color:#e3e8e3;box-shadow:0 4px 18px rgba(31,45,37,.055)}
+.wrap{max-width:1280px}
+.section-head h2,.pageintro h1{color:#202923;letter-spacing:-.9px}
+.category,.product,.pagecard,.portal-card{border-color:#e5e9e5;box-shadow:0 7px 22px rgba(31,45,37,.055);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.category:hover,.product:hover,.pagecard:hover,.portal-card:hover{transform:translateY(-3px);border-color:#e8b49b;box-shadow:0 13px 28px rgba(31,45,37,.09)}
+.product{padding:15px;background:#fff}
+.product .price{color:#c94f27}
+.btn.orange{background:linear-gradient(135deg,#e76535,#d9522b);box-shadow:0 6px 14px rgba(217,82,43,.18)}
+.btn.orange:hover{background:#c94e2b}
+.hero{box-shadow:0 16px 38px rgba(28,39,32,.12)}
+.campaign{box-shadow:0 14px 34px rgba(28,39,32,.1)}
+@media(min-width:821px){
+ .wrap{padding-left:clamp(24px,3vw,48px);padding-right:clamp(24px,3vw,48px)}
+ .category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.category,.product,.pagecard,.portal-card{transition:none}}
 </style>
 </head>
 <body>
