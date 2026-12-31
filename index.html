@@ -496,6 +496,31 @@ button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:trans
  input,textarea,select{font-size:16px;}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* DROPI — confort et mise en page des ordinateurs portables et écrans larges */
+@media(min-width:1100px){
+ .wrap{width:min(100% - 56px,1320px);max-width:1320px}
+ .top{gap:clamp(18px,2vw,30px)}
+ .search{max-width:600px}
+ .hero{min-height:clamp(440px,34vw,520px)}
+ .section{padding:clamp(28px,2.6vw,40px) 0}
+ .category-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+ .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ .campaign{min-height:360px}
+}
+@media(min-width:1500px){
+ .wrap{width:min(100% - 80px,1380px);max-width:1380px}
+ .hero{min-height:520px}
+}
+@media(hover:hover) and (pointer:fine){
+ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(233,107,59,.6);outline-offset:3px}
+}
+@media(min-width:821px){
+ .mobilebar{display:none!important}
+ body{background-attachment:fixed}
+}
 </style>
 </head>
 <body>
