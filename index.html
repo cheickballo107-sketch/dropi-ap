@@ -442,6 +442,37 @@ body{background-color:#f6f1e8;background-image:radial-gradient(ellipse at 8% 3%,
  .tier-card{min-height:155px}
 }
 
+
+/* DROPI — finition mobile, accessibilité et stabilité des cartes */
+html{overflow-x:hidden}
+body{min-width:320px;overflow-x:hidden}
+button,a,input{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(233,107,59,.55);outline-offset:3px}
+img{max-width:100%}
+.category,.product,.pagecard,.portal-card{min-width:0}
+.category img,.photo-chip img{background:linear-gradient(135deg,#e8ecee,#fff)}
+.category img{object-position:center}
+.product b,.product .shop,.product .stock{overflow-wrap:anywhere}
+.mobilebar{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+.mobilebar button{min-width:58px;min-height:43px;align-content:center;border-radius:10px}
+.mobilebar button:focus-visible{outline-offset:-2px}
+@media(max-width:820px){
+ header{backdrop-filter:blur(14px)}
+ nav.mainnav{padding-bottom:9px;scroll-padding-inline:15px}
+ nav.mainnav button{min-height:38px;padding:9px 11px}
+ .section-head .linkbtn{white-space:nowrap}
+ .pagecards,.dashgrid,.portal-grid{gap:10px}
+ .portal-card{padding:15px}
+ .portal-head{align-items:flex-start}
+ .portal-mark{width:58px;height:58px;border-radius:17px;font-size:30px}
+}
+@media(max-width:360px){
+ .mobilebar button{min-width:52px;font-size:9px}
+ .top{gap:7px}
+ .search{padding:0 9px}
+ .search input{font-size:11px}
+}
+
 </style>
 </head>
 <body>
