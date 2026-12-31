@@ -2,7 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f8f5ef">
 <title>DROPI V19 — Le commerce sans frontières, la livraison en confiance</title>
 <meta name="description" content="DROPI — marketplace internationale, univers africain, commerce de proximité, livraison et outils vendeurs.">
@@ -473,6 +476,26 @@ img{max-width:100%}
  .search input{font-size:11px}
 }
 
+
+
+/* DROPI — compatibilité tactile Android et iPhone/iPad */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:86px}
+body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:820px){
+ body{background-attachment:scroll}
+ header{padding-top:env(safe-area-inset-top)}
+ .mobilebar{padding-bottom:calc(9px + env(safe-area-inset-bottom));padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+ .view{scroll-margin-top:86px}
+}
+@media(hover:none), (pointer:coarse){
+ .btn:hover,.universe:hover,.professional-entry button:hover{transform:none}
+ nav.mainnav button:hover{background:transparent;color:#5f655f}
+}
+@supports (-webkit-touch-callout:none){
+ input,textarea,select{font-size:16px;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
