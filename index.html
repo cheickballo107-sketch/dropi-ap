@@ -1550,10 +1550,13 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
  <div class="dropi-visual-head"><div><span class="home-eyebrow">LE MARCHÉ EN MOUVEMENT</span><h2>Un défilé de belles trouvailles</h2><p>Sport, accessoires, technologie et idées du quotidien : laissez-vous inspirer.</p></div><span class="dropi-visual-hint">Défile automatiquement · Glisser →</span></div>
  <div class="dropi-visual-track" tabindex="0" aria-label="Galerie défilante de produits et équipements">
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Sport','sport','sport')"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=850&q=88" alt="Entraînement fitness et musculation"><span>Sport & fitness</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Mode','mode','mode')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=850&q=88" alt="Sélection de vêtements et looks contemporains"><span>Mode & vêtements</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Téléphones','téléphone','téléphone')"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=850&q=88" alt="Téléphone intelligent"><span>Téléphones & tech</span></button>
+  <button class="dropi-visual-card" onclick="navigate('africa')"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=850&q=88" alt="Créations et événement culturel africain"><span>Univers Afrique</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Football','football','sport')"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=850&q=88" alt="Terrain et ballon de football"><span>Football</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Sneakers','sneakers','sport')"><img src="https://acdn-us.mitiendanube.com/stores/003/194/492/products/11-7fda90d963dff86d9117208681394329-1024-1024.webp" alt="Paire de Air Jordan 3 blanche, noire et rouge"><span>Jordan 3</span></button><button class="dropi-visual-card" onclick="openDropiSpecialty('Sneakers rouges','chaussures rouges','sport')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=850&q=88" alt="Chaussure de sport rouge"><span>Sneakers rouges</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Audio','audio','casque audio écouteurs')"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=850&q=88" alt="Casque audio"><span>Audio & musique</span></button>
-  <button class="dropi-visual-card" onclick="openDropiSpecialty('Montres & bijoux','bijoux','montre accessoires')"><img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=850&q=88" alt="Appareil photo compact vintage"><span>Photo & image</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Montres & bijoux','bijoux','montre accessoires')"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=850&q=88" alt="Montre élégante au cadran raffiné"><span>Montres & bijoux</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Accessoires','accessoires','sac accessoires')"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=850&q=88" alt="Lunettes de soleil tendance"><span>Lunettes & style</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Maison','maison','équipement maison cuisine')"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=850&q=88" alt="Salon contemporain et décoration"><span>Salon & décoration</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Beauté','beauté','soins beauté')"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=850&q=88" alt="Maquillage et accessoires beauté"><span>Maquillage & beauté</span></button>
@@ -3445,5 +3448,28 @@ async function dropiOpenBoutiques(event){
  #view-home .home-universe-card small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){#view-home .home-universe-card{transition:none}#view-home .home-universe-card:hover{transform:none}}
+</style>
+<style id="dropi-visual-discover-refinement-v5">
+#view-home .dropi-visual-discover{margin:24px 0 18px;padding:clamp(17px,2.8vw,25px);border:1px solid #e9dfd5;border-radius:19px;background:linear-gradient(135deg,#fffdf9,#f5eee6);box-shadow:0 9px 27px rgba(66,48,33,.045)}
+#view-home .dropi-visual-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:15px}
+#view-home .dropi-visual-head h2{margin:6px 0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.9px;line-height:1.12;color:#35291f}
+#view-home .dropi-visual-head p{margin:0;max-width:550px;color:#776b60;font-size:12px;line-height:1.6}
+#view-home .dropi-visual-hint{flex:none;color:#98745e;font-size:10px;font-weight:750}
+#view-home .dropi-visual-track{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-inline:contain}
+#view-home .dropi-visual-card{position:relative;flex:0 0 clamp(150px,18vw,205px);height:clamp(155px,19vw,205px);padding:0;border:1px solid #e7ddd3;border-radius:14px;overflow:hidden;background:#e9e1d8;scroll-snap-align:start;text-align:left;isolation:isolate;transition:transform .2s ease,box-shadow .2s ease}
+#view-home .dropi-visual-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+#view-home .dropi-visual-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(24,24,21,.78),transparent);pointer-events:none}
+#view-home .dropi-visual-card span{position:absolute;z-index:1;left:11px;right:8px;bottom:11px;color:#fff;font-size:12px;font-weight:850;line-height:1.25;text-shadow:0 1px 4px #0008}
+#view-home .dropi-visual-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(54,42,30,.13)}
+#view-home .dropi-visual-card:hover img{transform:scale(1.045)}
+#view-home .dropi-visual-track:focus-visible{outline:3px solid rgba(222,112,66,.35);outline-offset:3px;border-radius:12px}
+@media(max-width:650px){
+ #view-home .dropi-visual-discover{padding:14px;border-radius:15px}
+ #view-home .dropi-visual-head{align-items:start;flex-direction:column;gap:6px}
+ #view-home .dropi-visual-hint{font-size:9px}
+ #view-home .dropi-visual-track{gap:9px;margin-inline:-2px}
+ #view-home .dropi-visual-card{flex-basis:148px;height:158px;border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){#view-home .dropi-visual-card,#view-home .dropi-visual-card img{transition:none}#view-home .dropi-visual-card:hover{transform:none}#view-home .dropi-visual-card:hover img{transform:none}}
 </style>
 </body></html>
