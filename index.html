@@ -3346,4 +3346,56 @@ async function dropiOpenBoutiques(event){
 @media(max-width:620px){.product-photo-fallback{height:145px}}
 .product-description-toggle:focus-visible,.dropi-storefront-clear:focus-visible,.dropi-storefront-availability:focus-visible{outline:3px solid rgba(190,93,55,.35);outline-offset:3px}
 </style>
+<style id="dropi-interface-refinement-v3">
+/* Interface polish: boutique discovery, storefront and seller product list */
+#view-boutiques .pageintro{max-width:920px;margin-inline:auto}
+#view-boutiques .pageintro h1{letter-spacing:-.045em}
+.dropi-boutique-discovery{box-shadow:0 12px 34px rgba(87,57,35,.055);overflow:hidden}
+.dropi-boutique-discovery-head h2{line-height:1.12}
+.dropi-boutique-search input:focus-visible,.boutique-search-form input:focus-visible{outline:3px solid rgba(222,112,66,.2);outline-offset:2px;border-color:#d9794e}
+.dropi-universe-chip{min-height:40px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.dropi-universe-chip:hover{transform:translateY(-1px);border-color:#d78b68;background:#fff8f2}
+.dropi-universe-chip.active{box-shadow:0 5px 14px rgba(184,83,45,.17)}
+#view-boutiques .boutique-grid{align-items:stretch;gap:14px}
+#view-boutiques .boutique-card{min-width:0;height:100%;border:1px solid #eee3d9;border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(62,43,29,.045);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#view-boutiques .boutique-card:hover{transform:translateY(-2px);border-color:#e6c6b3;box-shadow:0 12px 28px rgba(62,43,29,.085)}
+#view-boutiques .boutique-card-body{min-width:0}
+#view-boutiques .boutique-card h3{overflow-wrap:anywhere;line-height:1.25}
+#view-boutiques .boutique-card p{line-height:1.55}
+#view-boutiques .boutique-card .btn{min-height:42px}
+#view-boutiques .boutique-specialties{gap:8px}
+#view-boutiques .boutique-specialties button{min-height:38px;border-radius:999px;padding:8px 13px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#view-boutiques .boutique-specialties button:hover{transform:translateY(-1px)}
+#view-boutiques .boutique-specialties button.active{box-shadow:0 4px 12px rgba(190,92,55,.13)}
+.seller-product-row{align-items:center;gap:12px;padding:12px;border:1px solid #eee4dc;border-radius:14px;background:#fff;transition:border-color .18s ease,background .18s ease}
+.seller-product-row:hover{border-color:#e4c2ae;background:#fffdfa}
+.seller-product-row>img{width:66px;height:66px;flex:0 0 66px;object-fit:cover;border-radius:11px;background:#f5eee8}
+.seller-product-row .meta{min-width:0;flex:1}
+.seller-product-row .meta b{display:block;overflow-wrap:anywhere;line-height:1.35}
+.seller-product-row .meta small{display:block;margin-top:4px;line-height:1.45}
+.seller-product-row button{min-height:39px;min-width:88px}
+.seller-product-row button:disabled{opacity:.65;cursor:wait}
+#products .product,#homeProducts .product{overflow:hidden;border:1px solid #eee5dc;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(62,43,29,.04);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#products .product:hover,#homeProducts .product:hover{transform:translateY(-2px);border-color:#e7c6b2;box-shadow:0 11px 25px rgba(62,43,29,.09)}
+#products .product .product-photo,#homeProducts .product .product-photo{transition:transform .35s ease}
+#products .product:hover .product-photo,#homeProducts .product:hover .product-photo{transform:scale(1.025)}
+#products .product .product-details,#homeProducts .product .product-details{min-width:0}
+#products .product .product-details b,#homeProducts .product .product-details b{overflow-wrap:anywhere;line-height:1.35}
+#products .product .price,#homeProducts .product .price{font-weight:850;letter-spacing:-.02em}
+@media(max-width:650px){
+ .dropi-boutique-discovery{padding:15px;border-radius:14px}
+ .dropi-boutique-search{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .dropi-boutique-search input{grid-column:1/-1;width:100%}
+ .dropi-boutique-search button{min-height:40px}
+ #view-boutiques .boutique-grid{gap:10px}
+ #view-boutiques .boutique-card{border-radius:13px}
+ .seller-product-row{gap:9px;padding:9px}
+ .seller-product-row>img{width:54px;height:54px;flex-basis:54px}
+ .seller-product-row button{min-width:76px;padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .dropi-universe-chip,.boutique-card,.seller-product-row,#products .product,#homeProducts .product{transition:none}
+ #products .product:hover .product-photo,#homeProducts .product:hover .product-photo{transform:none}
+}
+</style>
 </body></html>
