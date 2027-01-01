@@ -1409,6 +1409,24 @@ async function loadBuyerDashboard(){
  root.replaceChildren();
  const orders=buyerCard('Mes commandes','Chargement de votre historique…'),wallet=buyerCard('Mon portefeuille','Chargement du solde…'),activity=buyerCard('Dernières transactions','Chargement des mouvements…');
  root.append(orders.card,wallet.card,activity.card);
+ const paymentPanel=document.createElement('section');paymentPanel.className='seller-panel';paymentPanel.style.gridColumn='1/-1';
+ const paymentHeading=document.createElement('h3');paymentHeading.textContent='Mes paiements';
+ const paymentInfo=document.createElement('p');paymentInfo.className='muted';paymentInfo.textContent='Historique des paiements de livraison associés à vos commandes.';
+ const paymentList=document.createElement('div');paymentList.id='buyerPaymentHistory';
+ paymentPanel.append(paymentHeading,paymentInfo,paymentList);root.append(paymentPanel);
+ try{
+  const {data,error}=await db.from('delivery_payment_records').select('id,order_id,total_amount_fcfa,dropi_commission_fcfa,deliverer_amount_fcfa,currency_code,payment_method,payment_status,created_at').order('created_at',{ascending:false}).limit(20);
+  if(error)throw error;
+  const payments=data||[];
+  if(!payments.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement de livraison enregistré pour le moment. Les paiements Mobile Money ne sont pas encore activés.';paymentList.append(empty)}
+  payments.forEach(payment=>{
+   const item=document.createElement('div');item.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent='Paiement · '+Number(payment.total_amount_fcfa||0).toLocaleString('fr-FR')+' '+(payment.currency_code||'XOF');
+   const detail=document.createElement('small');detail.textContent='Commande '+String(payment.order_id||'').slice(0,8).toUpperCase()+' · '+(payment.payment_method||'Méthode non définie')+' · '+(payment.payment_status||'Statut inconnu')+' · Commission DROPI '+Number(payment.dropi_commission_fcfa||0).toLocaleString('fr-FR')+' FCFA · Livreur '+Number(payment.deliverer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
+   meta.append(title,detail);item.append(meta);paymentList.append(item);
+  });
+ }catch(e){console.warn('DROPI buyer payment history',e);const error=document.createElement('p');error.className='seller-status error';error.textContent='Historique des paiements indisponible : '+(e.message||'erreur inconnue');paymentList.append(error)}
  const tracking=document.createElement('section');tracking.className='seller-panel';tracking.style.gridColumn='1/-1';
  const heading=document.createElement('h3');heading.textContent='Suivi de mes commandes';const list=document.createElement('div');tracking.append(heading,list);root.append(tracking);
  try{
