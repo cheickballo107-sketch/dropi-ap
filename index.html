@@ -2387,4 +2387,41 @@ if(typeof startGuidance==='function'){try{startGuidance()}catch(e){console.warn(
  });
 })();
 </script>
+<script id="dropi-home-image-fallback-v27">
+(function(){
+  function protectHomeCategoryImages(){
+    document.querySelectorAll('#view-home .home-category-bar.photo-category-bar button img').forEach(function(img){
+      function fallback(){
+        var button=img.closest('button');
+        if(!button)return;
+        button.classList.add('image-unavailable');
+        img.remove();
+      }
+      img.addEventListener('error',fallback,{once:true});
+      if(img.complete && img.naturalWidth===0)fallback();
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',protectHomeCategoryImages,{once:true});
+  else protectHomeCategoryImages();
+})();
+</script>
+<style id="dropi-home-image-fallback-style-v27">
+#view-home .home-category-bar.photo-category-bar button.image-unavailable{
+  background:linear-gradient(145deg,#eee8df,#d9cfc2)!important;
+  justify-content:flex-end!important;
+  position:relative!important;
+}
+#view-home .home-category-bar.photo-category-bar button.image-unavailable::before{
+  content:"DROPI";
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+  width:100%;
+  color:#8c7865;
+  font-size:clamp(18px,3vw,27px);
+  font-weight:900;
+  letter-spacing:2px;
+}
+</style>
 </body></html>
