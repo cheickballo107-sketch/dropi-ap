@@ -1316,9 +1316,15 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
 <nav class="mobilebar"><button onclick="navigate('home')"><b>⌂</b>Accueil</button><button onclick="navigate('explore')"><b>✧</b>Explorer</button><button onclick="navigate('marketplace')"><b>▦</b>Marché</button><button onclick="openLogin()"><b>◯</b>Compte</button></nav>
 <div class="activity-toast" id="activityToast" aria-live="polite"><span>✦</span><div><b>DROPI vous guide</b><span id="toastText">Explorez les sélections par univers et par budget.</span></div></div>
 <div class="overlay" id="loginOverlay"><div class="modal"><button style="float:right;border:0;background:none" onclick="closeLogin()">✕</button><div class="logo">drop<span>i</span></div><h2>Connexion à DROPI</h2><p class="muted">Utilise ton compte existant.</p><form id="loginForm"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required><button class="btn orange" id="loginSubmit">Se connecter</button><p class="message" id="loginMessage"></p></form>
-<button class="linkbtn" id="showSignup" type="button">Créer un compte acheteur</button>
+<button class="linkbtn" id="showSignup" type="button">Créer mon compte DROPI</button>
 <form id="signupForm" hidden>
 <label for="signupName">Nom complet</label><input id="signupName" maxlength="120" autocomplete="name" required>
+<label for="signupRole">Comment souhaitez-vous utiliser DROPI ?</label>
+<select id="signupRole" required style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:5px 0 12px">
+<option value="buyer">Acheteur — acheter et recevoir mes commandes</option>
+<option value="seller">Vendeur — ouvrir ma boutique et vendre</option>
+<option value="delivery">Livreur — effectuer des livraisons</option>
+</select>
 <label for="signupEmail">Adresse e-mail</label><input id="signupEmail" type="email" autocomplete="email" required>
 <label for="signupPassword">Mot de passe (8 caractères minimum)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required>
 <button class="btn orange" id="signupSubmit" type="submit">Créer mon compte</button>
@@ -1655,16 +1661,17 @@ $('showSignup')?.addEventListener('click',()=>{$('loginForm').hidden=true;$('sho
 $('backToLogin')?.addEventListener('click',()=>{$('signupForm').hidden=true;$('loginForm').hidden=false;$('showSignup').hidden=false;$('signupMessage').textContent='';});
 $('signupForm')?.addEventListener('submit',async e=>{
  e.preventDefault();if(!db){$('signupMessage').textContent='Service indisponible. Réessayez plus tard.';return}
- const btn=$('signupSubmit'),name=$('signupName').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;
+ const btn=$('signupSubmit'),name=$('signupName').value.trim(),requestedRole=$('signupRole').value,email=$('signupEmail').value.trim(),password=$('signupPassword').value;
+ if(!['buyer','seller','delivery'].includes(requestedRole)){$('signupMessage').textContent='Veuillez choisir un type de compte valide.';return}
  if(name.length<2){$('signupMessage').textContent='Veuillez saisir votre nom complet.';return}
  btn.disabled=true;btn.textContent='Création…';$('signupMessage').textContent='';
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,requested_role:requestedRole}}});
   if(error)throw error;
   if(data.session&&data.user){
    const {data:profile,error:profileError}=await db.from('profiles').select('role,full_name').eq('id',data.user.id).maybeSingle();
    if(profileError)throw profileError;
-   if(!profile||profile.role!=='buyer')throw new Error('Le profil acheteur n’a pas encore été initialisé. Contactez le support.');
+   if(!profile||profile.role!==requestedRole)throw new Error('Le profil demandé n’a pas encore été initialisé correctement. Contactez le support.');
    $('signupForm').reset();closeLogin();showDashboard(data.user,profile);
   }else{
    $('signupMessage').textContent='Compte créé. Consultez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous.';
