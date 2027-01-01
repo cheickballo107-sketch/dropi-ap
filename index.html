@@ -1739,6 +1739,25 @@ async function loadSellerOrders(){
    }else if(o.order_status==='confirmed'){
     addAction('Passer en préparation',async()=>{const {error}=await db.rpc('dropi_seller_process_order',{p_order_id:o.order_id});if(error)throw error});
    }
+   if(o.order_status==='processing'){
+    try{
+     const {data:acceptedOffer,error:offerError}=await db.rpc('dropi_seller_accepted_delivery_offer',{p_order_id:o.order_id});
+     if(offerError)throw offerError;
+     if(acceptedOffer?.deliverer_id){
+      const offerNote=document.createElement('small');offerNote.className='muted';offerNote.textContent='Offre acceptée : '+(acceptedOffer.deliverer_name||'Livreur')+' · '+Number(acceptedOffer.amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
+      card.append(offerNote);
+      if(!o.deliverer_id){
+       addAction('Affecter le livreur accepté',async()=>{
+        if(acceptedOffer.availability!=='available')throw new Error('Le livreur choisi est actuellement indisponible. Réessayez lorsqu’il sera disponible.');
+        const {error}=await db.rpc('dropi_assign_deliverer',{p_order_id:o.order_id,p_deliverer_id:acceptedOffer.deliverer_id});
+        if(error)throw error;
+       });
+      }else{
+       const assigned=document.createElement('small');assigned.className='muted';assigned.textContent='Livreur déjà affecté à cette commande.';card.append(assigned);
+      }
+     }
+    }catch(offerError){console.warn('DROPI accepted delivery offer',offerError)}
+   }
    if(actions.childElementCount)card.append(actions);
    root.append(card);
   });
