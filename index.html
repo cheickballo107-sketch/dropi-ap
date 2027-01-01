@@ -1323,6 +1323,20 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
  #view-home .home-section-head .linkbtn{font-size:10px}
 }
 </style>
+<style id="dropi-home-accessibility-v26">
+#view-home .home-category-bar.photo-category-bar button{cursor:pointer;text-align:center;min-width:0;overflow:hidden}
+#view-home .home-category-bar.photo-category-bar button img{transition:transform .28s ease,filter .28s ease;transform:scale(1.001)}
+#view-home .home-category-bar.photo-category-bar button:hover img{transform:scale(1.045);filter:saturate(1.05)}
+#view-home .home-category-bar.photo-category-bar button:focus-visible,
+#view-home .home-universe-card:focus-visible,
+#view-home .home-hero-cta:focus-visible{outline:3px solid #d96b3e;outline-offset:3px}
+#view-home .home-category-bar.photo-category-bar button span{display:block;min-height:30px;line-height:1.2;overflow-wrap:anywhere}
+#view-home .home-welcome{background-color:#4b514c}
+#view-home .home-universe-card{background-color:#4b514c}
+@media(hover:none){#view-home .home-category-bar.photo-category-bar button:hover img{transform:none;filter:none}}
+@media(max-width:360px){#view-home .home-category-bar.photo-category-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#view-home .home-category-bar.photo-category-bar button{aspect-ratio:1/1.04!important}}
+@media(prefers-reduced-motion:reduce){#view-home .home-category-bar.photo-category-bar button img{transition:none}}
+</style>
 </head>
 <body>
 <div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-emblem" aria-hidden="true">D</div><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div><div class="splash-loading" aria-hidden="true"></div></div></div>
