@@ -2792,7 +2792,6 @@ function openDropiOtherCommerce(){
   if(intro)intro.textContent='Retrouvez ici les commerçants qui proposent des produits variés ou des spécialités qui ne figurent pas encore dans nos catégories. Cette rubrique accueille les nouveaux métiers et les nouvelles idées de commerce.';
   document.querySelectorAll('#view-boutiques [data-specialty]').forEach(b=>b.classList.toggle('active',(b.dataset.specialty||'')===''));
   navigate('boutiques');
-  if(typeof loadBoutiques==='function')loadBoutiques('');
 }
 </script>
 </body></html>
