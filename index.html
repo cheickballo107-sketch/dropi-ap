@@ -3174,4 +3174,38 @@ async function dropiOpenBoutiques(event){
 })();
 </script>
 
+
+<style id="dropi-boutiques-experience-v2">
+#view-boutiques{--boutique-ink:#30271f;--boutique-muted:#786d63}
+#view-boutiques>.pageintro{position:relative;isolation:isolate;overflow:hidden;margin-bottom:18px;padding:clamp(22px,4vw,38px);border:1px solid #ead9c9;border-radius:22px;background:linear-gradient(112deg,#fff8ef 0%,#fffdf9 54%,#f5e3d5 100%)}
+#view-boutiques>.pageintro:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-65px;bottom:-130px;border:1px solid rgba(181,91,53,.18);border-radius:50%;box-shadow:0 0 0 24px rgba(181,91,53,.035),0 0 0 50px rgba(181,91,53,.025)}
+#view-boutiques>.pageintro .kicker{color:#ad5734;font-weight:900;letter-spacing:.13em}
+#view-boutiques>.pageintro h1{max-width:720px;margin:9px 0;color:#33271f;font-size:clamp(27px,4.5vw,42px);line-height:1.08;letter-spacing:-.035em}
+#view-boutiques>.pageintro p{max-width:650px;color:#75685e;font-size:14px;line-height:1.65}
+#view-boutiques .boutique-search-panel{position:relative;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(280px,1.15fr);align-items:center;gap:22px;margin:18px 0 17px;padding:clamp(17px,2.8vw,24px);border:1px solid #e9dfd5;border-radius:19px;background:#fff;box-shadow:0 8px 25px rgba(49,37,26,.045)}
+#view-boutiques .boutique-search-copy h2{margin:6px 0;color:#382b22;font-size:clamp(17px,2vw,21px);line-height:1.2}
+#view-boutiques .boutique-search-copy p{margin:0;color:#786f67;font-size:12px;line-height:1.55}
+#view-boutiques .boutique-search-form{min-width:0;border:1px solid #e6d9cd;border-radius:13px;box-shadow:0 3px 10px rgba(44,34,25,.035)}
+#view-boutiques .boutique-search-form:focus-within{border-color:#d88964;box-shadow:0 0 0 3px rgba(216,137,100,.13)}
+#view-boutiques .boutique-search-form input{font-size:13px}
+#view-boutiques .boutique-specialties{gap:9px;padding:8px 1px 17px}
+#view-boutiques .boutique-specialties button{border-color:#e9dfd6;background:#fff;color:#57483d;font-size:11px;font-weight:750;box-shadow:0 2px 7px rgba(45,34,24,.035)}
+#view-boutiques .boutique-specialties button.active{border-color:#b95d38;background:#b95d38;color:#fff;box-shadow:0 5px 13px rgba(185,93,56,.16)}
+#view-boutiques .section-head{align-items:center;margin:8px 0 3px}
+#view-boutiques .section-head h2{color:#35291f;font-size:clamp(19px,2.4vw,24px);letter-spacing:-.025em}
+#view-boutiques .boutique-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:14px 0 24px}
+#view-boutiques .boutique-card{position:relative;align-items:center;min-height:150px;gap:15px;padding:18px;border:1px solid #e9e0d8;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#fffdfa 100%);box-shadow:0 6px 20px rgba(49,37,26,.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#view-boutiques .boutique-card:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:3px;border-radius:0 4px 4px 0;background:linear-gradient(#e7a17e,#b75b37);opacity:.75}
+#view-boutiques .boutique-card:hover{transform:translateY(-3px);border-color:#dfb69f;box-shadow:0 13px 28px rgba(49,37,26,.085)}
+#view-boutiques .boutique-mark{width:58px;height:58px;border:1px solid #f0d8c9;border-radius:18px;background:linear-gradient(145deg,#fff0e6,#f3c8ad);color:#914323;font-size:25px;box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(165,83,46,.08)}
+#view-boutiques .boutique-card h3{margin:0 0 7px;color:#302820;font-size:16px;line-height:1.25}
+#view-boutiques .boutique-card p{margin:0 0 9px;color:#776e66;font-size:12px;line-height:1.55}
+#view-boutiques .boutique-card small{margin:0 0 12px;color:#9a644b;font-size:10px;font-weight:750}
+#view-boutiques .boutique-card .btn{min-height:39px;border-radius:11px;font-size:11px;font-weight:800}
+#view-boutiques>.notice{border-radius:14px;background:#fffaf4;border-color:#eee0d2;color:#74675d}
+@media(max-width:700px){#view-boutiques .boutique-search-panel{grid-template-columns:1fr;gap:13px}}
+@media(max-width:620px){#view-boutiques>.pageintro{padding:22px 18px;border-radius:18px}#view-boutiques .boutique-grid{grid-template-columns:1fr;gap:11px}#view-boutiques .boutique-card{min-height:0;padding:16px 14px 16px 17px;gap:12px}#view-boutiques .boutique-mark{width:50px;height:50px;border-radius:15px;font-size:22px}#view-boutiques .boutique-card .btn{width:100%}#view-boutiques .boutique-search-form .btn{min-width:0}}
+@media(prefers-reduced-motion:reduce){#view-boutiques .boutique-card{transition:none}}
+</style>
+
 </body></html>
