@@ -1854,6 +1854,7 @@ async function loadBoutiques(term=''){
 let currentBoutiqueRows=[];
 let currentBoutiqueName='';
 let currentBoutiqueTier='all';
+let currentBoutiqueAvailableOnly=false;
 function getBoutiqueTierGroups(){
  const priced=[],unpriced=[];
  currentBoutiqueRows.forEach((product,index)=>{
@@ -1883,7 +1884,7 @@ function getBoutiqueTierGroups(){
 }
 function renderBoutiqueTier(tier){
  currentBoutiqueTier=tier;
- const groups=getBoutiqueTierGroups(),baseSelected=groups[tier]||groups.all;const query=String($('dropiBoutiqueProductSearch')?.value||'').trim().toLocaleLowerCase('fr');const selected=baseSelected.filter(p=>!query||[p.name,p.description,p.shop_name].join(' ').toLocaleLowerCase('fr').includes(query));
+ const groups=getBoutiqueTierGroups(),baseSelected=groups[tier]||groups.all;const query=String($('dropiBoutiqueProductSearch')?.value||'').trim().toLocaleLowerCase('fr');const selected=baseSelected.filter(p=>(!query||[p.name,p.description,p.shop_name,p.category_name,p.category].join(' ').toLocaleLowerCase('fr').includes(query))&&(!currentBoutiqueAvailableOnly||Number(p.stock)>0));
  const labels={all:'Tous les articles',accessible:'Prix accessibles',equilibre:'Milieu de gamme',premium:'Haut de gamme'};
  const controls=$('boutiqueQualityFilters');
  if(controls)controls.querySelectorAll('button').forEach(b=>{
@@ -1934,7 +1935,7 @@ async function openBoutiqueProducts(shopId,shopName,shopData={}){
  const availableStat=document.createElement('div');availableStat.className='dropi-storefront-stat';const availableValue=document.createElement('b');availableValue.id='dropiStorefrontAvailableCount';availableValue.textContent='…';const availableLabel=document.createElement('span');availableLabel.textContent='disponibles';availableStat.append(availableValue,availableLabel);
  const trust=document.createElement('div');trust.className='dropi-storefront-trust';trust.textContent='Articles publiés par le commerçant';
  stats.append(stat,availableStat,trust);storefront.append(top,stats);
- const browse=document.createElement('div');browse.className='dropi-storefront-tools';browse.setAttribute('role','search');const searchLabel=document.createElement('label');searchLabel.className='dropi-storefront-search-label';searchLabel.textContent='Rechercher dans cette boutique';const searchRow=document.createElement('div');searchRow.className='dropi-storefront-search-row';const searchInput=document.createElement('input');searchInput.type='search';searchInput.id='dropiBoutiqueProductSearch';searchInput.placeholder='Nom ou description d’un article…';searchInput.setAttribute('aria-label','Rechercher un article dans cette boutique');const clearSearch=document.createElement('button');clearSearch.type='button';clearSearch.className='dropi-storefront-clear';clearSearch.textContent='Effacer';clearSearch.addEventListener('click',()=>{searchInput.value='';renderBoutiqueTier(currentBoutiqueTier);searchInput.focus()});searchInput.addEventListener('input',()=>renderBoutiqueTier(currentBoutiqueTier));searchRow.append(searchInput,clearSearch);searchLabel.append(searchRow);browse.append(searchLabel);storefront.append(browse);
+ const browse=document.createElement('div');browse.className='dropi-storefront-tools';browse.setAttribute('role','search');const searchLabel=document.createElement('label');searchLabel.className='dropi-storefront-search-label';searchLabel.textContent='Rechercher dans cette boutique';const searchRow=document.createElement('div');searchRow.className='dropi-storefront-search-row';const searchInput=document.createElement('input');searchInput.type='search';searchInput.id='dropiBoutiqueProductSearch';searchInput.placeholder='Nom ou description d’un article…';searchInput.setAttribute('aria-label','Rechercher un article dans cette boutique');const clearSearch=document.createElement('button');clearSearch.type='button';clearSearch.className='dropi-storefront-clear';clearSearch.textContent='Effacer';clearSearch.addEventListener('click',()=>{searchInput.value='';renderBoutiqueTier(currentBoutiqueTier);searchInput.focus()});searchInput.addEventListener('input',()=>renderBoutiqueTier(currentBoutiqueTier));searchRow.append(searchInput,clearSearch);searchLabel.append(searchRow);const availability=document.createElement('button');availability.type='button';availability.className='dropi-storefront-availability';availability.textContent='Afficher uniquement les articles disponibles';availability.setAttribute('aria-pressed','false');availability.addEventListener('click',()=>{currentBoutiqueAvailableOnly=!currentBoutiqueAvailableOnly;availability.classList.toggle('active',currentBoutiqueAvailableOnly);availability.setAttribute('aria-pressed',String(currentBoutiqueAvailableOnly));availability.textContent=currentBoutiqueAvailableOnly?'Afficher tous les articles':'Afficher uniquement les articles disponibles';renderBoutiqueTier(currentBoutiqueTier)});browse.append(searchLabel,availability);storefront.append(browse);
  let filters=$('boutiqueQualityFilters');
  if(!filters){
   filters=document.createElement('section');
@@ -3226,5 +3227,10 @@ async function dropiOpenBoutiques(event){
 .dropi-storefront-clear{flex:none;padding:0 14px;border:1px solid #e6d9cd;border-radius:11px;background:#fff;color:#77533e;font-size:11px;font-weight:800;cursor:pointer}
 .dropi-storefront-clear:hover{background:#fff5ed;border-color:#d8a58a}
 @media(max-width:480px){.dropi-storefront-search-row input{height:41px}.dropi-storefront-clear{padding:0 11px}}
+</style>
+<style id="dropi-storefront-availability-v1">
+.dropi-storefront-availability{display:inline-flex;align-items:center;min-height:36px;margin-top:9px;padding:0 12px;border:1px solid #e5d8cc;border-radius:10px;background:#fff;color:#655043;font-size:11px;font-weight:800;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.dropi-storefront-availability:hover{border-color:#d9a78e;background:#fff8f2}
+.dropi-storefront-availability.active{border-color:#b85d39;background:#fff0e7;color:#a44b2b}
 </style>
 </body></html>
