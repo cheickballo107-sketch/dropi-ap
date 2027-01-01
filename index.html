@@ -1070,6 +1070,41 @@ header .top{min-height:72px;gap:clamp(12px,2vw,24px)}
 }
 @media(prefers-reduced-motion:reduce){#view-home .category,#view-home .product{transition:none}}
 
+
+/* DROPI — direction artistique éditoriale, chaleureuse et commerciale */
+:root{--dropi-paper:#fbf7f0;--dropi-paper-deep:#f3ece1;--dropi-orange:#e96324;--dropi-orange-dark:#b9431d;--dropi-ink:#211d19;--dropi-muted:#756e65;--dropi-stroke:#e9e0d5}
+body{background:var(--dropi-paper);color:var(--dropi-ink)}
+header{background:rgba(251,247,240,.96);border-bottom:1px solid var(--dropi-stroke);box-shadow:0 4px 18px rgba(47,35,24,.045)}
+.logo{letter-spacing:-1.7px}
+.search{background:#f3eee7;border-color:#e8dfd4;border-radius:999px}
+.search:focus-within{background:#fff;border-color:#e7a27e;box-shadow:0 0 0 4px rgba(233,99,36,.10)}
+.mainnav button{border-radius:999px;color:#625b53}
+.mainnav button.active{background:#f8e8dc;color:var(--dropi-orange-dark);box-shadow:inset 0 0 0 1px #efd2bf}
+#view-home .campaign{border-radius:8px;box-shadow:0 14px 36px rgba(47,35,24,.10)}
+#view-home .campaign-copy h2,#view-home .section-head h2,#view-home .portal-head h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-1.1px}
+#view-home .campaign-copy h2{line-height:1.02;text-wrap:balance}
+#view-home .campaign-copy h2 em,#view-home .campaign-copy h2 strong{color:#f5a477}
+#view-home .campaign-copy p{line-height:1.7}
+#view-home .campaign-copy .btn{border-radius:5px}
+#view-home .section-head{border-bottom:1px solid var(--dropi-stroke);padding-bottom:12px}
+#view-home .section-head h2{font-size:clamp(23px,2.5vw,31px)}
+#view-home .category,#view-home .product{border:1px solid var(--dropi-stroke);border-radius:8px;background:#fffdfa;box-shadow:0 3px 12px rgba(47,35,24,.035)}
+#view-home .category img{background:#eee7dd}
+#view-home .cattext b{color:#29231e}
+#view-home .product .price{color:var(--dropi-orange-dark)}
+#view-home .category:hover,#view-home .product:hover{border-color:#e9b99c;box-shadow:0 12px 25px rgba(47,35,24,.085)}
+#view-home .universes>.pagecard{border:1px solid var(--dropi-stroke);border-radius:10px;background:#fffdfa}
+#view-home .btn.orange,#accountBtn{background:var(--dropi-orange);border-color:var(--dropi-orange);border-radius:6px}
+body.professional-mode{background:#f8f6f2}
+body.professional-mode .professional-bar{border-color:var(--dropi-stroke);border-radius:10px;background:#fffdfa}
+body.professional-mode #view-seller-space .portal-head,body.professional-mode #view-deliverer-space .portal-head{border-radius:10px}
+@media(max-width:700px){
+ #view-home .campaign{border-radius:8px;min-height:390px}
+ #view-home .campaign-copy h2{font-size:clamp(30px,8.2vw,42px)}
+ #view-home .section-head{padding-bottom:10px}
+ #view-home .category,#view-home .product{border-radius:7px}
+}
+
 </style>
 </head>
 <body>
