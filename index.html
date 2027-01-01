@@ -1220,12 +1220,8 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
  padding:10px;box-shadow:0 6px 18px rgba(67,47,31,.045);transition:transform .2s,border-color .2s
 }
 .home-category-bar.photo-category-bar button:hover{transform:translateY(-3px);border-color:#d99a73}
-.home-category-bar.photo-category-bar button img{display:none!important}
-.home-category-bar.photo-category-bar button:before{
- content:attr(data-mark);width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
- background:linear-gradient(145deg,#f4e4d2,#e9d3bb);color:#875335;font-size:22px;font-weight:900;
- border:1px solid #e3cdb5
-}
+.home-category-bar.photo-category-bar button img{display:block!important;width:100%;height:clamp(92px,28vw,150px);object-fit:cover;object-position:center;background:#eee7de;filter:none!important;opacity:1!important}
+.home-category-bar.photo-category-bar button:before{display:none!important;content:none!important}
 .home-category-bar.photo-category-bar button span{font-size:11px;font-weight:850;text-align:center;line-height:1.25}
 .section-head h2{color:#33271f}
 .product,.pagecard,.brand-tile,.category,.value-card{
@@ -1253,6 +1249,12 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 }
 @media(max-width:360px){.home-category-bar.photo-category-bar button span{font-size:10px}}
 </style>
+<style id="dropi-home-photo-layout">
+.home-category-bar.photo-category-bar button{aspect-ratio:auto!important;min-height:0;padding:0 0 10px;gap:0;overflow:hidden;border-radius:16px;background:#fffdf9;box-shadow:0 5px 18px rgba(50,38,28,.07)}
+.home-category-bar.photo-category-bar button span{display:block;padding:10px 5px 0;font-size:12px;font-weight:850;line-height:1.25;text-align:center;color:#45372c}
+@media(max-width:760px){.home-category-bar.photo-category-bar{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.home-category-bar.photo-category-bar button img{height:clamp(94px,27vw,118px)}}
+@media(max-width:360px){.home-category-bar.photo-category-bar button img{height:88px}.home-category-bar.photo-category-bar button span{font-size:10px}}
+</style>
 </head>
 <body>
 <div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-emblem" aria-hidden="true">D</div><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div><div class="splash-loading" aria-hidden="true"></div></div></div>
@@ -1263,7 +1265,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <section class="home-welcome"><div class="home-welcome-copy"><div class="kicker">LE MARCHÉ EN LIGNE · ABIDJAN & INTERNATIONAL</div><h1>Faites votre marché depuis chez vous.</h1><p>Découvrez les produits des marchands, choisissez vos articles et faites-vous livrer.</p></div></section>
 <section class="home-category-bar photo-category-bar" aria-label="Acheter par catégorie">
 <button onclick="categorySearch('téléphone smartphone iPhone Samsung')"><img loading="lazy" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=420&q=85" alt=""><span>Téléphones</span></button>
-<button onclick="categorySearch('ordinateur informatique tablette')"><img loading="lazy" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=420&q=85" alt=""><span>Informatique</span></button>
+<button onclick="categorySearch('ordinateur informatique tablette')"><img loading="lazy" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=420&q=85" alt=""><span>IT</span></button>
 <button onclick="categorySearch('vêtements mode chaussures')"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=420&q=85" alt=""><span>Mode</span></button>
 <button onclick="categorySearch('maison cuisine décoration')"><img loading="lazy" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=420&q=85" alt=""><span>Maison</span></button>
 <button onclick="categorySearch('beauté parfums soins')"><img loading="lazy" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=420&q=85" alt=""><span>Beauté</span></button>
