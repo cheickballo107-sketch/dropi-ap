@@ -1409,7 +1409,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <a class="dropi-skip-link" href="#view-home">Aller au contenu principal</a>
 <div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-emblem" aria-hidden="true">D</div><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div><div class="splash-loading" aria-hidden="true"></div></div></div>
 
-<header><div class="wrap top"><a class="logo" href="#" onclick="navigate('home');return false">drop<span>i</span></a><div class="location">CÔTE D’IVOIRE · ABIDJAN</div><label class="search">⌕ <input id="search" type="search" aria-label="Rechercher des produits" placeholder="Rechercher sacs, chaussures, produits…"></label><button class="btn orange" id="accountBtn" onclick="openLogin()">Connexion</button></div><nav class="wrap mainnav" id="topnav" aria-label="Navigation principale"><button class="active" data-view="home">Accueil</button><button data-view="boutiques">Boutiques</button><button data-view="africa">Afrique & traditions</button><button data-view="world">Mode mondiale</button><button data-view="marketplace">Tous les produits</button><button data-view="cuisine">Marché du mois</button><button data-view="brands">Grandes marques</button><button data-view="watches">Montres</button><button data-view="wholesale">Grossistes</button><button data-view="delivery">Livraison</button><button data-view="adjamestreet">Adjamé Street</button><button data-view="photostudio">Photo Studio</button><button data-view="seller-space">Espace vendeur</button><button data-view="deliverer-space">Espace livreur</button><button data-view="admin-space">Administration</button><button class="data-mode" id="dataModeBtn" type="button" aria-pressed="true" onclick="toggleDataMode()">Économie de données : activée</button></nav></header>
+<header><div class="wrap top"><a class="logo" href="#" onclick="navigate('home');return false">drop<span>i</span></a><div class="location">CÔTE D’IVOIRE · ABIDJAN</div><label class="search">⌕ <input id="search" type="search" aria-label="Rechercher des produits" placeholder="Rechercher sacs, chaussures, produits…"></label><button class="btn orange" id="accountBtn" onclick="openLogin()">Connexion</button></div><nav class="wrap mainnav" id="topnav" aria-label="Navigation principale"><button class="active" data-view="home">Accueil</button><button data-view="boutiques">Boutiques</button><button type="button" onclick="openDropiOtherCommerce()">Autres commerces</button><button data-view="africa">Afrique & traditions</button><button data-view="world">Mode mondiale</button><button data-view="marketplace">Tous les produits</button><button data-view="cuisine">Marché du mois</button><button data-view="brands">Grandes marques</button><button data-view="watches">Montres</button><button data-view="wholesale">Grossistes</button><button data-view="delivery">Livraison</button><button data-view="adjamestreet">Adjamé Street</button><button data-view="photostudio">Photo Studio</button><button data-view="seller-space">Espace vendeur</button><button data-view="deliverer-space">Espace livreur</button><button data-view="admin-space">Administration</button><button class="data-mode" id="dataModeBtn" type="button" aria-pressed="true" onclick="toggleDataMode()">Économie de données : activée</button></nav></header>
 <main class="wrap" id="main-content" tabindex="-1">
 <div class="view active" id="view-home">
 <section class="home-welcome"><div class="home-welcome-copy"><div class="kicker">LE MARCHÉ EN LIGNE · ABIDJAN & INTERNATIONAL</div><h1>Faites votre marché depuis chez vous.</h1><p>Découvrez les produits des marchands, choisissez vos articles et faites-vous livrer.</p><button class="btn orange home-hero-cta" type="button" onclick="navigate('marketplace')">Explorer les produits <span aria-hidden="true">→</span></button></div></section>
@@ -2783,4 +2783,16 @@ img,video,canvas,svg{max-width:100%}
   }
 }
 </style>
+
+<script id="dropi-other-commerce-mvp-v1">
+function openDropiOtherCommerce(){
+  const heading=document.querySelector('#view-boutiques .pageintro h1');
+  const intro=document.querySelector('#view-boutiques .pageintro .muted');
+  if(heading)heading.textContent='Autres commerces';
+  if(intro)intro.textContent='Retrouvez ici les commerçants qui proposent des produits variés ou des spécialités qui ne figurent pas encore dans nos catégories. Cette rubrique accueille les nouveaux métiers et les nouvelles idées de commerce.';
+  document.querySelectorAll('#view-boutiques [data-specialty]').forEach(b=>b.classList.toggle('active',(b.dataset.specialty||'')===''));
+  navigate('boutiques');
+  if(typeof loadBoutiques==='function')loadBoutiques('');
+}
+</script>
 </body></html>
