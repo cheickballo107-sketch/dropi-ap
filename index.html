@@ -1316,7 +1316,7 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
   <article class="portal-card"><span>02 · Commerce</span><h3>Boutiques & annonces</h3><p>Suivre les boutiques, les produits et les signalements.</p></article>
   <article class="portal-card"><span>03 · Opérations</span><h3>Commandes & livraisons</h3><p>Suivre les opérations réelles et traiter les incidents.</p></article>
   <article class="portal-card"><span>04 · Confiance</span><h3>Sécurité & paiements</h3><p>Accéder aux contrôles autorisés, journaux et états de paiement.</p></article>
- </div><div class="notice">Cette page ne donne aucun privilège supplémentaire. Les fonctions d’administration restent protégées par les rôles et contrôles RLS côté serveur.</div><section class="seller-workspace" id="adminOps"><div class="seller-panel"><h2>Centre de supervision</h2><p class="muted">Indicateurs financiers et alertes provenant directement des fonctions administrateur Supabase.</p><button class="btn orange" type="button" id="adminRefresh">Actualiser les indicateurs</button><div id="adminOpsStatus" class="seller-status" aria-live="polite"></div><div id="adminHealth" class="dashgrid"></div><h3>Alertes financières</h3><div id="adminAlerts"></div><h3>Rapprochement des paiements</h3><div id="adminPayments"></div><h3>Journal détaillé des paiements · actualisation automatique</h3><p class="muted">Suivi des paiements enregistrés et des notifications prestataire reçues. Actualisation toutes les 15 secondes.</p><button class="btn ghost" type="button" id="adminPaymentRefresh">Actualiser maintenant</button> <button class="btn orange" type="button" id="adminReconcileBtn">Réconcilier les paiements Sandbox</button><div id="adminPaymentMonitorStatus" class="seller-status" aria-live="polite"></div><div id="adminPaymentMonitor"></div></div></section>
+ </div><div class="notice">Cette page ne donne aucun privilège supplémentaire. Les fonctions d’administration restent protégées par les rôles et contrôles RLS côté serveur.</div><section class="seller-workspace" id="adminOps"><div class="seller-panel"><h2>Centre de supervision</h2><p class="muted">Indicateurs financiers et alertes provenant directement des fonctions administrateur Supabase.</p><button class="btn orange" type="button" id="adminRefresh">Actualiser les indicateurs</button><div id="adminOpsStatus" class="seller-status" aria-live="polite"></div><div id="adminHealth" class="dashgrid"></div><h3>Alertes financières</h3><div id="adminAlerts"></div><h3>Rapprochement des paiements</h3><div id="adminPayments"></div><h3>Journal détaillé des paiements · actualisation automatique</h3><p class="muted">Suivi des paiements enregistrés et des notifications prestataire reçues. Actualisation toutes les 15 secondes.</p><button class="btn ghost" type="button" id="adminPaymentRefresh">Actualiser maintenant</button> <button class="btn orange" type="button" id="adminReconcileBtn">Réconcilier les paiements Sandbox</button><div id="adminPaymentMonitorStatus" class="seller-status" aria-live="polite"></div><div id="adminPaymentMonitor"></div><h3>Dossiers de retour et remboursements</h3><p class="muted">Consultation sécurisée des demandes, décisions et historiques. Le remboursement reste bloqué tant que le financement n’est pas garanti.</p><div id="adminReturnCases"></div></div></section>
 </div>
 <section id="dashboard" class="dashboard"><div class="section-head"><div><div class="kicker">Mon espace DROPI</div><h2 id="dashTitle">Tableau de bord</h2><div class="muted" id="dashUser"></div></div><button class="btn ghost" onclick="logout()">Déconnexion</button></div><div class="notice" id="roleNotice"></div><div class="dashgrid" id="dashCards"></div></section>
 </main>
@@ -1516,6 +1516,45 @@ async function attachDeliveryNegotiationOptions(orderId,row,orderStatus){
   if(neg.status==='open'&&!offers.length)info.textContent+=' En attente des propositions des livreurs.';
  }catch(e){info.textContent='Négociation indisponible : '+(e.message||'erreur inconnue')}
 }
+async function loadDropiReturnCases(root,isAdmin=false){
+ if(!root||!db)return;
+ root.replaceChildren();
+ const status=document.createElement('p');status.className='muted';status.textContent='Chargement des dossiers de retour…';root.append(status);
+ try{
+  const {data,error}=await db.rpc('dropi_list_my_return_cases',{p_limit:50,p_offset:0});
+  if(error)throw error;
+  const rows=data?.items||[];root.replaceChildren();
+  if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun dossier de retour enregistré.';root.append(empty);return}
+  const labels={OPEN:'Ouvert',UNDER_REVIEW:'En examen',APPROVED:'Approuvé',REJECTED:'Refusé',RETURN_PENDING:'Retour à organiser',RETURNING:'Retour en cours',COMPLETED:'Terminé',CANCELLED:'Annulé'};
+  rows.forEach(item=>{
+   const card=document.createElement('article');card.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent='Retour · commande '+String(item.order_id||'').slice(0,8).toUpperCase();
+   const detail=document.createElement('small');detail.textContent=(labels[item.status]||item.status||'État inconnu')+' · '+(item.reason||'Motif non précisé')+' · demandé '+Number(item.requested_refund_fcfa||0).toLocaleString('fr-FR')+' FCFA'+(item.approved_refund_fcfa!=null?' · approuvé '+Number(item.approved_refund_fcfa).toLocaleString('fr-FR')+' FCFA':'');
+   meta.append(title,detail);card.append(meta);
+   const button=document.createElement('button');button.type='button';button.className='btn ghost';button.textContent='Voir le dossier';
+   button.onclick=async()=>{
+    button.disabled=true;
+    try{
+     const {data,error}=await db.rpc('dropi_get_return_case',{p_return_case_id:item.id});if(error)throw error;
+     let panel=card.querySelector('.dropi-return-details');
+     if(panel){panel.remove();button.textContent='Voir le dossier';return}
+     panel=document.createElement('div');panel.className='dropi-return-details';panel.style.cssText='flex-basis:100%;width:100%;padding:12px;border-top:1px solid #eee';
+     const c=data?.case||{};
+     const description=document.createElement('p');description.textContent=c.description||'Aucune description fournie.';
+     const decision=document.createElement('p');decision.textContent='Décision : '+(c.decision_notes||'En attente de décision.');
+     const history=document.createElement('div');history.className='muted';
+     (data?.events||[]).forEach(ev=>{const line=document.createElement('p');line.textContent=new Date(ev.created_at).toLocaleString('fr-FR')+' · '+ev.event_type;history.append(line)});
+     panel.append(description,decision,history);
+     if(isAdmin){const funding=document.createElement('p');funding.className='muted';funding.textContent='Garanties de financement : '+((data?.funding||[]).length)+' entrée(s) administratives. Une garantie doit être confirmée par un mécanisme de financement vérifié avant tout remboursement.';panel.append(funding)}
+     card.append(panel);button.textContent='Masquer le dossier';
+    }catch(e){detail.textContent='Dossier indisponible : '+(e.message||'erreur inconnue')}
+    finally{button.disabled=false}
+   };
+   card.append(button);root.append(card);
+  });
+ }catch(e){root.replaceChildren();const error=document.createElement('p');error.className='seller-status error';error.textContent='Dossiers de retour indisponibles : '+(e.message||'erreur inconnue');root.append(error)}
+}
 async function loadBuyerDashboard(){
  const root=$('dashCards');if(!root||!db||currentProfile?.role!=='buyer')return;
  root.replaceChildren();
@@ -1526,6 +1565,12 @@ async function loadBuyerDashboard(){
  const paymentInfo=document.createElement('p');paymentInfo.className='muted';paymentInfo.textContent='Historique des paiements de livraison associés à vos commandes.';
  const paymentList=document.createElement('div');paymentList.id='buyerPaymentHistory';
  paymentPanel.append(paymentHeading,paymentInfo,paymentList);root.append(paymentPanel);
+ const returnPanel=document.createElement('section');returnPanel.className='seller-panel';returnPanel.style.gridColumn='1/-1';
+ const returnHeading=document.createElement('h3');returnHeading.textContent='Mes retours et remboursements';
+ const returnInfo=document.createElement('p');returnInfo.className='muted';returnInfo.textContent='Consultez l’état de vos demandes de retour et le suivi des décisions.';
+ const returnList=document.createElement('div');returnList.id='buyerReturnCases';
+ returnPanel.append(returnHeading,returnInfo,returnList);root.append(returnPanel);
+ await loadDropiReturnCases(returnList,false);
  try{
   const {data,error}=await db.from('delivery_payment_records').select('id,order_id,total_amount_fcfa,dropi_commission_fcfa,deliverer_amount_fcfa,currency_code,payment_method,payment_status,created_at').order('created_at',{ascending:false}).limit(20);
   if(error)throw error;
@@ -1605,6 +1650,7 @@ $('adminReconcileBtn')?.addEventListener('click',async()=>{
   status.className='seller-status success';
   status.textContent='Rapprochement terminé · '+Number(s.scanned||0)+' examiné(s), '+Number(s.settled||0)+' confirmé(s), '+Number(s.failed||0)+' échec(s) confirmé(s), '+Number(s.pending||0)+' en attente, '+Number(s.skipped||0)+' ignoré(s), '+Number(s.errors||0)+' erreur(s).';
   await loadAdminPaymentMonitor();
+  await loadDropiReturnCases($('adminReturnCases'),true);
  }catch(e){
   status.className='seller-status error';
   status.textContent='Rapprochement non terminé : '+(e.message||'erreur inconnue')+'. Aucun paiement incertain ne doit être relancé manuellement.';
