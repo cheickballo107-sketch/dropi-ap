@@ -1518,7 +1518,7 @@ async function attachDeliveryNegotiationOptions(orderId,row,orderStatus){
 }
 async function attachDeliveryNegotiationOptions(orderId,orderStatus,row){
  if(!['confirmed','processing'].includes(orderStatus))return;
- const panel=document.createElement('div');panel.className='buyer-order-details';panel.style.marginTop='10px';
+ const panel=document.createElement('div');panel.className='buyer-order-details dropi-delivery-payment-panel';panel.style.marginTop='10px';
  const heading=document.createElement('b');heading.textContent='Négociation des frais de livraison';
  const info=document.createElement('p');info.className='muted';info.textContent='Demandez des propositions aux livreurs disponibles. La négociation expire automatiquement.';
  const start=document.createElement('button');start.type='button';start.className='btn ghost';start.textContent='Ouvrir / consulter la négociation';
@@ -1616,6 +1616,45 @@ async function attachBuyerNegotiationControls(orderId,row,orderStatus){
   }catch(e){status.textContent='Négociation indisponible : '+(e.message||'erreur inconnue')}
  }
  await refresh();
+}
+async function attachDeliveryNegotiationOptions(orderId,row,orderStatus){
+ const panel=document.createElement('div');panel.className='buyer-order-details dropi-negotiation-panel';panel.style.marginTop='10px';
+ const heading=document.createElement('b');heading.textContent='Négociation des frais de livraison';
+ const status=document.createElement('p');status.className='muted';status.textContent='Chargement des offres…';
+ panel.append(heading,status);row.append(panel);
+ const render=async()=>{
+  const {data,error}=await db.rpc('dropi_buyer_delivery_negotiation',{p_order_id:orderId});if(error)throw error;
+  panel.querySelectorAll('.dropi-negotiation-content').forEach(x=>x.remove());
+  const content=document.createElement('div');content.className='dropi-negotiation-content';panel.append(content);
+  const negotiation=data?.negotiation||null;const offers=Array.isArray(data?.offers)?data.offers:[];
+  if(!negotiation||['expired','cancelled','rejected'].includes(negotiation.status)){
+   status.textContent='Aucune négociation active.';
+   if(orderStatus==='processing'){
+    const start=document.createElement('button');start.type='button';start.className='btn orange';start.textContent='Demander des offres de livraison';
+    start.onclick=async()=>{start.disabled=true;status.textContent='Ouverture sécurisée de la négociation…';try{const {error}=await db.rpc('start_delivery_negotiation',{p_order_id:orderId});if(error)throw error;await render()}catch(e){status.textContent='Négociation impossible : '+(e.message||'erreur');start.disabled=false}};
+    content.append(start);
+   }else{status.textContent='La négociation sera disponible lorsque la commande sera en préparation.'}
+   return;
+  }
+  status.textContent='Négociation : '+(negotiation.status==='open'?'ouverte':negotiation.status==='accepted'?'offre acceptée':negotiation.status)+' · expiration '+new Date(negotiation.expires_at).toLocaleString('fr-FR');
+  if(!offers.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='En attente des propositions des livreurs.';content.append(empty)}
+  offers.forEach(offer=>{
+   const line=document.createElement('div');line.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent=Number(offer.amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
+   const detail=document.createElement('small');detail.textContent='Offre · '+(offer.status==='pending'?'En attente':offer.status==='accepted'?'Acceptée':offer.status==='rejected'?'Refusée':offer.status);
+   meta.append(title,detail);line.append(meta);
+   if(negotiation.status==='open'&&offer.status==='pending'){
+    const accept=document.createElement('button');accept.type='button';accept.className='btn orange';accept.textContent='Accepter cette offre';
+    accept.onclick=async()=>{accept.disabled=true;detail.textContent='Validation et création du devis…';try{const {error}=await db.rpc('accept_delivery_offer',{p_offer_id:offer.id});if(error)throw error;await render();await attachDeliveryPaymentOptions(orderId,row)}catch(e){detail.textContent='Acceptation impossible : '+(e.message||'erreur');accept.disabled=false}};
+    line.append(accept);
+   }
+   content.append(line);
+  });
+  if(negotiation.status==='open'&&!offers.length){const refresh=document.createElement('button');refresh.type='button';refresh.className='btn ghost';refresh.textContent='Actualiser les offres';refresh.onclick=()=>render().catch(e=>status.textContent=e.message||'Erreur');content.append(refresh)}
+  if(negotiation.status==='accepted'){const note=document.createElement('p');note.className='muted';note.textContent='Le devis a été créé. Vous pouvez procéder au paiement dans la section ci-dessus.';content.append(note)}
+ };
+ try{await render()}catch(e){status.textContent='Négociation indisponible : '+(e.message||'erreur inconnue')}
 }
 async function loadBuyerDashboard(){
  const root=$('dashCards');if(!root||!db||currentProfile?.role!=='buyer')return;
@@ -1750,6 +1789,31 @@ async function loadDelivererNegotiations(){
   });
  }catch(e){root.replaceChildren();const err=document.createElement('p');err.className='seller-status error';err.textContent='Négociations indisponibles : '+(e.message||'erreur');root.append(err)}
 }
+async function loadDelivererNegotiations(){
+ const root=$('delivererNegotiations');if(!root||!db||currentProfile?.role!=='delivery')return;
+ root.replaceChildren();
+ try{
+  const {data,error}=await db.rpc('dropi_deliverer_open_negotiations',{p_limit:30});if(error)throw error;
+  const rows=data||[];
+  if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucune négociation ouverte pour le moment. Passez disponible pour recevoir les nouvelles demandes.';root.append(empty);return}
+  rows.forEach(n=>{
+   const card=document.createElement('article');card.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent='Commande '+String(n.order_id).slice(0,8).toUpperCase()+' · '+(n.shop_name||'Boutique');
+   const detail=document.createElement('small');detail.textContent='Commande '+Number(n.order_total||0).toLocaleString('fr-FR')+' FCFA · '+Number(n.offer_count||0)+'/5 offres · expire '+new Date(n.negotiation_expires_at).toLocaleString('fr-FR');
+   meta.append(title,detail);card.append(meta);
+   if(n.my_offer_id){const own=document.createElement('p');own.className='muted';own.textContent='Votre proposition : '+Number(n.my_offer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA · déjà envoyée';card.append(own)}
+   else{
+    const amount=document.createElement('input');amount.type='number';amount.min='100';amount.max='1000000';amount.step='1';amount.inputMode='numeric';amount.className='input';amount.placeholder='Votre tarif en FCFA';amount.setAttribute('aria-label','Votre tarif de livraison en FCFA');
+    const send=document.createElement('button');send.type='button';send.className='btn orange';send.textContent='Envoyer mon offre';
+    const feedback=document.createElement('p');feedback.className='muted';
+    send.onclick=async()=>{const value=Number(amount.value);if(!Number.isSafeInteger(value)||value<100||value>1000000){feedback.textContent='Entrez un montant entier entre 100 et 1 000 000 FCFA.';return}send.disabled=true;amount.disabled=true;feedback.textContent='Envoi sécurisé de votre proposition…';try{const {error}=await db.rpc('submit_delivery_offer',{p_negotiation_id:n.negotiation_id,p_amount_fcfa:value});if(error)throw error;feedback.textContent='Offre envoyée. L’acheteur pourra l’accepter.';await loadDelivererNegotiations()}catch(e){feedback.textContent='Envoi impossible : '+(e.message||'erreur');send.disabled=false;amount.disabled=false}};
+    card.append(amount,send,feedback);
+   }
+   root.append(card);
+  });
+ }catch(e){const error=document.createElement('p');error.className='seller-status error';error.textContent='Négociations indisponibles : '+(e.message||'erreur');root.append(error)}
+}
 async function loadDelivererWorkspace(){
  const root=$('delivererMissions'),status=$('delivererStatus');
  if(!root||!db||!currentUser||currentProfile?.role!=='delivery')return;
@@ -1799,7 +1863,7 @@ async function loadDelivererWorkspace(){
     negotiationList.append(item);
    });
   }catch(e){negotiationStatus.textContent='Demandes indisponibles : '+(e.message||'erreur inconnue')}
-  await loadRolePaymentHistory('delivererPayments','delivererPaymentsStatus','delivery');
+  await loadDelivererNegotiations();\n  await loadRolePaymentHistory('delivererPayments','delivererPaymentsStatus','delivery');
   await loadDelivererNegotiations();
  }catch(e){console.error('DROPI deliverer missions',e);status.className='seller-status error';status.textContent='Missions indisponibles : '+(e.message||'erreur inconnue')}
 }
