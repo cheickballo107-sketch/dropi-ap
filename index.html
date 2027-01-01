@@ -1931,8 +1931,9 @@ async function openBoutiqueProducts(shopId,shopName,shopData={}){
  top.append(identity,back);
  const stats=document.createElement('div');stats.className='dropi-storefront-stats';
  const stat=document.createElement('div');stat.className='dropi-storefront-stat';const statValue=document.createElement('b');statValue.id='dropiStorefrontProductCount';statValue.textContent='…';const statLabel=document.createElement('span');statLabel.textContent='articles publiés';stat.append(statValue,statLabel);
- const trust=document.createElement('div');trust.className='dropi-storefront-trust';trust.textContent='Boutique présente sur DROPI';
- stats.append(stat,trust);storefront.append(top,stats);
+ const availableStat=document.createElement('div');availableStat.className='dropi-storefront-stat';const availableValue=document.createElement('b');availableValue.id='dropiStorefrontAvailableCount';availableValue.textContent='…';const availableLabel=document.createElement('span');availableLabel.textContent='disponibles';availableStat.append(availableValue,availableLabel);
+ const trust=document.createElement('div');trust.className='dropi-storefront-trust';trust.textContent='Articles publiés par le commerçant';
+ stats.append(stat,availableStat,trust);storefront.append(top,stats);
  let filters=$('boutiqueQualityFilters');
  if(!filters){
   filters=document.createElement('section');
@@ -1955,14 +1956,14 @@ async function openBoutiqueProducts(shopId,shopName,shopData={}){
   const {data,error}=await db.rpc('dropi_public_shop_products_with_photos',{p_shop_id:shopId,p_search:null,p_min_price:null,p_max_price:null,p_limit:60,p_offset:0});
   if(error)throw error;
   currentBoutiqueRows=(data||[]).map(p=>({id:p.product_id,name:p.product_name,description:p.product_description,price:p.product_price,stock:p.stock_available?1:0,shop_id:p.shop_id,shop_name:p.shop_name,image_urls:p.image_urls||[]}));
-  const count=$('dropiStorefrontProductCount');if(count)count.textContent=String(currentBoutiqueRows.length);
+  const count=$('dropiStorefrontProductCount');if(count)count.textContent=String(currentBoutiqueRows.length);const availableCount=$('dropiStorefrontAvailableCount');if(availableCount)availableCount.textContent=String(currentBoutiqueRows.filter(p=>Number(p.stock)>0).length);
   const showcase=document.createElement('section');showcase.className='dropi-storefront-showcase';showcase.setAttribute('aria-label','Sélection de produits de la boutique');
   const showcaseHead=document.createElement('div');showcaseHead.className='dropi-storefront-showcase-head';
   const showcaseTitle=document.createElement('h3');showcaseTitle.textContent='À découvrir dans cette boutique';
   const showcaseHint=document.createElement('span');showcaseHint.textContent='Sélection récente';
   showcaseHead.append(showcaseTitle,showcaseHint);
   const showcaseGrid=document.createElement('div');showcaseGrid.className='dropi-storefront-showcase-grid';
-  const featured=currentBoutiqueRows.filter(p=>productPhoto(p)).slice(0,3);
+  const seenPhotos=new Set();const featured=currentBoutiqueRows.filter(p=>{const photo=productPhoto(p);if(!photo||seenPhotos.has(photo))return false;seenPhotos.add(photo);return true}).slice(0,3);
   featured.forEach(product=>{
    const tile=document.createElement('article');tile.className='dropi-storefront-feature';
    const image=document.createElement('img');image.src=productPhoto(product);image.alt=product.name||'Article de la boutique';image.loading='lazy';image.decoding='async';image.addEventListener('error',()=>tile.remove(),{once:true});
@@ -3208,4 +3209,11 @@ async function dropiOpenBoutiques(event){
 @media(prefers-reduced-motion:reduce){#view-boutiques .boutique-card{transition:none}}
 </style>
 
+<style id="dropi-storefront-conversion-v2">
+.dropi-storefront-stats{flex-wrap:wrap}.dropi-storefront-stat{min-width:120px}.dropi-storefront-trust{margin-left:auto}
+.dropi-storefront-showcase{padding-top:17px}.dropi-storefront-showcase-head{margin-bottom:13px}
+.dropi-storefront-feature{height:100%;text-align:left}.dropi-storefront-feature img{aspect-ratio:4/3;height:auto;max-height:155px;object-fit:cover}.dropi-storefront-feature-info{min-height:58px}
+#products{scroll-margin-top:92px}#products .product{height:100%}#products .product .product-details{gap:7px}#products .product .product-details .btn{width:100%;margin-top:auto}#products .product .product-stock{font-weight:750}
+@media(max-width:620px){.dropi-storefront-trust{margin-left:0;width:100%}.dropi-storefront-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dropi-storefront-feature img{max-height:none}}
+</style>
 </body></html>
