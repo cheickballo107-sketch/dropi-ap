@@ -3140,10 +3140,35 @@ async function dropiOpenBoutiques(event){
       dropiOpenBoutiques();
       return;
     }
-    if(typeof navigate==='function'){
-      navigate(destination);
-    }else{
-      console.error('DROPI: gestionnaire de navigation indisponible.');
+    const protectedPages=['seller-space','deliverer-space','admin-space'];
+    if(protectedPages.includes(destination)){
+      if(typeof navigate==='function')navigate(destination);
+      else console.error('DROPI: accès sécurisé indisponible.');
+      return;
+    }
+    const target=document.getElementById('view-'+destination);
+    if(!target){
+      console.error('DROPI: page introuvable:',destination);
+      return;
+    }
+    document.querySelectorAll('main .view').forEach(view=>{
+      view.classList.toggle('active',view===target);
+    });
+    document.querySelectorAll('#topnav button[data-view]').forEach(item=>{
+      const active=item.dataset.view===destination;
+      item.classList.toggle('active',active);
+      if(active)item.setAttribute('aria-current','page');
+      else item.removeAttribute('aria-current');
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(['marketplace','brands','watches'].includes(destination)&&typeof loadProducts==='function'){
+      loadProducts();
+    }
+    if(destination==='cuisine'&&typeof renderDropiRecipes==='function'){
+      renderDropiRecipes();
+    }
+    if(destination==='boutiques'&&typeof loadBoutiques==='function'){
+      loadBoutiques('');
     }
   },true);
 })();
