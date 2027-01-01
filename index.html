@@ -1120,6 +1120,15 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
 @keyframes dropiSplashText{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#dropi-splash .splash-inner,#dropi-splash .splash-mark span,#dropi-splash .splash-rule,#dropi-splash .splash-caption{animation:none;opacity:1}#dropi-splash{transition:none}}
 
+
+/* Correction du bug d'alignement des cartes de catégories sur mobile */
+.category{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;min-width:0;min-height:0;box-sizing:border-box;white-space:normal;line-height:normal}
+.category img{display:block;flex:0 0 auto;width:100%;max-width:100%;height:clamp(118px,34vw,170px);object-fit:cover;object-position:center;min-width:0}
+.category .cattext{display:flex;flex:1 0 auto;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;width:100%;min-width:0;min-height:78px;box-sizing:border-box;padding:13px 12px 14px;overflow:hidden;text-align:left;white-space:normal}
+.category .cattext b{display:block;width:100%;max-width:100%;font-size:14px;line-height:1.25;overflow-wrap:anywhere;white-space:normal}
+.category .cattext small{display:block;width:100%;max-width:100%;margin:0;font-size:11px;line-height:1.4;color:#746d65;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:700px){.category img{height:clamp(116px,34vw,158px)}.category .cattext{min-height:82px;padding:12px 11px 14px}.category .cattext b{font-size:13px}.category .cattext small{font-size:10.5px;line-height:1.38}}
+
 </style>
 </head>
 <body>
@@ -1183,15 +1192,15 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
 <section class="section"><div class="section-head"><div><div class="kicker">Tout un monde à découvrir</div><h2>Les grandes catégories</h2><div class="muted">Des univers bien rangés pour trouver rapidement ce que vous cherchez.</div></div><button class="linkbtn" onclick="navigate('explore')">Tout explorer →</button></div><div class="category-grid">
 <button class="category" onclick="categorySearch('pagne')"><img src="https://afroculture.net/wp-content/uploads/2016/12/tenue-baoul%C3%A9-cote-d-ivoire.jpg" alt="Tenue traditionnelle baoulé de Côte d’Ivoire"><div class="cattext"><b>Tradition & pagnes</b><small>Kita, wax, tenues et créations</small></div></button>
 <button class="category" onclick="categorySearch('vêtement')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=750&q=85" alt="Vêtements"><div class="cattext"><b>Vêtements</b><small>Mode femme, homme et enfant</small></div></button>
-<button class="category" onclick="categorySearch('sac')"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=750&q=85" alt="Sacs à main"><div class="cattext"><b>Sacs à main</b><small>Ville, cérémonie et artisanat</small></div></button>
+<button class="category" onclick="categorySearch('sac')"><img src="https://assets.tronhouse.vn/59185068-4c44-404a-a5b6-493d1d50d13d/origin/chupanhtui4.jpg" alt="Sacs à main"><div class="cattext"><b>Sacs à main</b><small>Ville, cérémonie et artisanat</small></div></button>
 <button class="category" onclick="categorySearch('chaussure')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=750&q=85" alt="Chaussures"><div class="cattext"><b>Chaussures</b><small>Baskets, ville et tradition</small></div></button>
 <button class="category" onclick="categorySearch('montre')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=750&q=85" alt="Montres"><div class="cattext"><b>Montres & bijoux</b><small>Élégance et accessoires</small></div></button>
 <button class="category" onclick="categorySearch('téléphone')"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=750&q=85" alt="Téléphones"><div class="cattext"><b>Téléphones & informatique</b><small>Mobiles, PC et accessoires</small></div></button>
-<button class="category" onclick="categorySearch('électroménager')"><img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=750&q=85" alt="Électroménager"><div class="cattext"><b>Maison & électroménager</b><small>Frigos, cuisine et entretien</small></div></button>
-<button class="category" onclick="categorySearch('beauté')"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=750&q=85" alt="Beauté"><div class="cattext"><b>Beauté & soins</b><small>Parfums, cosmétiques et soins</small></div></button>
+<button class="category" onclick="categorySearch('électroménager')"><img src="https://yavuzalemdar.sirv.com/WP_www.snap360photography.com/2023/09/Oversized-Products-white-02.jpg" alt="Électroménager"><div class="cattext"><b>Maison & électroménager</b><small>Frigos, cuisine et entretien</small></div></button>
+<button class="category" onclick="categorySearch('beauté')"><img src="https://images.squarespace-cdn.com/content/v1/5cd4fe81e8ba44074755e672/1659338665458-JIA37ZOG077A7J44VOXS/Jeunifique-336.jpg" alt="Beauté"><div class="cattext"><b>Beauté & soins</b><small>Parfums, cosmétiques et soins</small></div></button>
 <button class="category" onclick="categorySearch('maison')"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=750&q=85" alt="Maison"><div class="cattext"><b>Maison & décoration</b><small>Meubles, déco et linge</small></div></button>
-<button class="category" onclick="categorySearch('sport')"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=750&q=85" alt="Sport"><div class="cattext"><b>Sport & loisirs</b><small>Équipement et plein air</small></div></button>
-<button class="category" onclick="categorySearch('enfant')"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=750&q=85" alt="Enfants"><div class="cattext"><b>Bébé & enfants</b><small>Mode, jeux et accessoires</small></div></button>
+<button class="category" onclick="categorySearch('sport')"><img src="https://images.squarespace-cdn.com/content/v1/65c5071f1587f859d386f0cc/b3224d97-e290-4ecc-bcaf-072b5c11ed55/Product%2Bphotography%2BStudio%2BEscape%2BFitness%2Bproduct%2Bgroup%2BJohn%2BOwen%2BPhotography%2BD8J2737Web.jpg" alt="Sport"><div class="cattext"><b>Sport & loisirs</b><small>Équipement et plein air</small></div></button>
+<button class="category" onclick="categorySearch('enfant')"><img src="https://cdn.shopify.com/s/files/1/0593/3613/0738/files/250904bear_img01.jpg" alt="Enfants"><div class="cattext"><b>Bébé & enfants</b><small>Mode, jeux et accessoires</small></div></button>
 <button class="category" onclick="navigate('wholesale')"><img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=750&q=85" alt="Grossistes"><div class="cattext"><b>Grossistes</b><small>Achat en quantité et tarifs pro</small></div></button>
 <button class="category" onclick="categorySearch('restaurant')"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=750&q=85" alt="Restaurants"><div class="cattext"><b>Restaurants & food</b><small>Burgers, plats et grillades</small></div></button>
 <button class="category" onclick="categorySearch('marché')"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=750&q=85" alt="Marché et courses"><div class="cattext"><b>Marché & courses</b><small>Votre panier du mois</small></div></button>
@@ -1412,7 +1421,7 @@ const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL
 const $=id=>document.getElementById(id);let products=[],currentUser=null,currentProfile=null;
 const cats=[
 ['Tradition & pagnes','Kita, wax, tenues et créations','pagne','https://afroculture.net/wp-content/uploads/2016/12/tenue-baoul%C3%A9-cote-d-ivoire.jpg','africa'],
-['Tenues traditionnelles','Cérémonies et vêtements africains','traditionnel','https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=750&q=85','africa'],
+['Tenues traditionnelles','Cérémonies et vêtements africains','traditionnel','https://africanfabs.com/cdn/shop/files/JU-7154-Green-Ancient-Hex-Wave_1024x1024.jpg?v=1773573312','africa'],
 ['Artisanat','Créations et savoir-faire locaux','artisanat','https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=750&q=85','africa'],
 ['Bijoux & accessoires','Perles, ornements et accessoires','bijoux','https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=750&q=85','africa'],
 ['Vêtements','Mode femme, homme et enfant','vêtement','https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=750&q=85','world'],
