@@ -1640,32 +1640,30 @@ let currentBoutiqueRows=[];
 let currentBoutiqueName='';
 let currentBoutiqueTier='all';
 function getBoutiqueTierGroups(){
- const getPrice=p=>{
-  const value=p?.price;
-  if(value===null||value===undefined||String(value).trim()==='')return null;
-  const price=Number(value);
-  return Number.isFinite(price)&&price>0?price:null;
- };
- const priced=currentBoutiqueRows.filter(p=>getPrice(p)!==null).sort((a,b)=>getPrice(a)-getPrice(b));
- const unpriced=currentBoutiqueRows.filter(p=>getPrice(p)===null);
- const groups={all:[...priced,...unpriced],accessible:[],equilibre:[],premium:[]};
+ const priced=[],unpriced=[];
+ currentBoutiqueRows.forEach((product,index)=>{
+  const raw=product.price;
+  const price=raw===null||raw===undefined||String(raw).trim()===''?NaN:Number(raw);
+  if(Number.isFinite(price)&&price>=0)priced.push({product,price,index});
+  else unpriced.push({product,index});
+ });
+ priced.sort((a,b)=>a.price-b.price||a.index-b.index);
+ const groups={all:[...priced.map(x=>x.product),...unpriced.map(x=>x.product)],accessible:[],equilibre:[],premium:[]};
  if(!priced.length)return groups;
- const prices=[...new Set(priced.map(getPrice))].sort((a,b)=>a-b);
- if(prices.length===1){groups.accessible=[...priced];return groups}
- if(prices.length===2){
-  priced.forEach(p=>{if(getPrice(p)===prices[0])groups.accessible.push(p);else groups.premium.push(p)});
+ const prices=[...new Set(priced.map(x=>x.price))];
+ if(prices.length===1){
+  groups.accessible=priced.map(x=>x.product);
   return groups;
  }
  const firstCut=Math.max(1,Math.ceil(prices.length/3));
  const secondCut=Math.max(firstCut+1,Math.ceil(prices.length*2/3));
  const low=prices[firstCut-1],mid=prices[Math.min(secondCut-1,prices.length-1)];
- priced.forEach(p=>{
-  const price=getPrice(p);
-  if(price<=low)groups.accessible.push(p);
-  else if(price<=mid)groups.equilibre.push(p);
-  else groups.premium.push(p);
+ priced.forEach(item=>{
+  if(item.price<=low)groups.accessible.push(item.product);
+  else if(item.price<=mid)groups.equilibre.push(item.product);
+  else groups.premium.push(item.product);
  });
- groups.premium.sort((a,b)=>getPrice(b)-getPrice(a));
+ groups.premium.reverse();
  return groups;
 }
 function renderBoutiqueTier(tier){
@@ -1681,7 +1679,7 @@ function renderBoutiqueTier(tier){
   if(count)count.textContent=' · '+items.length;
   const range=b.querySelector('.tier-range');
   if(range){
-   if(items.length){const prices=items.map(p=>Number(p.price||0)).filter(n=>Number.isFinite(n));const min=Math.min(...prices),max=Math.max(...prices);range.textContent=min===max?min.toLocaleString('fr-FR')+' FCFA':min.toLocaleString('fr-FR')+'–'+max.toLocaleString('fr-FR')+' FCFA'}
+   if(items.length){const prices=items.map(p=>p.price===null||p.price===undefined||String(p.price).trim()===''?NaN:Number(p.price)).filter(n=>Number.isFinite(n)&&n>=0);if(prices.length){const min=Math.min(...prices),max=Math.max(...prices);range.textContent=min===max?min.toLocaleString('fr-FR')+' FCFA':min.toLocaleString('fr-FR')+'–'+max.toLocaleString('fr-FR')+' FCFA'}else range.textContent=key==='all'?'Prix non renseigné':'Aucun article'}
    else range.textContent='Aucun article';
   }
  });
