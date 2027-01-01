@@ -1447,6 +1447,7 @@ async function loadDelivererWorkspace(){
    const title=document.createElement('b');title.textContent='Mission '+String(o.id).slice(0,8).toUpperCase();
    const detail=document.createElement('small');detail.textContent=Number(o.total||0).toLocaleString('fr-FR')+' FCFA · '+(o.status||'')+' · '+(o.delivery_status||'');
    meta.append(title,detail);card.append(meta);
+   if(o.delivery_status==='in_transit'){const finish=document.createElement('button');finish.type='button';finish.className='btn orange';finish.textContent='Confirmer la livraison';finish.onclick=async()=>{if(!window.confirm('La preuve de livraison doit déjà être capturée et vérifiée. Confirmer maintenant ?'))return;finish.disabled=true;try{const {error}=await db.rpc('dropi_deliverer_confirm_delivery',{p_order_id:o.id});if(error)throw error;await loadDelivererWorkspace()}catch(e){status.className='seller-status error';status.textContent=e.message||'Confirmation impossible. Vérifiez la preuve sécurisée.'}finally{finish.disabled=false}};card.append(finish)}
    if(o.status==='processing'&&o.delivery_status==='awaiting_pickup'){
     const b=document.createElement('button');b.type='button';b.className='btn orange';b.textContent='Confirmer la récupération';
     b.onclick=async()=>{b.disabled=true;try{const {error}=await db.rpc('dropi_deliverer_pickup_order',{p_order_id:o.id});if(error)throw error;await loadDelivererWorkspace()}catch(e){status.className='seller-status error';status.textContent=e.message||'Récupération impossible.'}finally{b.disabled=false}};
