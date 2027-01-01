@@ -1156,10 +1156,26 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
 @media(max-width:390px){.universe-tile{flex-basis:94px}.home-department-grid{gap:9px}.home-department{padding:13px;min-height:155px}.home-department b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.welcome-bag{animation:none}#welcomeOverlay.open,.welcome-card{animation:none}}
 
+
+/* Signature d'ouverture V20 */
+#dropi-splash{background:radial-gradient(circle at 50% 42%,#fff 0%,#fff8f1 43%,#f2e6dc 100%)}
+#dropi-splash:before,#dropi-splash:after{content:"";position:absolute;border:1px solid rgba(233,107,59,.13);border-radius:50%;width:min(82vw,470px);aspect-ratio:1;animation:splashOrbit 8s linear infinite}
+#dropi-splash:after{width:min(66vw,360px);animation-duration:11s;animation-direction:reverse}
+#dropi-splash .splash-inner{position:relative;z-index:1;gap:11px}
+#dropi-splash .splash-emblem{width:76px;height:76px;display:grid;place-items:center;border-radius:24px 24px 27px 27px;background:linear-gradient(145deg,#f58b5c,#dc542a);color:#fff;font-size:42px;font-weight:950;box-shadow:0 14px 32px rgba(217,84,42,.25);animation:splashEmblem .8s cubic-bezier(.2,.8,.2,1) both}
+#dropi-splash .splash-mark{font-size:clamp(48px,14vw,68px);letter-spacing:-5px}
+#dropi-splash .splash-rule{width:54px;height:3px}
+#dropi-splash .splash-loading{width:92px;height:3px;border-radius:5px;background:#e8d9ce;overflow:hidden;position:relative;margin-top:7px}
+#dropi-splash .splash-loading:after{content:"";position:absolute;inset:0;background:#e96b3b;transform:scaleX(0);transform-origin:left;animation:splashLoad 1.25s ease forwards}
+@keyframes splashEmblem{0%{opacity:0;transform:translateY(18px) scale(.78) rotate(-12deg)}70%{transform:translateY(-3px) scale(1.04) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes splashOrbit{to{transform:rotate(360deg)}}
+@keyframes splashLoad{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#dropi-splash:before,#dropi-splash:after,#dropi-splash .splash-emblem,#dropi-splash .splash-loading:after{animation:none}}
+
 </style>
 </head>
 <body>
-<div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div></div></div>
+<div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-emblem" aria-hidden="true">D</div><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div><div class="splash-loading" aria-hidden="true"></div></div></div>
 <div id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-card"><div class="welcome-art"><div class="welcome-bag">D</div></div><div class="welcome-copy"><div class="kicker">Bienvenue dans votre boutique</div><h2 id="welcomeTitle">Bienvenue sur DROPI</h2><p>Découvrez des produits, explorez les univers africains et internationaux, puis retrouvez les boutiques et les offres qui vous intéressent.</p><button class="btn orange" style="width:100%" onclick="closeWelcome()">Commencer à explorer →</button></div></div></div>
 <header><div class="wrap top"><a class="logo" href="#" onclick="navigate('home');return false">drop<span>i</span></a><div class="location">CÔTE D’IVOIRE · ABIDJAN</div><label class="search">⌕ <input id="search" type="search" placeholder="Rechercher sacs, chaussures, produits…"></label><button class="btn orange" id="accountBtn" onclick="openLogin()">Connexion</button></div><nav class="wrap mainnav" id="topnav"><button class="active" data-view="home">Accueil</button><button data-view="explore">Exploration</button><button data-view="africa">Afrique & traditions</button><button data-view="world">Mode mondiale</button><button data-view="marketplace">Marketplace</button><button data-view="brands">Grandes marques</button><button data-view="watches">Montres</button><button data-view="wholesale">Grossistes</button><button data-view="delivery">Livraison</button><button data-view="adjamestreet">Adjamé Street</button><button data-view="photostudio">Photo Studio</button><button data-view="seller-space">Espace vendeur</button><button data-view="deliverer-space">Espace livreur</button><button data-view="admin-space">Administration</button><button class="data-mode" id="dataModeBtn" type="button" aria-pressed="true" onclick="toggleDataMode()">Économie de données : activée</button></nav></header>
 <main class="wrap">
