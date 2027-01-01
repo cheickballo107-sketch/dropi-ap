@@ -2837,4 +2837,77 @@ function searchOtherCommerce(value){
 #view-home .photo-category-bar .other-universe-tile span{background:linear-gradient(180deg,#fffaf4,#f7e9dc);color:#9b4d28;font-weight:900}
 #view-home .photo-category-bar .other-universe-tile:before{content:"";position:absolute;z-index:2;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#e58b4e;box-shadow:0 0 0 4px rgba(255,255,255,.75)}
 @media(max-width:350px){#view-home .photo-category-bar .other-universe-tile{transform:none}}
-</style></body></html>
+</style>
+<script id="dropi-boutique-discovery-v2">
+(function(){
+ const root=document.getElementById('view-boutiques');
+ if(!root||document.getElementById('dropi-boutique-discovery'))return;
+ const intro=root.querySelector('.pageintro');
+ if(!intro)return;
+ const panel=document.createElement('section');
+ panel.id='dropi-boutique-discovery';
+ panel.className='dropi-boutique-discovery';
+ panel.setAttribute('aria-label','Explorer les boutiques par univers');
+ const heading=document.createElement('div');heading.className='dropi-boutique-discovery-head';
+ const copy=document.createElement('div');
+ const kicker=document.createElement('span');kicker.textContent='UNIVERS DROPI';kicker.className='kicker';
+ const title=document.createElement('h2');title.textContent='Trouvez votre boutique';
+ const note=document.createElement('p');note.textContent='Explorez les marchands par spécialité ou recherchez directement un commerce.';
+ copy.append(kicker,title,note);
+ const search=document.createElement('form');search.className='dropi-boutique-search';
+ const input=document.createElement('input');input.type='search';input.placeholder='Ex. : boutique de chaussures, pièces auto…';input.setAttribute('aria-label','Rechercher une boutique');
+ const submit=document.createElement('button');submit.type='submit';submit.className='btn orange';submit.textContent='Rechercher';
+ search.append(input,submit);heading.append(copy,search);
+ const label=document.createElement('p');label.className='dropi-boutique-filter-label';label.textContent='Explorer par univers';
+ const chips=document.createElement('div');chips.className='dropi-boutique-universes';
+ const universes=[
+  ['Toutes','', 'Toutes les boutiques'],
+  ['Mode','vêtement','Boutiques de mode'],
+  ['Téléphones & tech','téléphone','Téléphones et informatique'],
+  ['Maison','maison','Maison et décoration'],
+  ['Beauté','beauté','Beauté et soins'],
+  ['Cuisine & restaurants','restaurant','Cuisine et restauration'],
+  ['Sport & fitness','sport','Sport et fitness'],
+  ['Auto & mobilité','automobile','Automobile et mobilité'],
+  ['Loisirs & culture','loisirs','Loisirs et culture'],
+  ['Autres commerces','autres commerces','Autres commerces']
+ ];
+ universes.forEach(([name,term,aria],index)=>{
+  const button=document.createElement('button');button.type='button';button.className='dropi-universe-chip'+(index===0?' active':'');button.textContent=name;button.setAttribute('aria-label',aria);
+  button.addEventListener('click',()=>{
+   chips.querySelectorAll('button').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-pressed',item===button?'true':'false')});
+   input.value='';
+   const h=root.querySelector('.pageintro h1'),p=root.querySelector('.pageintro .muted');
+   if(h)h.textContent=term?'Boutiques · '+name:'Toutes les boutiques';
+   if(p)p.textContent=term?'Résultats de recherche pour les boutiques associées à « '+name+' ». Les boutiques affichées proviennent du catalogue public DROPI.':'Découvrez les boutiques présentes sur DROPI et leurs articles publiés.';
+   if(typeof loadBoutiques==='function')loadBoutiques(term);
+  });
+  button.setAttribute('aria-pressed',index===0?'true':'false');chips.append(button);
+ });
+ search.addEventListener('submit',event=>{
+  event.preventDefault();const query=input.value.trim();if(!query){input.focus();return}
+  chips.querySelectorAll('button').forEach(item=>{item.classList.remove('active');item.setAttribute('aria-pressed','false')});
+  if(typeof loadBoutiques==='function')loadBoutiques(query);
+  const h=root.querySelector('.pageintro h1'),p=root.querySelector('.pageintro .muted');
+  if(h)h.textContent='Résultats boutiques · '+query;
+  if(p)p.textContent='Boutiques correspondant à votre recherche dans le catalogue public DROPI.';
+ });
+ panel.append(heading,label,chips);
+ intro.insertAdjacentElement('afterend',panel);
+})();
+</script>
+<style id="dropi-boutique-discovery-v2-style">
+.dropi-boutique-discovery{margin:18px 0 20px;padding:clamp(16px,2.5vw,24px);border:1px solid #eadfd2;border-radius:17px;background:linear-gradient(135deg,#fffdf9,#f7eee5)}
+.dropi-boutique-discovery-head{display:flex;align-items:end;justify-content:space-between;gap:18px}
+.dropi-boutique-discovery-head h2{margin:6px 0;font-size:clamp(21px,2.5vw,28px);letter-spacing:-.8px;color:#392b22}
+.dropi-boutique-discovery-head p{margin:0;color:#766b60;font-size:12px;line-height:1.6}
+.dropi-boutique-search{display:flex;gap:8px;width:min(100%,430px)}
+.dropi-boutique-search input{flex:1;min-width:0;height:44px;padding:0 13px;border:1px solid #e3d7cb;border-radius:10px;background:#fff;font:inherit;font-size:13px}
+.dropi-boutique-search button{white-space:nowrap}
+.dropi-boutique-filter-label{margin:19px 0 9px;color:#6e5949;font-size:11px;font-weight:850;letter-spacing:.4px}
+.dropi-boutique-universes{display:flex;gap:8px;flex-wrap:wrap}
+.dropi-universe-chip{border:1px solid #e6d8ca;border-radius:999px;padding:9px 12px;background:#fff;color:#604b3c;font-size:11px;font-weight:800}
+.dropi-universe-chip.active{border-color:#df6b3d;background:#df6b3d;color:#fff}
+@media(max-width:650px){.dropi-boutique-discovery-head{align-items:stretch;flex-direction:column}.dropi-boutique-search{width:100%}.dropi-boutique-universes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dropi-universe-chip{min-height:40px}.dropi-boutique-search button{padding-inline:12px}}
+</style>
+</body></html>
