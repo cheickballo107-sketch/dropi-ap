@@ -1670,7 +1670,7 @@ async function loadBuyerDashboard(){
  returnPanel.append(returnHeading,returnInfo,returnList);root.append(returnPanel);
  await loadDropiReturnCases(returnList,false);
  try{
-  const {data,error}=await db.from('delivery_payment_records').select('id,order_id,total_amount_fcfa,dropi_commission_fcfa,deliverer_amount_fcfa,currency_code,payment_method,payment_status,created_at').order('created_at',{ascending:false}).limit(20);
+  const {data,error}=await db.rpc('dropi_list_my_delivery_payments',{p_limit:20});
   if(error)throw error;
   const payments=data||[];
   if(!payments.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement de livraison enregistré pour le moment. Vos paiements confirmés et en attente apparaîtront ici.';paymentList.append(empty)}
@@ -1967,7 +1967,7 @@ async function loadRolePaymentHistory(rootId,statusId,role){
  const root=$(rootId),status=$(statusId);if(!root||!status||!db)return;
  root.replaceChildren();status.className='seller-status';status.textContent='Chargement des paiements…';
  try{
-  const {data,error}=await db.from('delivery_payment_records').select('id,order_id,total_amount_fcfa,dropi_commission_fcfa,deliverer_amount_fcfa,currency_code,payment_method,payment_status,paid_at,created_at').order('created_at',{ascending:false}).limit(30);
+  const {data,error}=await db.rpc('dropi_list_my_delivery_payments',{p_limit:30});
   if(error)throw error;
   const rows=data||[];
   if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement enregistré pour le moment. Aucun paiement Mobile Money réel n’est encore activé.';root.append(empty)}
