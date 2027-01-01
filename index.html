@@ -1492,7 +1492,7 @@ async function loadDelivererWorkspace(){
   const {data,error}=await db.from('orders').select('id,status,delivery_status,total,created_at').eq('deliverer_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
   if(error)throw error;
   const rows=data||[];status.textContent=rows.length?rows.length+' mission(s) attribuée(s).':'Aucune mission attribuée actuellement.';
-  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Les missions apparaîtront ici après affectation.';root.append(p);return}
+  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Les missions apparaîtront ici après affectation.';root.append(p)}
   rows.forEach(o=>{
    const card=document.createElement('article');card.className='seller-product-row';
    const meta=document.createElement('div');meta.className='meta';
