@@ -1362,12 +1362,13 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <main class="wrap" id="main-content" tabindex="-1">
 <div class="view active" id="view-home">
 <section class="home-welcome"><div class="home-welcome-copy"><div class="kicker">LE MARCHÉ EN LIGNE · ABIDJAN & INTERNATIONAL</div><h1>Faites votre marché depuis chez vous.</h1><p>Découvrez les produits des marchands, choisissez vos articles et faites-vous livrer.</p><button class="btn orange home-hero-cta" type="button" onclick="navigate('marketplace')">Explorer les produits <span aria-hidden="true">→</span></button></div></section>
-<section class="home-categories-block" aria-label="Acheter par catégorie"><div class="home-categories-heading"><div><span class="home-eyebrow">TROUVEZ VOTRE UNIVERS</span><h2>Explorer les catégories</h2><p>Des sélections claires pour trouver rapidement ce que vous cherchez.</p></div><span class="home-categories-count">8 univers</span></div><div class="home-category-bar photo-category-bar">
+<section class="home-categories-block" aria-label="Acheter par catégorie"><div class="home-categories-heading"><div><span class="home-eyebrow">TROUVEZ VOTRE UNIVERS</span><h2>Explorer les catégories</h2><p>Des sélections claires pour trouver rapidement ce que vous cherchez.</p></div><span class="home-categories-count">9 univers</span></div><div class="home-category-bar photo-category-bar">
 <button onclick="categorySearch('téléphone smartphone iPhone Samsung')"> <img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Smartphone récent"><span>Téléphones</span></button>
-<button onclick="categorySearch('ordinateur informatique tablette')"> <img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Ordinateur portable et accessoires IT"><span>IT</span></button>
+<button onclick="categorySearch('ordinateur informatique tablette électronique technologie')"> <img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Ordinateurs et appareils électroniques"><span>Technologie</span></button>
 <button onclick="categorySearch('vêtements mode chaussures')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Mode et vêtements"><span>Mode</span></button>
 <button onclick="categorySearch('maison cuisine décoration')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Cuisine et équipement de maison"><span>Maison</span></button>
 <button onclick="categorySearch('beauté parfums soins')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Produits de beauté"><span>Beauté</span></button>
+<button onclick="categorySearch('accessoires sacs lunettes ceintures portefeuilles accessoires de mode')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Sacs et accessoires de mode"><span>Accessoires</span></button>
 <button onclick="navigate('cuisine')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Produits frais du marché"><span>Marché du mois</span></button>
 <button onclick="categorySearch('montres bijoux accessoires')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Montres et accessoires"><span>Montres & bijoux</span></button>
 <button onclick="navigate('wholesale')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Stock de marchandises en gros"><span>Grossistes</span></button>
@@ -2353,7 +2354,7 @@ if(typeof startGuidance==='function'){try{startGuidance()}catch(e){console.warn(
 
 <script id="dropi-ux-behavior-2027">
 (function(){
- const marks={'Téléphones':'T','Informatique':'IT','Mode':'M','Maison':'H','Beauté':'B','Cuisine':'C','Marché':'F','Services':'S'};
+ const marks={'Téléphones':'T','Technologie':'TECH','Mode':'M','Maison':'H','Beauté':'B','Accessoires':'A','Cuisine':'C','Marché':'F','Services':'S'};
  document.querySelectorAll('.home-category-bar button').forEach(button=>{
    const label=(button.querySelector('span')?.textContent||'').trim();
    if(marks[label])button.dataset.mark=marks[label];
