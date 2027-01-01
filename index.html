@@ -2399,6 +2399,7 @@ async function setDelivererAvailability(value){
 $('delivererOnline')?.addEventListener('click',()=>setDelivererAvailability('available'));
 $('delivererOffline')?.addEventListener('click',()=>setDelivererAvailability('offline'));
 $('delivererRefresh')?.addEventListener('click',loadDelivererWorkspace);
+if(!window.dropiDelivererRefreshTimer)window.dropiDelivererRefreshTimer=setInterval(()=>{if(currentProfile?.role==='delivery'&&document.visibilityState==='visible')loadDelivererWorkspace()},30000);
 async function loadRolePaymentHistory(rootId,statusId,role){
  const root=$(rootId),status=$(statusId);if(!root||!status||!db)return;
  root.replaceChildren();status.className='seller-status';status.textContent='Chargement des paiements…';
