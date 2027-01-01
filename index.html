@@ -1308,7 +1308,7 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
   <article class="portal-card"><span>02 · Commerce</span><h3>Boutiques & annonces</h3><p>Suivre les boutiques, les produits et les signalements.</p></article>
   <article class="portal-card"><span>03 · Opérations</span><h3>Commandes & livraisons</h3><p>Suivre les opérations réelles et traiter les incidents.</p></article>
   <article class="portal-card"><span>04 · Confiance</span><h3>Sécurité & paiements</h3><p>Accéder aux contrôles autorisés, journaux et états de paiement.</p></article>
- </div><div class="notice">Cette page ne donne aucun privilège supplémentaire. Les fonctions d’administration restent protégées par les rôles et contrôles RLS côté serveur.</div><section class="seller-workspace" id="adminOps"><div class="seller-panel"><h2>Centre de supervision</h2><p class="muted">Indicateurs financiers et alertes provenant directement des fonctions administrateur Supabase.</p><button class="btn orange" type="button" id="adminRefresh">Actualiser les indicateurs</button><div id="adminOpsStatus" class="seller-status" aria-live="polite"></div><div id="adminHealth" class="dashgrid"></div><h3>Alertes financières</h3><div id="adminAlerts"></div><h3>Rapprochement des paiements</h3><div id="adminPayments"></div></div></section>
+ </div><div class="notice">Cette page ne donne aucun privilège supplémentaire. Les fonctions d’administration restent protégées par les rôles et contrôles RLS côté serveur.</div><section class="seller-workspace" id="adminOps"><div class="seller-panel"><h2>Centre de supervision</h2><p class="muted">Indicateurs financiers et alertes provenant directement des fonctions administrateur Supabase.</p><button class="btn orange" type="button" id="adminRefresh">Actualiser les indicateurs</button><div id="adminOpsStatus" class="seller-status" aria-live="polite"></div><div id="adminHealth" class="dashgrid"></div><h3>Alertes financières</h3><div id="adminAlerts"></div><h3>Rapprochement des paiements</h3><div id="adminPayments"></div><h3>Journal détaillé des paiements · actualisation automatique</h3><p class="muted">Suivi des paiements enregistrés et des notifications prestataire reçues. Actualisation toutes les 15 secondes.</p><button class="btn ghost" type="button" id="adminPaymentRefresh">Actualiser maintenant</button><div id="adminPaymentMonitorStatus" class="seller-status" aria-live="polite"></div><div id="adminPaymentMonitor"></div></div></section>
 </div>
 <section id="dashboard" class="dashboard"><div class="section-head"><div><div class="kicker">Mon espace DROPI</div><h2 id="dashTitle">Tableau de bord</h2><div class="muted" id="dashUser"></div></div><button class="btn ghost" onclick="logout()">Déconnexion</button></div><div class="notice" id="roleNotice"></div><div class="dashgrid" id="dashCards"></div></section>
 </main>
@@ -1460,6 +1460,26 @@ async function loadSellerWorkspace(){
  }catch(e){status.className='seller-status error';status.textContent='Chargement impossible : '+e.message}
 }
 async function loadSellerCategories(){const s=$('sellerProductCategory');try{const {data,error}=await db.from('product_categories').select('id,name').eq('is_active',true).order('sort_order');if(error)throw error;s.replaceChildren(new Option('Choisir une catégorie',''));(data||[]).forEach(x=>s.add(new Option(x.name,x.id)))}catch(e){console.warn(e)}}
+async function loadAdminPaymentMonitor(){
+ const root=$('adminPaymentMonitor'),status=$('adminPaymentMonitorStatus');
+ if(!root||!db||currentProfile?.role!=='admin')return;
+ status.className='seller-status';status.textContent='Actualisation du journal…';
+ try{
+  const {data,error}=await db.rpc('dropi_admin_payment_monitor',{p_limit:50});if(error)throw error;
+  root.replaceChildren();const rows=data||[];
+  if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement enregistré. Le journal se remplira dès qu’un paiement sera créé.';root.append(empty)}
+  rows.forEach(p=>{
+   const row=document.createElement('div');row.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent=Number(p.total_amount_fcfa||0).toLocaleString('fr-FR')+' '+(p.currency_code||'XOF')+' · '+(p.payment_status||'statut inconnu');
+   const detail=document.createElement('small');detail.textContent='Commande '+String(p.order_id||'').slice(0,8).toUpperCase()+' · '+(p.payment_method||'méthode inconnue')+' · Référence '+(p.provider_reference||'en attente')+' · Commission '+Number(p.dropi_commission_fcfa||0).toLocaleString('fr-FR')+' FCFA · Livreur '+Number(p.deliverer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
+   const webhook=document.createElement('small');webhook.textContent='Prestataire : '+(p.provider||'aucun événement reçu')+' · Événement : '+(p.event_type||'—')+' · Webhook : '+(p.webhook_status||'—')+' · Signature : '+(p.signature_verified===true?'vérifiée':p.signature_verified===false?'non vérifiée':'—')+(p.webhook_received_at?' · reçu '+new Date(p.webhook_received_at).toLocaleString('fr-FR'):'');
+   meta.append(title,detail,webhook);row.append(meta);root.append(row);
+  });
+  status.className='seller-status success';status.textContent=rows.length+' paiement(s) affiché(s) · dernière actualisation '+new Date().toLocaleTimeString('fr-FR')+'.';
+ }catch(e){status.className='seller-status error';status.textContent='Journal des paiements indisponible : '+(e.message||'erreur inconnue')}
+}
+$('adminPaymentRefresh')?.addEventListener('click',loadAdminPaymentMonitor);
 async function loadAdminDashboard(){
  const status=$('adminOpsStatus'),healthRoot=$('adminHealth'),alertsRoot=$('adminAlerts'),paymentsRoot=$('adminPayments');
  if(!db||currentProfile?.role!=='admin'||!healthRoot)return;
@@ -1481,6 +1501,8 @@ async function loadAdminDashboard(){
   if(!payments.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement enregistré.';paymentsRoot.append(empty)}
   payments.forEach(x=>{const row=document.createElement('div');row.className='seller-product-row';const meta=document.createElement('div');meta.className='meta';const b=document.createElement('b');b.textContent=x.payment_status;const small=document.createElement('small');small.textContent=Number(x.payment_count||0)+' paiement(s) · '+Number(x.total_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';meta.append(b,small);row.append(meta);paymentsRoot.append(row)});
   status.className='seller-status success';status.textContent='Indicateurs actualisés · '+(data.generated_at?new Date(data.generated_at).toLocaleString('fr-FR'):'date non disponible')+'.';
+  await loadAdminPaymentMonitor();
+  if(!window.dropiPaymentMonitorTimer)window.dropiPaymentMonitorTimer=setInterval(()=>{if(currentProfile?.role==='admin')loadAdminPaymentMonitor()},15000);
  }catch(e){console.error('DROPI admin dashboard',e);status.className='seller-status error';status.textContent='Supervision indisponible : '+(e.message||'erreur inconnue')}
 }
 $('adminRefresh')?.addEventListener('click',loadAdminDashboard);
