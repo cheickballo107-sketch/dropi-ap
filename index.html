@@ -1405,6 +1405,53 @@ $('search').addEventListener('input',()=>{if(!$('view-marketplace').classList.co
 function roleName(role){return({buyer:'Acheteur',seller:'Vendeur',delivery:'Livreur',admin:'Administrateur'})[role]||'Compte'}
 function showDashboard(user,profile){currentUser=user;currentProfile=profile;document.body.dataset.accountRole=profile.role;document.body.classList.toggle('professional-mode',['seller','delivery','admin'].includes(profile.role));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('dashboard').classList.remove('show');const routes={seller:'seller-space',delivery:'deliverer-space',admin:'admin-space',buyer:'dashboard'};const target=routes[profile.role]||'dashboard';if(target==='dashboard')$('dashboard').classList.add('show');else $('view-'+target)?.classList.add('active');$('dashTitle').textContent='Espace '+roleName(profile.role);$('dashUser').textContent=profile.full_name||user.email;$('accountBtn').textContent='Mon espace';$('roleNotice').textContent='Compte authentifié. Les données et actions affichées restent soumises aux permissions serveur.';$('dashCards').replaceChildren();let bar=$('professionalBar');if(bar)bar.remove();if(['seller','delivery','admin'].includes(profile.role)){bar=document.createElement('div');bar.id='professionalBar';bar.className='professional-bar';const label=document.createElement('div');label.innerHTML='<strong>DROPI · ESPACE '+roleName(profile.role).toUpperCase()+'</strong><span>Connecté : '+(profile.full_name||user.email)+'</span>';const out=document.createElement('button');out.type='button';out.className='btn ghost';out.textContent='Déconnexion';out.onclick=logout;bar.append(label,out);const targetView=$('view-'+target);targetView?.prepend(bar)}if(profile.role==='seller')loadSellerWorkspace();if(profile.role==='buyer')loadBuyerDashboard();if(profile.role==='delivery')loadDelivererWorkspace();if(profile.role==='admin')loadAdminDashboard();window.scrollTo({top:0,behavior:'smooth'})}
 function buyerCard(title,subtitle){const card=document.createElement('article');card.className='dashcard';const heading=document.createElement('b');heading.textContent=title;const detail=document.createElement('span');detail.textContent=subtitle;card.append(heading,detail);return {card,detail}}
+async function attachDeliveryPaymentOptions(orderId,row){
+ const panel=document.createElement('div');panel.className='buyer-order-details';panel.style.marginTop='10px';
+ const heading=document.createElement('b');heading.textContent='Paiement des frais de livraison';
+ const status=document.createElement('p');status.className='muted';status.textContent='Vérification des devis de livraison…';
+ panel.append(heading,status);row.append(panel);
+ try{
+  const {data,error}=await db.from('delivery_estimates').select('id,delivery_price_fcfa,currency_code,expires_at,status').eq('order_id',orderId).eq('status','proposed').order('created_at',{ascending:false}).limit(3);
+  if(error)throw error;
+  const estimates=data||[];
+  if(!estimates.length){status.textContent='Aucun devis de livraison à payer pour cette commande.';return}
+  panel.querySelectorAll('.dropi-payment-choice').forEach(x=>x.remove());
+  status.textContent='Choisissez un moyen de paiement pour le devis proposé.';
+  estimates.forEach(estimate=>{
+   const group=document.createElement('div');group.className='dropi-payment-choice';group.style.marginTop='10px';
+   const amount=document.createElement('p');amount.textContent='Montant : '+Number(estimate.delivery_price_fcfa||0).toLocaleString('fr-FR')+' FCFA';
+   group.append(amount);
+   const methods=[
+    {id:'wave',icon:'W',label:'Wave'},
+    {id:'orange_money',icon:'OM',label:'Orange Money'},
+    {id:'mtn_money',icon:'MTN',label:'MTN Money'},
+    {id:'moov_money',icon:'M',label:'Moov Money'},
+    {id:'wallet',icon:'D',label:'Portefeuille DROPI'},
+    {id:'bank_transfer',icon:'B',label:'Virement bancaire'}
+   ];
+   const selector=document.createElement('select');selector.className='input';selector.setAttribute('aria-label','Moyen de paiement');
+   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choisir un moyen de paiement';selector.append(placeholder);
+   methods.forEach(method=>{const option=document.createElement('option');option.value=method.id;option.textContent=method.icon+' · '+method.label;selector.append(option)});
+   const pay=document.createElement('button');pay.type='button';pay.className='btn orange';pay.textContent='Continuer';
+   const result=document.createElement('p');result.className='muted';
+   pay.addEventListener('click',async()=>{
+    if(!selector.value){result.textContent='Sélectionnez d’abord un moyen de paiement.';return}
+    pay.disabled=true;selector.disabled=true;result.textContent='Création sécurisée de la demande de paiement…';
+    try{
+     const {data:paymentId,error:paymentError}=await db.rpc('dropi_create_delivery_payment',{p_estimate_id:estimate.id,p_payment_method:selector.value});
+     if(paymentError)throw paymentError;
+     if(!paymentId)throw new Error('Le serveur n’a pas retourné de référence de paiement.');
+     const {data:intent,error:intentError}=await db.rpc('dropi_buyer_delivery_payment_intent',{p_payment_id:paymentId});
+     if(intentError)throw intentError;
+     const payment=(intent||[])[0];
+     result.textContent='Demande créée · Référence '+(payment?.internal_reference||String(paymentId).slice(0,8).toUpperCase())+' · statut : en attente de confirmation du prestataire. Aucun débit réel n’est confirmé à ce stade.';
+     pay.textContent='Demande enregistrée';pay.disabled=true;
+    }catch(e){result.textContent='Paiement non lancé : '+(e.message||'erreur inconnue');pay.disabled=false;selector.disabled=false}
+   });
+   group.append(selector,pay,result);panel.append(group);
+  });
+ }catch(e){status.textContent='Devis de livraison indisponible : '+(e.message||'erreur inconnue')}
+}
 async function loadBuyerDashboard(){
  const root=$('dashCards');if(!root||!db||currentProfile?.role!=='buyer')return;
  root.replaceChildren();
@@ -1439,7 +1486,7 @@ async function loadBuyerDashboard(){
    const meta=document.createElement('div');meta.className='meta';const b=document.createElement('b');b.textContent='Commande '+String(o.order_id).slice(0,8).toUpperCase();
    const small=document.createElement('small');small.textContent=(o.order_status||'État indisponible')+' · Livraison : '+(o.delivery_status||'à définir')+' · '+Number(o.total||0).toLocaleString('fr-FR')+' FCFA';meta.append(b,small);row.append(meta);
    const button=document.createElement('button');button.type='button';button.className='btn ghost';button.textContent='Suivre';button.onclick=async()=>{button.disabled=true;small.textContent='Chargement du suivi…';try{const {data,error}=await db.rpc('dropi_get_delivery_tracking',{p_order_id:o.order_id});if(error)throw error;const t=(data||[])[0];if(!t)throw new Error('Suivi indisponible');small.textContent='Commande : '+t.order_status+' · Livraison : '+t.delivery_status+' · Livreur : '+(t.deliverer_id?'affecté':'en attente')+(t.deliverer_availability?' · '+t.deliverer_availability:'')+(t.deliverer_last_seen?' · Dernière activité '+new Date(t.deliverer_last_seen).toLocaleString('fr-FR'):'')}catch(e){small.textContent='Suivi indisponible : '+(e.message||'erreur')}finally{button.disabled=false}};row.append(button);
-   const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='btn ghost';detailsButton.textContent='Détails';detailsButton.onclick=async()=>{detailsButton.disabled=true;try{let panel=row.querySelector('.buyer-order-details');if(panel){panel.remove();detailsButton.textContent='Détails';return}const {data,error}=await db.rpc('dropi_buyer_order_details',{p_order_id:o.order_id});if(error)throw error;panel=document.createElement('div');panel.className='buyer-order-details';const items=data||[];if(!items.length){panel.textContent='Aucun détail d’article disponible.'}else{items.forEach(item=>{const line=document.createElement('p');line.textContent=(item.product_name||'Article')+' · '+Number(item.quantity||0)+' × '+Number(item.unit_price||0).toLocaleString('fr-FR')+' FCFA = '+Number(item.line_total||0).toLocaleString('fr-FR')+' FCFA';panel.append(line)})}row.append(panel);detailsButton.textContent='Masquer les détails'}catch(e){small.textContent='Détails indisponibles : '+(e.message||'erreur')}finally{detailsButton.disabled=false}};row.append(detailsButton);
+   const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='btn ghost';detailsButton.textContent='Détails';detailsButton.onclick=async()=>{detailsButton.disabled=true;try{let panel=row.querySelector('.buyer-order-details');if(panel){panel.remove();detailsButton.textContent='Détails';return}const {data,error}=await db.rpc('dropi_buyer_order_details',{p_order_id:o.order_id});if(error)throw error;panel=document.createElement('div');panel.className='buyer-order-details';const items=data||[];if(!items.length){panel.textContent='Aucun détail d’article disponible.'}else{items.forEach(item=>{const line=document.createElement('p');line.textContent=(item.product_name||'Article')+' · '+Number(item.quantity||0)+' × '+Number(item.unit_price||0).toLocaleString('fr-FR')+' FCFA = '+Number(item.line_total||0).toLocaleString('fr-FR')+' FCFA';panel.append(line)})}row.append(panel);detailsButton.textContent='Masquer les détails'}catch(e){small.textContent='Détails indisponibles : '+(e.message||'erreur')}finally{detailsButton.disabled=false}};row.append(detailsButton);attachDeliveryPaymentOptions(o.order_id,row);
    if(o.order_status==='pending'){
     const cancel=document.createElement('button');cancel.type='button';cancel.className='btn ghost';cancel.textContent='Annuler';cancel.onclick=async()=>{if(!window.confirm('Annuler cette commande en attente ? Le stock réservé sera restitué.'))return;cancel.disabled=true;try{const {data,error}=await db.rpc('dropi_buyer_cancel_order',{p_order_id:o.order_id});if(error)throw error;if(data!==true)throw new Error('Annulation non confirmée.');await loadBuyerDashboard()}catch(e){small.textContent='Annulation impossible : '+(e.message||'erreur')}finally{cancel.disabled=false}};row.append(cancel);
    }
