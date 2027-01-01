@@ -1547,8 +1547,48 @@ async function loadDropiReturnCases(root,isAdmin=false){
      (data?.events||[]).forEach(ev=>{const line=document.createElement('p');line.textContent=new Date(ev.created_at).toLocaleString('fr-FR')+' · '+ev.event_type;history.append(line)});
      panel.append(description,decision,history);
      if(isAdmin){
-      const funding=document.createElement('p');funding.className='muted';funding.textContent='Garanties de financement : '+((data?.funding||[]).length)+' entrée(s) administratives. Une garantie doit être confirmée par un mécanisme de financement vérifié avant tout remboursement.';panel.append(funding);
-      const guaranteedAmount=(data?.funding||[]).filter(x=>x.status==='GUARANTEED').reduce((sum,x)=>sum+Number(x.amount_fcfa||0),0);
+      const fundingTitle=document.createElement('h4');fundingTitle.textContent='Financement du remboursement';panel.append(fundingTitle);
+      const fundingRows=data?.funding||[];
+      const guaranteedAmount=fundingRows.filter(x=>x.status==='GUARANTEED').reduce((sum,x)=>sum+Number(x.amount_fcfa||0),0);
+      const fundingSummary=document.createElement('p');fundingSummary.className='muted';fundingSummary.textContent='Garanti et vérifié : '+guaranteedAmount.toLocaleString('fr-FR')+' / '+Number(c.approved_refund_fcfa||0).toLocaleString('fr-FR')+' FCFA · '+fundingRows.length+' contribution(s).';panel.append(fundingSummary);
+      fundingRows.forEach(f=>{
+       const line=document.createElement('p');line.className='muted';
+       line.textContent=f.funding_source+' · '+Number(f.amount_fcfa||0).toLocaleString('fr-FR')+' FCFA · '+f.status+' · Réf. '+(f.provider_reference||'non définie')+(f.verified_at?' · vérifiée '+new Date(f.verified_at).toLocaleString('fr-FR'):'');
+       panel.append(line);
+       if(f.status==='PENDING'){
+        const verify=document.createElement('button');verify.type='button';verify.className='btn ghost';verify.textContent='Vérifier cette contribution';
+        verify.onclick=async()=>{
+         const note=window.prompt('Décrivez la preuve contrôlée (référence et confirmation du prestataire, reçu bancaire, etc.), au moins 10 caractères :');
+         if(note===null)return;if(note.trim().length<10){alert('La justification doit contenir au moins 10 caractères.');return}
+         verify.disabled=true;
+         try{const {data:ok,error}=await db.rpc('dropi_admin_verify_return_funding',{p_funding_id:f.id,p_verification_note:note.trim()});if(error)throw error;if(ok!==true)throw new Error('Vérification non confirmée.');await loadDropiReturnCases(root,true)}
+         catch(e){alert('Vérification impossible : '+(e.message||'erreur'))}finally{verify.disabled=false}
+        };
+        panel.append(verify);
+       }
+      });
+      if(['APPROVED','RETURN_PENDING','RETURNING'].includes(c.status)&&!c.return_received_at&&Number(c.approved_refund_fcfa||0)>guaranteedAmount){
+       const addFunding=document.createElement('button');addFunding.type='button';addFunding.className='btn ghost';addFunding.textContent='Enregistrer une contribution';
+       addFunding.onclick=async()=>{
+        const source=window.prompt('Source : SELLER, BUYER, DELIVERER, DROPI ou PROTECTION_FUND','SELLER');
+        if(source===null)return;const normalized=source.trim().toUpperCase();
+        if(!['SELLER','BUYER','DELIVERER','DROPI','PROTECTION_FUND'].includes(normalized)){alert('Source invalide.');return}
+        let payer=null;
+        if(normalized==='SELLER')payer=c.seller_id;
+        if(normalized==='BUYER')payer=c.buyer_id;
+        if(normalized==='DELIVERER')payer=c.deliverer_id;
+        if(['SELLER','BUYER','DELIVERER'].includes(normalized)&&!payer){alert('Payeur correspondant introuvable.');return}
+        const amountText=window.prompt('Montant de cette contribution en FCFA (reste à garantir : '+(Number(c.approved_refund_fcfa||0)-guaranteedAmount).toLocaleString('fr-FR')+') :');
+        if(amountText===null)return;const amount=Number(String(amountText).replace(/[^0-9]/g,''));
+        if(!Number.isSafeInteger(amount)||amount<1||amount>Number(c.approved_refund_fcfa||0)-guaranteedAmount){alert('Montant invalide ou supérieur au reste à financer.');return}
+        const providerRef=window.prompt('Référence de transaction ou de preuve financière (obligatoire) :');
+        if(providerRef===null)return;if(providerRef.trim().length<6){alert('Référence trop courte.');return}
+        addFunding.disabled=true;
+        try{const {data:id,error}=await db.rpc('dropi_admin_record_return_funding',{p_return_case_id:c.id,p_funding_source:normalized,p_amount_fcfa:amount,p_payer_id:payer,p_idempotency_key:'RET-'+crypto.randomUUID(),p_provider_reference:providerRef.trim()});if(error)throw error;if(!id)throw new Error('Contribution non enregistrée.');await loadDropiReturnCases(root,true)}
+        catch(e){alert('Enregistrement impossible : '+(e.message||'erreur'))}finally{addFunding.disabled=false}
+       };
+       panel.append(addFunding);
+      }
       const approvedAmount=Number(c.approved_refund_fcfa||0);
       if(['APPROVED','RETURN_PENDING','RETURNING'].includes(c.status)&&!c.return_received_at&&approvedAmount>0&&guaranteedAmount>=approvedAmount){
        const receive=document.createElement('button');receive.type='button';receive.className='btn orange';receive.textContent='Confirmer la réception du retour';
