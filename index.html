@@ -1813,7 +1813,8 @@ async function createOrderForProduct(product,button){
   openLogin();return;
  }
  if(Number(product.stock||0)<1){alert('Ce produit est actuellement indisponible.');return}
- const price=Number(product.price||0);
+ const rawPrice=product.price;const price=rawPrice===null||rawPrice===undefined||String(rawPrice).trim()===''?NaN:Number(rawPrice);
+ if(!Number.isFinite(price)||price<0){alert('Le prix de cet article doit être confirmé par le commerçant avant de pouvoir créer une commande.');return}
  if(!window.confirm('Créer une commande pour « '+(product.name||'ce produit')+' » au prix de '+price.toLocaleString('fr-FR')+' FCFA ? Le paiement et les frais de livraison seront traités séparément.'))return;
  button.disabled=true;button.textContent='Création…';
  try{
