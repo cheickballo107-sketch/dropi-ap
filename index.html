@@ -1640,8 +1640,21 @@ let currentBoutiqueName='';
 let currentBoutiqueTier='all';
 function getBoutiqueTierGroups(){
  const sorted=[...currentBoutiqueRows].sort((a,b)=>Number(a.price||0)-Number(b.price||0));
- const n=sorted.length, first=Math.ceil(n/3), second=Math.ceil(2*n/3);
- return {all:sorted,accessible:sorted.slice(0,first),equilibre:sorted.slice(first,second),premium:sorted.slice(second).sort((a,b)=>Number(b.price||0)-Number(a.price||0))};
+ const groups={all:sorted,accessible:[],equilibre:[],premium:[]};
+ if(!sorted.length)return groups;
+ const prices=[...new Set(sorted.map(p=>Number(p.price||0)))].sort((a,b)=>a-b);
+ if(prices.length===1){groups.accessible=[...sorted];return groups}
+ const firstCut=Math.max(1,Math.ceil(prices.length/3));
+ const secondCut=Math.max(firstCut+1,Math.ceil(prices.length*2/3));
+ const low=prices[firstCut-1],mid=prices[Math.min(secondCut-1,prices.length-1)];
+ sorted.forEach(p=>{
+  const price=Number(p.price||0);
+  if(price<=low)groups.accessible.push(p);
+  else if(price<=mid)groups.equilibre.push(p);
+  else groups.premium.push(p);
+ });
+ groups.premium.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+ return groups;
 }
 function renderBoutiqueTier(tier){
  currentBoutiqueTier=tier;
