@@ -1634,7 +1634,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <div class="view" id="view-world"><div class="pageintro"><div class="kicker">Tendances & lifestyle</div><h1>Mode & lifestyle mondial</h1><p class="muted">Les essentiels du quotidien et les tendances internationales.</p></div><div class="category-grid" id="worldCats"></div></div>
 <div class="view" id="view-marketplace"><div class="pageintro"><div class="kicker">Acheter en ligne</div><h1>Tous les produits</h1><p class="muted">Parcourez les articles réellement publiés par les marchands DROPI.</p></div>
 <div class="market-intro"><div class="market-promo"><span class="pulse-label">À explorer</span><b>Les nouveautés des boutiques</b><small>Découvrez les sélections disponibles sur DROPI.</small></div><div class="market-promo alt"><span class="pulse-label">Votre style</span><b>Chaussures & sneakers</b><small>Parcourez les univers par budget et style.</small></div></div>
-<div class="section-head"><h2>Catalogue</h2><span class="muted" id="catalogStatus">Chargement…</span></div><div class="product-grid" id="products"></div><div class="notice">Les articles proviennent de Supabase. Aucun faux produit, prix ou stock n’est ajouté. Le panier et les paiements seront raccordés au workflow de commande sécurisé.</div></div>
+<div class="section-head"><h2>Catalogue</h2><span class="muted" id="catalogStatus">Chargement…</span></div><div class="dropi-catalog-controls-v1" id="dropiCatalogControls"><label>Catégorie<select id="dropiCategoryFilter" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select></label><label>Classement<select id="dropiSortFilter" aria-label="Trier les produits"><option value="recent">Plus récents</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option><option value="name">Nom A à Z</option></select></label><button type="button" id="dropiResetFilters">Réinitialiser</button></div><div class="product-grid" id="products"></div><div class="notice">Les articles proviennent de Supabase. Aucun faux produit, prix ou stock n’est ajouté. Le panier et les paiements seront raccordés au workflow de commande sécurisé.</div></div>
 <div class="view" id="view-brands"><div class="pageintro"><div class="kicker">Sport · mode · technologie</div><h1>Les grandes marques</h1><p class="muted">Retrouvez les offres de marques recherchées dans les boutiques DROPI. Les vendeurs restent responsables de la preuve d’origine et de l’authenticité des articles.</p></div><div class="brand-hero"><div class="kicker">Vos marques, vos découvertes</div><h2>Un espace clair pour chaque univers.</h2><p>Adidas, Nike, Puma, Apple, Samsung, Zara et d’autres marques pourront disposer de sélections dédiées à partir des produits réellement publiés au catalogue.</p></div><div class="brand-strip">
 <button class="brand-tile" onclick="brandSearch('Adidas')"><span class="brand-mark">adidas</span><small>SPORT</small></button><button class="brand-tile" onclick="brandSearch('Nike')"><span class="brand-mark">NIKE</span><small>SPORT</small></button><button class="brand-tile" onclick="brandSearch('Puma')"><span class="brand-mark">PUMA</span><small>SPORT</small></button><button class="brand-tile" onclick="brandSearch('Apple')"><span class="brand-mark">Apple</span><small>TECH</small></button><button class="brand-tile" onclick="brandSearch('Samsung')"><span class="brand-mark">SAMSUNG</span><small>TECH</small></button><button class="brand-tile" onclick="brandSearch('Zara')"><span class="brand-mark">ZARA</span><small>MODE</small></button></div><div class="section-head" style="margin-top:25px"><h2>Offres du catalogue</h2></div><div class="product-grid" id="brandProducts"></div></div>
 <div class="view" id="view-watches"><div class="pageintro"><div class="kicker">Horlogerie</div><h1>Montres & élégance</h1><p class="muted">Choisissez une gamme de prix pour découvrir les montres publiées par les boutiques.</p></div><div class="value-grid"><button class="value-card" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85')" onclick="watchSearch('accessible')"><div class="kicker">Quotidien</div><h3>Accessible</h3><p>Les montres pour tous les jours.</p></button><button class="value-card" style="background-image:url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85')" onclick="watchSearch('premium')"><div class="kicker">Élégance</div><h3>Premium</h3><p>Un style plus affirmé.</p></button><button class="value-card" style="background-image:url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85')" onclick="watchSearch('prestige')"><div class="kicker">Collection</div><h3>Prestige</h3><p>Les pièces haut de gamme.</p></button></div><div class="section-head" style="margin-top:24px"><h2>Montres disponibles</h2></div><div class="product-grid" id="watchProducts"></div><div class="notice">Les seuils de prix et les marques exactes seront configurés après vérification des produits du catalogue. Le prix seul ne prouve jamais l’authenticité.</div></div>
@@ -3635,4 +3635,58 @@ async function dropiOpenBoutiques(event){
 })();
 </script>
 
+
+<style id="dropi-catalog-controls-v1">
+.dropi-catalog-controls-v1{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:0 0 17px;padding:13px;border:1px solid #eee3d8;border-radius:14px;background:#fffdf9}
+.dropi-catalog-controls-v1 label{display:flex;flex:1 1 155px;flex-direction:column;gap:6px;color:#766658;font-size:10px;font-weight:850}
+.dropi-catalog-controls-v1 select{width:100%;min-height:42px;padding:9px 30px 9px 11px;border:1px solid #e7dacf;border-radius:10px;background:#fff;color:#352b23;font:600 12px inherit}
+.dropi-catalog-controls-v1 button{min-height:42px;padding:0 13px;border:1px solid #e5c8b6;border-radius:10px;background:#fff7f1;color:#a84e2e;font-size:11px;font-weight:850;cursor:pointer}
+.dropi-catalog-controls-v1 select:focus-visible,.dropi-catalog-controls-v1 button:focus-visible{outline:3px solid #d98b68;outline-offset:2px}
+@media(max-width:480px){.dropi-catalog-controls-v1{gap:8px;padding:10px}.dropi-catalog-controls-v1 label{flex-basis:calc(50% - 5px)}.dropi-catalog-controls-v1 button{width:100%}}
+</style>
+<script id="dropi-catalog-controls-v1">
+(function(){
+ if(window.__dropiCatalogControlsV1)return;window.__dropiCatalogControlsV1=true;
+ const category=$('dropiCategoryFilter'),sort=$('dropiSortFilter'),reset=$('dropiResetFilters');
+ if(!category||!sort||!reset)return;
+ let selectedCategory='';
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').trim();
+ function refreshCategories(){
+  const current=category.value;
+  const values=[...new Set((products||[]).map(p=>String(p.category_name||p.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  category.replaceChildren(new Option('Toutes les catégories',''));
+  values.forEach(v=>category.add(new Option(v,v)));
+  category.value=values.includes(current)?current:'';
+ }
+ const baseApply=window.applySearch;
+ window.applySearch=function(){
+  refreshCategories();
+  const query=$('search')?$('search').value.trim():'';
+  const intent=window.inferDropiSearchIntent?window.inferDropiSearchIntent(query):null;
+  let list=(products||[]).filter(p=>{
+   const cat=String(p.category_name||p.category||'').trim();
+   if(selectedCategory&&norm(cat)!==norm(selectedCategory))return false;
+   return !query||window.scoreDropiProduct(p,query,intent)>0;
+  });
+  const mode=sort.value;
+  if(mode==='price-asc'||mode==='price-desc'){
+   list.sort((a,b)=>{const x=Number(a.price),y=Number(b.price);const ax=Number.isFinite(x)?x:Number.POSITIVE_INFINITY,by=Number.isFinite(y)?y:Number.POSITIVE_INFINITY;return mode==='price-asc'?ax-by:by-ax});
+  }else if(mode==='name')list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'fr'));
+  else list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  renderProducts('products',list);renderProducts('homeProducts',list.slice(0,4));
+  renderProducts('brandProducts',list);
+  renderProducts('watchProducts',list.filter(p=>/montre|watch|horlog/i.test([p.name,p.description,p.category_name].join(' '))));
+  $('homeProducts').setAttribute('aria-busy','false');
+  $('homeCatalogStatus').textContent=list.length?Math.min(list.length,4)+' article(s) affiché(s) sur '+list.length+' résultat(s) correspondant(s)':(products.length?'Aucun article ne correspond à ces critères.':'Aucun article publié pour le moment.');
+  const status=$('catalogStatus');
+  if(status)status.textContent=list.length+' produit(s)'+(selectedCategory?' · '+selectedCategory:'')+(query?' pour « '+query+' »':'');
+ };
+ category.addEventListener('change',()=>{selectedCategory=category.value;window.applySearch()});
+ sort.addEventListener('change',()=>window.applySearch());
+ reset.addEventListener('click',()=>{selectedCategory='';category.value='';sort.value='recent';if($('search'))$('search').value='';window.applySearch()});
+ const input=$('search');if(input)input.addEventListener('input',()=>window.applySearch());
+ const originalLoad=window.loadProducts;
+ if(typeof originalLoad==='function')window.loadProducts=async function(){await originalLoad();refreshCategories();};
+})();
+</script>
 </body></html>
