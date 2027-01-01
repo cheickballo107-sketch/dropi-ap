@@ -1399,6 +1399,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <nav class="mobilebar"><button onclick="navigate('home')"><b>⌂</b>Accueil</button><button onclick="navigate('explore')"><b>✧</b>Explorer</button><button onclick="navigate('marketplace')"><b>▦</b>Marché</button><button onclick="openLogin()"><b>◯</b>Compte</button></nav>
 <div class="activity-toast" id="activityToast" aria-live="polite"><span>✦</span><div><b>DROPI vous guide</b><span id="toastText">Explorez les sélections par univers et par budget.</span></div></div>
 <div class="overlay" id="loginOverlay"><div class="modal"><button style="float:right;border:0;background:none" onclick="closeLogin()">✕</button><div class="logo">drop<span>i</span></div><h2>Connexion à DROPI</h2><p class="muted">Utilise ton compte existant.</p><form id="loginForm"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required><button class="btn orange" id="loginSubmit">Se connecter</button><p class="message" id="loginMessage"></p>
+<button class="btn" id="googleLoginBtn" type="button" style="width:100%;margin-top:10px;background:#fff;color:#202522;border:1px solid var(--line)">Continuer avec Google</button>
 </form>
 <div class="phone-auth">
   <button class="phone-auth-toggle" id="phoneAuthToggle" type="button">Connexion rapide par numéro de téléphone</button>
@@ -1428,6 +1429,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <label for="signupPassword">Mot de passe (8 caractères minimum)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required>
 <button class="btn orange" id="signupSubmit" type="submit">Créer mon compte</button>
 <p class="message" id="signupMessage" aria-live="polite"></p>
+<button class="btn" id="googleSignupBtn" type="button" style="width:100%;margin-top:10px;background:#fff;color:#202522;border:1px solid var(--line)">Créer un compte acheteur avec Google</button>
 <button class="linkbtn" id="backToLogin" type="button">Retour à la connexion</button>
 </form></div></div>
 <script>
@@ -2132,6 +2134,18 @@ $('sellerShopForm')?.addEventListener('submit',async e=>{e.preventDefault();cons
 $('sellerProductForm')?.addEventListener('submit',async e=>{e.preventDefault();if(!sellerShop)return;const files=[...$('sellerProductImages').files],status=$('sellerProductStatus'),btn=$('sellerPublishButton'),paths=[],urls=[];if(files.length>4||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5242880)){status.className='seller-status error';status.textContent='Maximum 4 images JPEG/PNG/WebP de 5 Mo chacune.';return}btn.disabled=true;status.textContent='Publication en cours…';try{for(const file of files){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=sellerShop.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random().toString(16).slice(2))+'.'+ext;const {error}=await db.storage.from('dropi-product-images').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;paths.push(path);urls.push(db.storage.from('dropi-product-images').getPublicUrl(path).data.publicUrl)}const payload={shop_id:sellerShop.id,name:$('sellerProductName').value.trim(),description:$('sellerProductDescription').value.trim()||null,price:Number($('sellerProductPrice').value),stock:Number($('sellerProductStock').value),category_id:$('sellerProductCategory').value||null,brand:$('sellerProductBrand').value.trim()||null,product_condition:$('sellerProductCondition').value,seller_quality_claim:'standard',image_urls:urls,is_published:true};const {error}=await db.from('products').insert(payload);if(error)throw error;$('sellerProductForm').reset();status.className='seller-status success';status.textContent='Produit publié dans le catalogue.';await loadSellerProducts();await loadProducts()}catch(err){if(paths.length)try{await db.storage.from('dropi-product-images').remove(paths)}catch(cleanup){console.warn(cleanup)}status.className='seller-status error';status.textContent='Publication impossible : '+err.message}finally{btn.disabled=false}});
 
 
+async function startGoogleAuth(isSignup){
+ if(!db){const target=isSignup?'signupMessage':'loginMessage';$(target).textContent='Service indisponible. Réessayez plus tard.';return}
+ if(isSignup&&$('signupRole').value!=='buyer'){$('signupMessage').textContent='Pour créer un compte vendeur ou livreur, utilisez l’inscription par e-mail afin de sélectionner et vérifier votre rôle. Google est actuellement proposé pour les comptes acheteurs.';return}
+ const button=$(isSignup?'googleSignupBtn':'googleLoginBtn'),message=$(isSignup?'signupMessage':'loginMessage');
+ button.disabled=true;message.textContent='Redirection sécurisée vers Google…';
+ try{
+  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}});
+  if(error)throw error;
+ }catch(err){message.textContent=err.message||'Connexion Google indisponible.';button.disabled=false}
+}
+$('googleLoginBtn')?.addEventListener('click',()=>startGoogleAuth(false));
+$('googleSignupBtn')?.addEventListener('click',()=>startGoogleAuth(true));
 $('showSignup')?.addEventListener('click',()=>{$('loginForm').hidden=true;$('showSignup').hidden=true;$('signupForm').hidden=false;$('signupMessage').textContent='';});
 $('backToLogin')?.addEventListener('click',()=>{$('signupForm').hidden=true;$('loginForm').hidden=false;$('showSignup').hidden=false;$('signupMessage').textContent='';});
 $('signupForm')?.addEventListener('submit',async e=>{
