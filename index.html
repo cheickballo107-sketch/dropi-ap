@@ -1546,7 +1546,39 @@ async function loadDropiReturnCases(root,isAdmin=false){
      const history=document.createElement('div');history.className='muted';
      (data?.events||[]).forEach(ev=>{const line=document.createElement('p');line.textContent=new Date(ev.created_at).toLocaleString('fr-FR')+' · '+ev.event_type;history.append(line)});
      panel.append(description,decision,history);
-     if(isAdmin){const funding=document.createElement('p');funding.className='muted';funding.textContent='Garanties de financement : '+((data?.funding||[]).length)+' entrée(s) administratives. Une garantie doit être confirmée par un mécanisme de financement vérifié avant tout remboursement.';panel.append(funding)}
+     if(isAdmin){
+      const funding=document.createElement('p');funding.className='muted';funding.textContent='Garanties de financement : '+((data?.funding||[]).length)+' entrée(s) administratives. Une garantie doit être confirmée par un mécanisme de financement vérifié avant tout remboursement.';panel.append(funding);
+      if(c.status==='OPEN'||c.status==='UNDER_REVIEW'){
+       const decisionBox=document.createElement('div');decisionBox.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
+       const approve=document.createElement('button');approve.type='button';approve.className='btn orange';approve.textContent='Approuver le retour';
+       approve.onclick=async()=>{
+        const amountText=window.prompt('Montant approuvé en FCFA (maximum '+Number(c.requested_refund_fcfa||0).toLocaleString('fr-FR')+') :');
+        if(amountText===null)return;
+        const amount=Number(String(amountText).replace(/[^0-9]/g,''));
+        if(!Number.isSafeInteger(amount)||amount<1||amount>Number(c.requested_refund_fcfa||0)){alert('Montant approuvé invalide.');return}
+        const responsibility=window.prompt('Responsabilité : SELLER, BUYER, DELIVERER, DROPI, SHARED ou UNDETERMINED','SELLER');
+        if(responsibility===null)return;
+        const allowed=['SELLER','BUYER','DELIVERER','DROPI','SHARED','UNDETERMINED'];
+        if(!allowed.includes(responsibility.trim().toUpperCase())){alert('Responsabilité invalide.');return}
+        const notes=window.prompt('Notes de décision (facultatif) :')||'';
+        approve.disabled=true;
+        try{const {data,error}=await db.rpc('dropi_admin_decide_return_case',{p_return_case_id:c.id,p_decision:'APPROVED',p_responsibility:responsibility.trim().toUpperCase(),p_approved_refund_fcfa:amount,p_notes:notes});if(error)throw error;if(data!==true)throw new Error('Décision non confirmée.');await loadDropiReturnCases(root,true)}
+        catch(e){alert('Approbation impossible : '+(e.message||'erreur'))}finally{approve.disabled=false}
+       };
+       const reject=document.createElement('button');reject.type='button';reject.className='btn ghost';reject.textContent='Refuser';
+       reject.onclick=async()=>{
+        const responsibility=window.prompt('Responsabilité : SELLER, BUYER, DELIVERER, DROPI, SHARED ou UNDETERMINED','UNDETERMINED');
+        if(responsibility===null)return;
+        const allowed=['SELLER','BUYER','DELIVERER','DROPI','SHARED','UNDETERMINED'];
+        if(!allowed.includes(responsibility.trim().toUpperCase())){alert('Responsabilité invalide.');return}
+        const notes=window.prompt('Motif du refus :');if(notes===null||notes.trim().length<3){alert('Un motif de refus est obligatoire.');return}
+        reject.disabled=true;
+        try{const {data,error}=await db.rpc('dropi_admin_decide_return_case',{p_return_case_id:c.id,p_decision:'REJECTED',p_responsibility:responsibility.trim().toUpperCase(),p_approved_refund_fcfa:0,p_notes:notes.trim()});if(error)throw error;if(data!==true)throw new Error('Décision non confirmée.');await loadDropiReturnCases(root,true)}
+        catch(e){alert('Refus impossible : '+(e.message||'erreur'))}finally{reject.disabled=false}
+       };
+       decisionBox.append(approve,reject);panel.append(decisionBox);
+      }
+     }
      card.append(panel);button.textContent='Masquer le dossier';
     }catch(e){detail.textContent='Dossier indisponible : '+(e.message||'erreur inconnue')}
     finally{button.disabled=false}
