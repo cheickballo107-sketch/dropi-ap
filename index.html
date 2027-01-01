@@ -1554,10 +1554,11 @@ async function loadBuyerDeliveryNegotiation(orderId,container){
  try{
   const {data,error}=await db.rpc('dropi_buyer_delivery_offers',{p_order_id:orderId});if(error)throw error;
   const rows=data||[];container.replaceChildren();
-  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucune offre reçue pour le moment. Les livreurs disponibles pourront proposer leur tarif.';container.append(p);return}
-  const n=rows[0];
-  const heading=document.createElement('p');heading.className='muted';heading.textContent='Négociation '+(n.negotiation_status==='open'?'ouverte':'acceptée')+' · '+rows.length+' offre(s) reçue(s).';container.append(heading);
-  rows.filter(x=>x.offer_id).forEach(offer=>{
+  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucune négociation active. Vous pourrez relancer une demande si votre commande est encore éligible.';container.append(p);return}
+  const n=rows[0];const offers=rows.filter(x=>x.offer_id);
+  const heading=document.createElement('p');heading.className='muted';heading.textContent='Négociation '+(n.negotiation_status==='open'?'ouverte':'acceptée')+' · '+offers.length+' offre(s) reçue(s).';container.append(heading);
+  if(!offers.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='En attente des propositions des livreurs disponibles.';container.append(empty);return}
+  offers.forEach(offer=>{
    const item=document.createElement('div');item.className='seller-product-row';
    const meta=document.createElement('div');meta.className='meta';
    const title=document.createElement('b');title.textContent=Number(offer.amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
