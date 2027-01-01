@@ -3492,4 +3492,31 @@ async function dropiOpenBoutiques(event){
 @media(max-width:480px){#view-home .home-categories-heading{align-items:flex-start}#view-home .home-categories-heading p{max-width:255px}#view-home .home-category-bar.photo-category-bar{gap:8px}#view-home .home-category-bar.photo-category-bar button{height:clamp(104px,29vw,128px);border-radius:12px}#view-home .home-category-bar.photo-category-bar button span{left:7px;bottom:7px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){#view-home .home-category-bar.photo-category-bar button,#view-home .home-category-bar.photo-category-bar button img{transition:none}#view-home .home-category-bar.photo-category-bar button:hover{transform:none}}
 </style>
+<style id="dropi-product-card-showcase-v6">
+/* Fiches produits — vitrine plus lisible et cohérente */
+#products .product,#homeProducts .product,#brandProducts .product,#watchProducts .product{display:flex;flex-direction:column;min-width:0;height:100%;padding:0;overflow:hidden;border:1px solid #e9dfd5;border-radius:16px;background:#fffdf9;box-shadow:0 7px 22px rgba(58,43,30,.055);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#products .product:hover,#homeProducts .product:hover,#brandProducts .product:hover,#watchProducts .product:hover{transform:translateY(-3px);border-color:#dfc2ad;box-shadow:0 13px 28px rgba(58,43,30,.11)}
+#products .product>.product-photo,#homeProducts .product>.product-photo,#brandProducts .product>.product-photo,#watchProducts .product>.product-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#f2eee9}
+#products .product>.product-photo-fallback,#homeProducts .product>.product-photo-fallback,#brandProducts .product>.product-photo-fallback,#watchProducts .product>.product-photo-fallback{display:grid;place-items:center;width:100%;aspect-ratio:1/1;height:auto;padding:16px;background:linear-gradient(145deg,#f5f0e9,#eae2d9);color:#897969;font-size:11px;font-weight:800;text-align:center}
+#products .product .product-details,#homeProducts .product .product-details,#brandProducts .product .product-details,#watchProducts .product .product-details{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:13px}
+#products .product .shop,#homeProducts .product .shop,#brandProducts .product .shop,#watchProducts .product .shop{font-size:10px;font-weight:750;letter-spacing:.025em;color:#8b7562;overflow-wrap:anywhere}
+#products .product .product-details>b,#homeProducts .product .product-details>b,#brandProducts .product .product-details>b,#watchProducts .product .product-details>b{display:block;min-height:2.55em;font-size:13px;line-height:1.3;letter-spacing:-.15px;color:#342a22;overflow-wrap:anywhere}
+#products .product .product-summary,#homeProducts .product .product-summary,#brandProducts .product .product-summary,#watchProducts .product .product-summary{margin:0;color:#776c61;font-size:10.5px;line-height:1.5;overflow-wrap:anywhere}
+#products .product .product-meta,#homeProducts .product .product-meta,#brandProducts .product .product-meta,#watchProducts .product .product-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto}
+#products .product .product-chip,#homeProducts .product .product-chip,#brandProducts .product .product-chip,#watchProducts .product .product-chip{max-width:100%;padding:5px 8px;border:1px solid #eee2d7;border-radius:999px;background:#faf5ef;color:#795c47;font-size:9px;font-weight:750;overflow-wrap:anywhere}
+#products .product .product-stock,#homeProducts .product .product-stock,#brandProducts .product .product-stock,#watchProducts .product .product-stock{font-size:9.5px;font-weight:800}
+#products .product .price,#homeProducts .product .price,#brandProducts .product .price,#watchProducts .product .price{margin-top:2px;color:#bd542f;font-size:clamp(15px,1.7vw,19px);font-weight:900;letter-spacing:-.45px;line-height:1.2;overflow-wrap:anywhere}
+#products .product .btn,#homeProducts .product .btn,#brandProducts .product .btn,#watchProducts .product .btn{width:100%;min-height:41px;margin-top:4px;border-radius:10px;font-size:11px;font-weight:850}
+#products .product .btn:disabled,#homeProducts .product .btn:disabled{opacity:.62;cursor:not-allowed}
+.product-description-toggle{align-self:flex-start;padding:0;border:0;background:transparent;color:#ad552f;font-size:10px;font-weight:800;text-align:left;cursor:pointer}
+.product-description-toggle:hover{text-decoration:underline}
+.product-description-toggle:focus-visible{outline:2px solid #d88b67;outline-offset:3px;border-radius:3px}
+@media(max-width:620px){
+ #products .product .product-details,#homeProducts .product .product-details{gap:7px;padding:10px}
+ #products .product .product-details>b,#homeProducts .product .product-details>b{font-size:12px;min-height:2.6em}
+ #products .product .price,#homeProducts .product .price{font-size:15px}
+ #products .product .btn,#homeProducts .product .btn{min-height:39px;padding:9px 8px}
+}
+@media(prefers-reduced-motion:reduce){#products .product,#homeProducts .product,#brandProducts .product,#watchProducts .product{transition:none}#products .product:hover,#homeProducts .product:hover,#brandProducts .product:hover,#watchProducts .product:hover{transform:none}}
+</style>
 </body></html>
