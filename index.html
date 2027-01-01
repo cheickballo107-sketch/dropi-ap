@@ -1416,7 +1416,28 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 @keyframes doodleTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
 @media(max-width:520px){.dropi-delivery-scene{min-height:190px;padding:10px 10px 8px;gap:6px}.dropi-story-doodles{width:58%!important;max-width:none;height:auto;object-fit:contain;object-position:center}.dropi-delivery-scene .dropi-delivery-mini-copy strong{max-width:150px}.dropi-delivery-scene .dropi-delivery-mini-copy small{max-width:145px}}
 @media(prefers-reduced-motion:reduce){.doodle-shop,.doodle-parcel,.doodle-rider,.doodle-spark{animation:none!important}}
-</style></head>
+</style>
+<style id="dropi-delivery-image-blend-v6">
+/* Intégration sans cadre : fond clair du JPEG fondu dans le fond crème de la section. */
+.dropi-delivery-scene .dropi-story-doodles{
+  mix-blend-mode:multiply;
+  filter:contrast(1.07) saturate(1.06);
+  clip-path:inset(1.2% 1.5% 1.2% 1.5%);
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  object-fit:contain;
+}
+@media(max-width:520px){
+  .dropi-delivery-scene .dropi-story-doodles{
+    width:58%!important;
+    max-width:none;
+    mix-blend-mode:multiply;
+    clip-path:inset(1.2% 1.5% 1.2% 1.5%);
+  }
+}
+</style>
+</head>
 <body>
 
 <div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-emblem" aria-hidden="true">D</div><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div><div class="splash-loading" aria-hidden="true"></div></div></div>
