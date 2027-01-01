@@ -1173,6 +1173,7 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
 @media(prefers-reduced-motion:reduce){#dropi-splash:before,#dropi-splash:after,#dropi-splash .splash-emblem,#dropi-splash .splash-loading:after{animation:none}}
 
 .seller-workspace{display:grid;gap:14px;margin:20px 0 32px}.seller-panel{background:#fff;border:1px solid #e8e5df;border-radius:16px;padding:16px}.seller-panel h2{font-size:20px;margin:0 0 8px}.seller-panel p{color:#777;font-size:13px}.seller-form[hidden]{display:none}.seller-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.seller-form label{display:grid;gap:6px;font-size:13px;font-weight:650}.seller-form input,.seller-form textarea,.seller-form select{width:100%;min-width:0;border:1px solid #dedbd5;border-radius:9px;padding:11px;background:white;color:#222;font:inherit}.seller-form textarea{min-height:80px}.seller-form .wide{grid-column:1/-1}.seller-product-row{display:flex;gap:12px;align-items:center;border:1px solid #eee;border-radius:12px;padding:10px;margin-top:8px}.seller-product-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}.seller-product-row .meta{flex:1;min-width:0}.seller-product-row small{display:block;color:#777;margin-top:4px}.seller-status{font-size:13px;min-height:20px}.seller-status.error{color:#a52b21}.seller-status.success{color:#247447}@media(max-width:620px){.seller-form{grid-template-columns:1fr}.seller-form .wide{grid-column:auto}}
+.seller-order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.seller-order-actions .btn{padding:9px 12px;font-size:11px}
 </style>
 </head>
 <body>
@@ -1285,6 +1286,7 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
  <label>Marque<input id="sellerProductBrand" maxlength="100"></label><label>État<select id="sellerProductCondition"><option value="new">Neuf</option><option value="used">Occasion</option><option value="refurbished">Reconditionné</option></select></label>
  <label class="wide">Description<textarea id="sellerProductDescription" maxlength="4000"></textarea></label><label class="wide">Photos<input id="sellerProductImages" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
  <div class="wide"><button class="btn orange" id="sellerPublishButton" type="submit">Publier le produit</button></div></form><div id="sellerProductStatus" class="seller-status" aria-live="polite"></div></div>
+  <div class="seller-panel" id="sellerOrdersPanel" hidden><h2>Mes commandes</h2><p class="muted">Commandes réellement associées à votre boutique. Les actions sont contrôlées par Supabase.</p><div id="sellerOrdersStatus" class="seller-status" aria-live="polite"></div><div id="sellerOrders"></div></div>
  <div class="seller-panel" id="sellerMyProductsPanel" hidden><h2>Mes produits</h2><div id="sellerMyProducts"></div></div>
 </section>
 </div>
@@ -1380,10 +1382,41 @@ async function loadSellerWorkspace(){
  const help=$('sellerShopHelp'),form=$('sellerShopForm'),status=$('sellerShopStatus');
  try{const {data,error}=await db.from('shops').select('id,name,description').eq('owner_id',currentUser.id).order('created_at',{ascending:true}).limit(1).maybeSingle();if(error)throw error;sellerShop=data||null;
  if(!sellerShop){help.textContent='Créez votre boutique pour commencer à publier vos articles.';form.hidden=false;$('sellerProductPanel').hidden=true;$('sellerMyProductsPanel').hidden=true;return}
- help.textContent='Boutique active : '+sellerShop.name;form.hidden=true;$('sellerProductPanel').hidden=false;$('sellerMyProductsPanel').hidden=false;await loadSellerCategories();await loadSellerProducts();status.textContent='';
+ help.textContent='Boutique active : '+sellerShop.name;form.hidden=true;$('sellerProductPanel').hidden=false;$('sellerMyProductsPanel').hidden=false;await loadSellerCategories();await loadSellerProducts();$('sellerOrdersPanel').hidden=false;await loadSellerOrders();status.textContent='';
  }catch(e){status.className='seller-status error';status.textContent='Chargement impossible : '+e.message}
 }
 async function loadSellerCategories(){const s=$('sellerProductCategory');try{const {data,error}=await db.from('product_categories').select('id,name').eq('is_active',true).order('sort_order');if(error)throw error;s.replaceChildren(new Option('Choisir une catégorie',''));(data||[]).forEach(x=>s.add(new Option(x.name,x.id)))}catch(e){console.warn(e)}}
+async function loadSellerOrders(){
+ const root=$('sellerOrders'),status=$('sellerOrdersStatus');
+ if(!root||!db||currentProfile?.role!=='seller')return;
+ root.replaceChildren();status.textContent='Chargement des commandes…';
+ try{
+  const {data,error}=await db.rpc('dropi_seller_order_dashboard');
+  if(error)throw error;
+  const rows=data||[];
+  status.textContent=rows.length?rows.length+' commande(s) trouvée(s).':'Aucune commande reçue pour le moment.';
+  if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Vos nouvelles commandes apparaîtront ici.';root.append(empty);return}
+  rows.forEach(o=>{
+   const card=document.createElement('article');card.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent='Commande '+String(o.order_id).slice(0,8).toUpperCase();
+   const detail=document.createElement('small');
+   const when=o.created_at?new Date(o.created_at).toLocaleString('fr-FR'):'Date indisponible';
+   detail.textContent=Number(o.total||0).toLocaleString('fr-FR')+' FCFA · '+(o.order_status||'État inconnu')+' · Livraison : '+(o.delivery_status||'à définir')+' · '+when;
+   meta.append(title,detail);card.append(meta);
+   const actions=document.createElement('div');actions.className='seller-order-actions';
+   const addAction=(label,handler)=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await handler();await loadSellerOrders()}catch(err){status.className='seller-status error';status.textContent=err.message||'Action impossible.'}finally{b.disabled=false}};actions.append(b)};
+   if(o.order_status==='pending'){
+    addAction('Confirmer',async()=>{const {error}=await db.rpc('dropi_seller_confirm_order',{p_order_id:o.order_id});if(error)throw error});
+    addAction('Refuser',async()=>{const reason=window.prompt('Motif du refus (3 à 1000 caractères) :');if(reason===null)return;if(reason.trim().length<3)throw new Error('Le motif doit contenir au moins 3 caractères.');const {error}=await db.rpc('dropi_seller_reject_order',{p_order_id:o.order_id,p_reason:reason.trim()});if(error)throw error});
+   }else if(o.order_status==='confirmed'){
+    addAction('Passer en préparation',async()=>{const {error}=await db.rpc('dropi_seller_process_order',{p_order_id:o.order_id});if(error)throw error});
+   }
+   if(actions.childElementCount)card.append(actions);
+   root.append(card);
+  });
+ }catch(e){console.error('DROPI seller orders',e);status.className='seller-status error';status.textContent='Commandes indisponibles : '+(e.message||'erreur inconnue')}
+}
 async function loadSellerProducts(){const root=$('sellerMyProducts');root.replaceChildren();const {data,error}=await db.from('products').select('id,name,price,stock,is_published,image_urls').eq('shop_id',sellerShop.id).order('created_at',{ascending:false});if(error)throw error;if(!data?.length){root.textContent='Aucun produit pour le moment.';return}data.forEach(p=>{const row=document.createElement('div');row.className='seller-product-row';const photo=productPhoto(p);if(photo){const img=document.createElement('img');img.src=photo;img.alt=p.name;row.append(img)}const meta=document.createElement('div');meta.className='meta';const b=document.createElement('b');b.textContent=p.name;const small=document.createElement('small');small.textContent=Number(p.price).toLocaleString('fr-FR')+' FCFA · Stock '+p.stock+' · '+(p.is_published?'Publié':'Masqué');meta.append(b,small);const btn=document.createElement('button');btn.className='btn ghost';btn.type='button';btn.textContent=p.is_published?'Masquer':'Publier';btn.onclick=async()=>{const {error}=await db.from('products').update({is_published:!p.is_published}).eq('id',p.id).eq('shop_id',sellerShop.id);if(error){$('sellerProductStatus').textContent=error.message;return}await loadSellerProducts();await loadProducts()};row.append(meta,btn);root.append(row)})}
 $('sellerShopForm')?.addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter,status=$('sellerShopStatus');btn.disabled=true;status.textContent='Création…';try{const {data,error}=await db.from('shops').insert({owner_id:currentUser.id,name:$('sellerShopName').value.trim(),description:$('sellerShopDescription').value.trim()||null}).select('id,name,description').single();if(error)throw error;sellerShop=data;await loadSellerWorkspace();status.className='seller-status success';status.textContent='Boutique créée.'}catch(err){status.className='seller-status error';status.textContent='Erreur : '+err.message}finally{btn.disabled=false}});
 $('sellerProductForm')?.addEventListener('submit',async e=>{e.preventDefault();if(!sellerShop)return;const files=[...$('sellerProductImages').files],status=$('sellerProductStatus'),btn=$('sellerPublishButton'),paths=[],urls=[];if(files.length>4||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5242880)){status.className='seller-status error';status.textContent='Maximum 4 images JPEG/PNG/WebP de 5 Mo chacune.';return}btn.disabled=true;status.textContent='Publication en cours…';try{for(const file of files){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=sellerShop.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random().toString(16).slice(2))+'.'+ext;const {error}=await db.storage.from('dropi-product-images').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;paths.push(path);urls.push(db.storage.from('dropi-product-images').getPublicUrl(path).data.publicUrl)}const payload={shop_id:sellerShop.id,name:$('sellerProductName').value.trim(),description:$('sellerProductDescription').value.trim()||null,price:Number($('sellerProductPrice').value),stock:Number($('sellerProductStock').value),category_id:$('sellerProductCategory').value||null,brand:$('sellerProductBrand').value.trim()||null,product_condition:$('sellerProductCondition').value,seller_quality_claim:'standard',image_urls:urls,is_published:true};const {error}=await db.from('products').insert(payload);if(error)throw error;$('sellerProductForm').reset();status.className='seller-status success';status.textContent='Produit publié dans le catalogue.';await loadSellerProducts();await loadProducts()}catch(err){if(paths.length)try{await db.storage.from('dropi-product-images').remove(paths)}catch(cleanup){console.warn(cleanup)}status.className='seller-status error';status.textContent='Publication impossible : '+err.message}finally{btn.disabled=false}});
