@@ -1636,7 +1636,7 @@ async function loadDropiReturnCases(root,isAdmin=false){
         if(responsibility===null)return;
         const allowed=['SELLER','BUYER','DELIVERER','DROPI','SHARED','UNDETERMINED'];
         if(!allowed.includes(responsibility.trim().toUpperCase())){alert('Responsabilité invalide.');return}
-        const notes=window.prompt('Motif du refus :');if(notes===null||notes.trim().length<3){alert('Un motif de refus est obligatoire.');return}
+        const notes=window.prompt('Motif du refus (au moins 5 caractères) :');if(notes===null)return;if(notes.trim().length<5){alert('Le motif doit contenir au moins 5 caractères.');return}
         reject.disabled=true;
         try{const {data,error}=await db.rpc('dropi_admin_decide_return_case',{p_return_case_id:c.id,p_decision:'REJECTED',p_responsibility:responsibility.trim().toUpperCase(),p_approved_refund_fcfa:0,p_notes:notes.trim()});if(error)throw error;if(data!==true)throw new Error('Décision non confirmée.');await loadDropiReturnCases(root,true)}
         catch(e){alert('Refus impossible : '+(e.message||'erreur'))}finally{reject.disabled=false}
