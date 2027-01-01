@@ -3136,6 +3136,10 @@ async function dropiOpenBoutiques(event){
     if(!destination)return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    if(destination==='boutiques' && typeof dropiOpenBoutiques==='function'){
+      dropiOpenBoutiques();
+      return;
+    }
     if(typeof navigate==='function'){
       navigate(destination);
     }else{
