@@ -1298,6 +1298,31 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 @media(max-width:760px){.home-welcome{min-height:255px!important;margin-top:12px!important}.home-categories-block .home-category-bar.photo-category-bar{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.home-categories-block .home-category-bar.photo-category-bar button{aspect-ratio:1/1.12!important}.home-categories-block .home-category-bar.photo-category-bar button img{height:calc(100% - 37px)!important}.home-categories-block .home-category-bar.photo-category-bar button span{font-size:11px!important}}
 @media(max-width:390px){.home-welcome{min-height:230px!important}.home-categories-block .home-category-bar.photo-category-bar{gap:8px!important}.home-categories-block .home-category-bar.photo-category-bar button{border-radius:14px!important}.home-categories-block .home-category-bar.photo-category-bar button span{font-size:10.5px!important}}
 </style>
+<style id="dropi-home-polish-v25">
+#view-home .home-trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+#view-home .home-trust-strip>div{display:flex;align-items:center;gap:9px;min-width:0;padding:12px 13px;border:1px solid #e9dfd2;border-radius:14px;background:rgba(255,253,249,.92);box-shadow:0 5px 16px rgba(72,49,31,.045)}
+#view-home .trust-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:11px;background:#f9e9dd;color:#a94e2b;font-size:17px;font-weight:900}
+#view-home .home-trust-strip b,#view-home .home-trust-strip small{display:block}
+#view-home .home-trust-strip b{font-size:11px;line-height:1.25;color:#382e26}
+#view-home .home-trust-strip small{margin-top:3px;font-size:9px;line-height:1.25;color:#7a6c60}
+#view-home .home-universe-cards{gap:12px;margin-top:8px}
+#view-home .home-universe-card{min-height:150px;border-radius:18px;position:relative;isolation:isolate;overflow:hidden}
+#view-home .home-universe-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(20,25,22,.32),transparent 72%);pointer-events:none}
+#view-home .home-products-section{padding-top:16px}
+#view-home .home-section-head{align-items:center}
+#view-home .home-section-head .linkbtn{flex:none}
+#view-home .home-boutiques-entry{gap:18px}
+@media(max-width:620px){
+ #view-home .home-trust-strip{grid-template-columns:1fr;gap:7px;margin-bottom:18px}
+ #view-home .home-trust-strip>div{padding:9px 11px}
+ #view-home .home-trust-strip small{font-size:10px}
+ #view-home .home-universe-cards{gap:9px}
+ #view-home .home-universe-card{min-height:132px}
+ #view-home .home-section-head{align-items:flex-start}
+ #view-home .home-section-head h2{font-size:21px}
+ #view-home .home-section-head .linkbtn{font-size:10px}
+}
+</style>
 </head>
 <body>
 <div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-emblem" aria-hidden="true">D</div><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div><div class="splash-loading" aria-hidden="true"></div></div></div>
@@ -1316,6 +1341,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <button onclick="categorySearch('montres bijoux accessoires')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Montres et accessoires"><span>Montres & bijoux</span></button>
 <button onclick="navigate('wholesale')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Stock de marchandises en gros"><span>Grossistes</span></button>
 </div></section>
+<section class="home-trust-strip" aria-label="Les avantages DROPI"><div><span class="trust-icon">✓</span><span><b>Des vendeurs</b><small>et boutiques à découvrir</small></span></div><div><span class="trust-icon">⌖</span><span><b>Livraison suivie</b><small>selon votre commande</small></span></div><div><span class="trust-icon">◇</span><span><b>Paiement sécurisé</b><small>selon les moyens disponibles</small></span></div></section>
 <section class="home-universe-cards" aria-label="Univers DROPI">
 <button class="home-universe-card flash" onclick="navigate('marketplace')"><span>DROPI Flash</span><b>Les bonnes affaires du moment</b><small>Découvrir les articles publiés →</small></button>
 <button class="home-universe-card traditions" onclick="navigate('africa')"><span>Afrique & Traditions</span><b>Les créations et savoir-faire d’ici</b><small>Explorer les univers →</small></button>
