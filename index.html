@@ -1492,8 +1492,19 @@ async function loadDelivererWorkspace(){
 }
 async function setDelivererAvailability(value){
  const status=$('delivererStatus');
- try{const {error}=await db.rpc('dropi_update_deliverer_presence',{p_availability:value,p_latitude:null,p_longitude:null});if(error)throw error;status.className='seller-status success';status.textContent=value==='available'?'Vous êtes maintenant disponible.':'Vous êtes maintenant hors ligne.'}
- catch(e){status.className='seller-status error';status.textContent=e.message||'Modification de disponibilité impossible.'}
+ try{
+  let latitude=null,longitude=null;
+  if(value==='available'){
+   if(!navigator.geolocation)throw new Error('La géolocalisation n’est pas prise en charge par cet appareil.');
+   status.className='seller-status';status.textContent='Vérification de votre position…';
+   const position=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,()=>reject(new Error('Autorisez la localisation pour passer disponible et recevoir des missions proches.')),{enableHighAccuracy:true,timeout:12000,maximumAge:60000}));
+   latitude=position.coords.latitude;longitude=position.coords.longitude;
+  }
+  const {error}=await db.rpc('dropi_update_deliverer_presence',{p_availability:value,p_latitude:latitude,p_longitude:longitude});
+  if(error)throw error;
+  status.className='seller-status success';
+  status.textContent=value==='available'?'Vous êtes disponible. Votre position a été actualisée pour faciliter l’affectation des missions.':'Vous êtes maintenant hors ligne.';
+ }catch(e){status.className='seller-status error';status.textContent=e.message||'Modification de disponibilité impossible.'}
 }
 $('delivererOnline')?.addEventListener('click',()=>setDelivererAvailability('available'));
 $('delivererOffline')?.addEventListener('click',()=>setDelivererAvailability('offline'));
