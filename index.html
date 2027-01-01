@@ -1462,12 +1462,14 @@ async function loadBuyerDashboard(){
   const {data,error}=await db.from('delivery_payment_records').select('id,order_id,total_amount_fcfa,dropi_commission_fcfa,deliverer_amount_fcfa,currency_code,payment_method,payment_status,created_at').order('created_at',{ascending:false}).limit(20);
   if(error)throw error;
   const payments=data||[];
-  if(!payments.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement de livraison enregistré pour le moment. Les paiements Mobile Money ne sont pas encore activés.';paymentList.append(empty)}
+  if(!payments.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement de livraison enregistré pour le moment. Vos paiements confirmés et en attente apparaîtront ici.';paymentList.append(empty)}
   payments.forEach(payment=>{
    const item=document.createElement('div');item.className='seller-product-row';
    const meta=document.createElement('div');meta.className='meta';
    const title=document.createElement('b');title.textContent='Paiement · '+Number(payment.total_amount_fcfa||0).toLocaleString('fr-FR')+' '+(payment.currency_code||'XOF');
-   const detail=document.createElement('small');detail.textContent='Commande '+String(payment.order_id||'').slice(0,8).toUpperCase()+' · '+(payment.payment_method||'Méthode non définie')+' · '+(payment.payment_status||'Statut inconnu')+' · Commission DROPI '+Number(payment.dropi_commission_fcfa||0).toLocaleString('fr-FR')+' FCFA · Livreur '+Number(payment.deliverer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
+   const detail=document.createElement('small');const methodLabels={wave:'Wave',orange_money:'Orange Money',mtn_money:'MTN Money',moov_money:'Moov Money',wallet:'Portefeuille DROPI',bank_transfer:'Virement bancaire'};
+   const statusLabels={pending:'En attente',processing:'Traitement en cours',paid:'Payé',failed:'Échec',cancelled:'Annulé',refunded:'Remboursé'};
+   detail.textContent='Commande '+String(payment.order_id||'').slice(0,8).toUpperCase()+' · '+(methodLabels[payment.payment_method]||'Méthode non définie')+' · '+(statusLabels[payment.payment_status]||'Statut inconnu')+' · Commission DROPI '+Number(payment.dropi_commission_fcfa||0).toLocaleString('fr-FR')+' FCFA · Livreur '+Number(payment.deliverer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
    meta.append(title,detail);item.append(meta);paymentList.append(item);
   });
  }catch(e){console.warn('DROPI buyer payment history',e);const error=document.createElement('p');error.className='seller-status error';error.textContent='Historique des paiements indisponible : '+(e.message||'erreur inconnue');paymentList.append(error)}
