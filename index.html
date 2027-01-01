@@ -1586,6 +1586,10 @@ async function attachBuyerNegotiationControls(orderId,row,orderStatus){
    const {data,error}=await db.from('delivery_negotiations').select('id,status,expires_at,offer_count').eq('order_id',orderId).order('created_at',{ascending:false}).limit(1);
    if(error)throw error;
    const negotiation=(data||[])[0];
+   if(negotiation?.status==='accepted'){
+    status.textContent='Une offre a déjà été acceptée. Le devis correspondant est disponible dans la section paiement de livraison.';
+    return;
+   }
    if(!negotiation||negotiation.status!=='open'||new Date(negotiation.expires_at).getTime()<=Date.now()){
     status.textContent='Aucune négociation active. Vous pouvez demander des offres de livraison.';
     const start=document.createElement('button');start.type='button';start.className='btn orange';start.textContent='Demander des offres de livreurs';
