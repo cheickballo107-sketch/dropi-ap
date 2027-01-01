@@ -1900,7 +1900,8 @@ function renderBoutiqueTier(tier){
   }
  });
  renderProducts('products',selected);
- $('catalogStatus').textContent=selected.length+' article(s)'+(query?' correspondant à « '+query+' »':'')+' · '+labels[tier]+' · '+currentBoutiqueName;
+ if(!selected.length){const empty=$('products')?.querySelector('.notice');if(empty){empty.textContent=query?'Aucun article ne correspond à « '+query+' » dans cette boutique. Essayez un autre mot ou effacez la recherche.':currentBoutiqueAvailableOnly?'Aucun article disponible dans cette sélection pour le moment. Désactivez le filtre de disponibilité pour revoir tous les articles.':'Aucun article ne correspond à cette gamme de prix pour le moment.';const reset=document.createElement('button');reset.type='button';reset.className='btn orange';reset.style.marginTop='10px';reset.textContent='Réinitialiser les filtres';reset.addEventListener('click',()=>{const input=$('dropiBoutiqueProductSearch');if(input)input.value='';currentBoutiqueAvailableOnly=false;const availability=$('dropiPublicStorefront')?.querySelector('.dropi-storefront-availability');if(availability){availability.classList.remove('active');availability.setAttribute('aria-pressed','false');availability.textContent='Afficher uniquement les articles disponibles'}renderBoutiqueTier('all')});empty.append(reset)}}
+ $('catalogStatus').textContent=selected.length+' article(s)'+(query?' correspondant à « '+query+' »':'')+(currentBoutiqueAvailableOnly?' · disponibles uniquement':'')+' · '+labels[tier]+' · '+currentBoutiqueName;
 }
 async function openBoutiqueProducts(shopId,shopName,shopData={}){
 
@@ -1910,7 +1911,7 @@ async function openBoutiqueProducts(shopId,shopName,shopData={}){
  document.querySelectorAll('#topnav button').forEach(b=>b.classList.toggle('active',b.dataset.view==='marketplace'));
  $('search').value='';
  window.scrollTo({top:0,behavior:'smooth'});
- currentBoutiqueName=shopName||'cette boutique';
+ currentBoutiqueName=shopName||'cette boutique';currentBoutiqueAvailableOnly=false;
  const marketplace=$('view-marketplace');
  const intro=marketplace?.querySelector('.pageintro');
  let storefront=$('dropiPublicStorefront');
