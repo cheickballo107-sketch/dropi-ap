@@ -2594,4 +2594,51 @@ if(typeof startGuidance==='function'){try{startGuidance()}catch(e){console.warn(
 .dropi-discovery-step p{margin:0;color:#77736c;font-size:11px;line-height:1.7;max-width:280px}
 @media(max-width:650px){.dropi-discovery-heading{align-items:start;flex-direction:column;gap:10px}.dropi-discovery-steps{grid-template-columns:1fr}.dropi-discovery-step{min-height:0;padding:16px}.dropi-discovery-step h3{margin-top:11px}}
 </style>
+
+<script id="dropi-home-gallery-autoscroll-v1">
+(function(){
+  const track=document.querySelector('#view-home .dropi-visual-track');
+  if(!track || track.dataset.autoScrollReady==='true') return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const originals=[...track.children];
+  if(originals.length<2) return;
+  const originalWidth=track.scrollWidth;
+  originals.forEach(function(card){
+    const clone=card.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    clone.querySelectorAll('button,a,[tabindex]').forEach(function(el){el.setAttribute('tabindex','-1')});
+    track.appendChild(clone);
+  });
+  track.dataset.autoScrollReady='true';
+  track.classList.add('is-auto-scrolling');
+  let paused=false,frame=0,last=0;
+  function tick(now){
+    if(!paused && document.visibilityState==='visible'){
+      track.scrollLeft+=0.38;
+      if(track.scrollLeft>=originalWidth) track.scrollLeft-=originalWidth;
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function pause(){paused=true}
+  function resume(){paused=false}
+  track.addEventListener('mouseenter',pause);
+  track.addEventListener('mouseleave',resume);
+  track.addEventListener('focusin',pause);
+  track.addEventListener('focusout',function(){setTimeout(function(){if(!track.contains(document.activeElement))resume()},120)});
+  track.addEventListener('pointerdown',pause,{passive:true});
+  track.addEventListener('pointerup',function(){setTimeout(resume,1800)},{passive:true});
+  track.addEventListener('touchstart',pause,{passive:true});
+  track.addEventListener('touchend',function(){setTimeout(resume,2200)},{passive:true});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else resume()});
+  frame=requestAnimationFrame(tick);
+  window.addEventListener('pagehide',function(){cancelAnimationFrame(frame)},{once:true});
+})();
+</script>
+<style id="dropi-home-gallery-autoscroll-style-v1">
+#view-home .dropi-visual-track.is-auto-scrolling{scroll-snap-type:none;scrollbar-width:none}
+#view-home .dropi-visual-track.is-auto-scrolling::-webkit-scrollbar{display:none}
+#view-home .dropi-visual-track.is-auto-scrolling .dropi-visual-card{scroll-snap-align:none}
+@media(prefers-reduced-motion:reduce){#view-home .dropi-visual-track{scroll-behavior:auto}}
+</style>
+
 </body></html>
