@@ -1604,7 +1604,7 @@ async function attachBuyerNegotiationControls(orderId,row,orderStatus){
     meta.append(title,detail);item.append(meta);
     if(offer.status==='pending'&&new Date(offer.expires_at).getTime()>Date.now()){
      const accept=document.createElement('button');accept.type='button';accept.className='btn orange';accept.textContent='Accepter cette offre';
-     accept.onclick=async()=>{accept.disabled=true;status.textContent='Validation de l’offre et création du devis…';try{const {error}=await db.rpc('accept_delivery_offer',{p_offer_id:offer.id});if(error)throw error;status.textContent='Offre acceptée. Le devis de livraison est prêt pour le paiement.';await refresh();await attachDeliveryPaymentOptions(orderId,row)}catch(e){status.textContent='Acceptation impossible : '+(e.message||'erreur');accept.disabled=false}};
+     accept.onclick=async()=>{accept.disabled=true;status.textContent='Validation de l’offre et création du devis…';try{const {error}=await db.rpc('accept_delivery_offer',{p_offer_id:offer.id});if(error)throw error;status.textContent='Offre acceptée. Le devis de livraison est prêt pour le paiement.';await loadBuyerDashboard()}catch(e){status.textContent='Acceptation impossible : '+(e.message||'erreur');accept.disabled=false}};
      item.append(accept);
     }
     actions.append(item);
