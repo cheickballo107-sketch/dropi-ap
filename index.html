@@ -1559,6 +1559,11 @@ async function attachDeliveryPaymentOptions(orderId,row){
     try{
      const {data:checkout,error:checkoutError}=await db.functions.invoke('dropi-cinetpay-create',{body:{estimate_id:estimate.id,payment_method:selector.value}});
      if(checkoutError)throw checkoutError;
+     if(checkout?.reconciliation_required===true){
+      result.textContent='Résultat d’initialisation incertain · Référence '+(checkout.internal_reference||'DROPI')+'. Ne relancez pas le paiement : DROPI doit d’abord vérifier cette transaction auprès de CinetPay. Consultez « Mes paiements » pour suivre son statut.';
+      pay.textContent='Vérification en cours';pay.disabled=true;selector.disabled=true;
+      return;
+     }
      if(!checkout?.payment_url)throw new Error(checkout?.error||'Le prestataire n’a pas retourné de lien de paiement.');
      result.textContent='Paiement initialisé · Référence '+(checkout.internal_reference||'DROPI')+' · ouverture sécurisée de CinetPay…';
      pay.textContent='Ouverture du paiement';pay.disabled=true;
