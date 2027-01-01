@@ -1640,21 +1640,32 @@ let currentBoutiqueRows=[];
 let currentBoutiqueName='';
 let currentBoutiqueTier='all';
 function getBoutiqueTierGroups(){
- const sorted=[...currentBoutiqueRows].sort((a,b)=>Number(a.price||0)-Number(b.price||0));
- const groups={all:sorted,accessible:[],equilibre:[],premium:[]};
- if(!sorted.length)return groups;
- const prices=[...new Set(sorted.map(p=>Number(p.price||0)))].sort((a,b)=>a-b);
- if(prices.length===1){groups.accessible=[...sorted];return groups}
+ const getPrice=p=>{
+  const value=p?.price;
+  if(value===null||value===undefined||String(value).trim()==='')return null;
+  const price=Number(value);
+  return Number.isFinite(price)&&price>0?price:null;
+ };
+ const priced=currentBoutiqueRows.filter(p=>getPrice(p)!==null).sort((a,b)=>getPrice(a)-getPrice(b));
+ const unpriced=currentBoutiqueRows.filter(p=>getPrice(p)===null);
+ const groups={all:[...priced,...unpriced],accessible:[],equilibre:[],premium:[]};
+ if(!priced.length)return groups;
+ const prices=[...new Set(priced.map(getPrice))].sort((a,b)=>a-b);
+ if(prices.length===1){groups.accessible=[...priced];return groups}
+ if(prices.length===2){
+  priced.forEach(p=>{if(getPrice(p)===prices[0])groups.accessible.push(p);else groups.premium.push(p)});
+  return groups;
+ }
  const firstCut=Math.max(1,Math.ceil(prices.length/3));
  const secondCut=Math.max(firstCut+1,Math.ceil(prices.length*2/3));
  const low=prices[firstCut-1],mid=prices[Math.min(secondCut-1,prices.length-1)];
- sorted.forEach(p=>{
-  const price=Number(p.price||0);
+ priced.forEach(p=>{
+  const price=getPrice(p);
   if(price<=low)groups.accessible.push(p);
   else if(price<=mid)groups.equilibre.push(p);
   else groups.premium.push(p);
  });
- groups.premium.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+ groups.premium.sort((a,b)=>getPrice(b)-getPrice(a));
  return groups;
 }
 function renderBoutiqueTier(tier){
@@ -1697,7 +1708,7 @@ async function openBoutiqueProducts(shopId,shopName){
  }
  filters.replaceChildren();
  const heading=document.createElement('h2');heading.textContent='Choisir une gamme';
- const description=document.createElement('p');description.className='muted';description.textContent='Comparez les gammes de prix de cette boutique. Les articles sont répartis selon les prix réellement publiés : accessible, milieu de gamme et haut de gamme. Le prix ne constitue pas, à lui seul, une preuve de qualité.';
+ const description=document.createElement('p');description.className='muted';description.textContent='Comparez les gammes de prix de cette boutique. Les articles avec un prix valide sont répartis selon les niveaux de prix réellement publiés. Les articles sans prix exploitable restent visibles dans « Tout voir ». Le prix ne constitue pas, à lui seul, une preuve de qualité.';
  const options=[['all','Tout voir'],['accessible','Prix accessibles'],['equilibre','Milieu de gamme'],['premium','Haut de gamme']];
  const row=document.createElement('div');row.className='boutique-quality-options';
  options.forEach(([tier,label])=>{const button=document.createElement('button');button.type='button';button.dataset.qualityTier=tier;button.className='quality-tier-button'+(tier==='all'?' active':'');const title=document.createElement('span');title.textContent=label;const count=document.createElement('small');count.className='tier-count';count.textContent=' · 0';const range=document.createElement('small');range.className='tier-range';range.textContent='';button.append(title,count,range);button.addEventListener('click',()=>renderBoutiqueTier(tier));row.append(button)});
