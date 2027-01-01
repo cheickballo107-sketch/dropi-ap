@@ -1488,8 +1488,8 @@ async function attachDeliveryNegotiationOptions(orderId,row,orderStatus){
   const state=data||{},neg=state.negotiation,offers=Array.isArray(state.offers)?state.offers:[];
   panel.querySelectorAll('.delivery-negotiation-action').forEach(x=>x.remove());
   if(!neg||neg.status==='expired'||neg.status==='rejected'||neg.status==='cancelled'){
-   info.textContent=['confirmed','processing'].includes(orderStatus)?'Vous pouvez ouvrir une négociation. Les livreurs disponibles pourront proposer leur tarif.':'La négociation sera disponible lorsque la boutique aura accepté la commande.';
-   if(['confirmed','processing'].includes(orderStatus)){
+   info.textContent=orderStatus==='processing'?'Vous pouvez ouvrir une négociation. Les livreurs disponibles pourront proposer leur tarif.':'La négociation sera disponible lorsque la commande sera en préparation.';
+   if(orderStatus==='processing'){
     const start=document.createElement('button');start.type='button';start.className='btn ghost delivery-negotiation-action';start.textContent='Demander des offres de livraison';
     start.onclick=async()=>{start.disabled=true;info.textContent='Ouverture de la négociation…';try{const {error}=await db.rpc('start_delivery_negotiation',{p_order_id:orderId});if(error)throw error;await attachDeliveryNegotiationOptions(orderId,row,orderStatus)}catch(e){info.textContent=e.message||'Impossible d’ouvrir la négociation.';start.disabled=false}};panel.append(start);
    }
@@ -1713,6 +1713,7 @@ async function setDelivererAvailability(value){
   if(error)throw error;
   status.className='seller-status success';
   status.textContent=value==='available'?'Vous êtes disponible. Votre position a été actualisée pour faciliter l’affectation des missions.':'Vous êtes maintenant hors ligne.';
+  if(value==='available')await loadDelivererNegotiations();
  }catch(e){status.className='seller-status error';status.textContent=e.message||'Modification de disponibilité impossible.'}
 }
 $('delivererOnline')?.addEventListener('click',()=>setDelivererAvailability('available'));
