@@ -1670,31 +1670,6 @@ async function loadDelivererWorkspace(){
    }
    root.append(card);
   });
-  const negotiationPanel=document.createElement('section');negotiationPanel.className='seller-panel';negotiationPanel.style.marginTop='14px';
-  const negotiationTitle=document.createElement('h3');negotiationTitle.textContent='Demandes de livraison à négocier';
-  const negotiationStatus=document.createElement('p');negotiationStatus.className='muted';negotiationStatus.textContent='Chargement des demandes ouvertes…';
-  const negotiationList=document.createElement('div');negotiationPanel.append(negotiationTitle,negotiationStatus,negotiationList);root.append(negotiationPanel);
-  try{
-   const {data:requests,error:requestsError}=await db.rpc('dropi_list_open_delivery_negotiations',{p_limit:30});if(requestsError)throw requestsError;
-   const openRequests=requests||[];negotiationStatus.textContent=openRequests.length?openRequests.length+' demande(s) ouverte(s).':'Aucune demande de livraison ouverte pour le moment.';
-   openRequests.forEach(request=>{
-    const item=document.createElement('div');item.className='seller-product-row';
-    const meta=document.createElement('div');meta.className='meta';
-    const title=document.createElement('b');title.textContent='Demande · '+String(request.order_id).slice(0,8).toUpperCase();
-    const detail=document.createElement('small');detail.textContent='Offres reçues : '+Number(request.offer_count||0)+'/5 · Expire le '+new Date(request.expires_at).toLocaleString('fr-FR');
-    meta.append(title,detail);item.append(meta);
-    if(request.my_offer_id){
-     const existing=document.createElement('p');existing.className='muted';existing.textContent='Votre proposition : '+Number(request.my_offer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';item.append(existing);
-    }else{
-     const amount=document.createElement('input');amount.type='number';amount.min='100';amount.max='1000000';amount.step='1';amount.placeholder='Votre prix en FCFA';amount.className='input';amount.setAttribute('aria-label','Montant de votre offre en FCFA');
-     const send=document.createElement('button');send.type='button';send.className='btn orange';send.textContent='Envoyer mon offre';
-     const result=document.createElement('p');result.className='muted';
-     send.onclick=async()=>{const value=Number(amount.value);if(!Number.isSafeInteger(value)||value<100||value>1000000){result.textContent='Entrez un montant entier entre 100 et 1 000 000 FCFA.';return}send.disabled=true;amount.disabled=true;result.textContent='Envoi de votre proposition…';try{const {error}=await db.rpc('submit_delivery_offer',{p_negotiation_id:request.negotiation_id,p_amount_fcfa:value});if(error)throw error;result.textContent='Votre offre a été envoyée.';await loadDelivererWorkspace()}catch(e){result.textContent='Envoi impossible : '+(e.message||'erreur');send.disabled=false;amount.disabled=false}};
-     item.append(amount,send,result);
-    }
-    negotiationList.append(item);
-   });
-  }catch(e){negotiationStatus.textContent='Demandes indisponibles : '+(e.message||'erreur inconnue')}
   await loadRolePaymentHistory('delivererPayments','delivererPaymentsStatus','delivery');
 
  }catch(e){console.error('DROPI deliverer missions',e);status.className='seller-status error';status.textContent='Missions indisponibles : '+(e.message||'erreur inconnue')}
