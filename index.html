@@ -1316,7 +1316,7 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
   <article class="portal-card"><span>02 · Commerce</span><h3>Boutiques & annonces</h3><p>Suivre les boutiques, les produits et les signalements.</p></article>
   <article class="portal-card"><span>03 · Opérations</span><h3>Commandes & livraisons</h3><p>Suivre les opérations réelles et traiter les incidents.</p></article>
   <article class="portal-card"><span>04 · Confiance</span><h3>Sécurité & paiements</h3><p>Accéder aux contrôles autorisés, journaux et états de paiement.</p></article>
- </div><div class="notice">Cette page ne donne aucun privilège supplémentaire. Les fonctions d’administration restent protégées par les rôles et contrôles RLS côté serveur.</div><section class="seller-workspace" id="adminOps"><div class="seller-panel"><h2>Centre de supervision</h2><p class="muted">Indicateurs financiers et alertes provenant directement des fonctions administrateur Supabase.</p><button class="btn orange" type="button" id="adminRefresh">Actualiser les indicateurs</button><div id="adminOpsStatus" class="seller-status" aria-live="polite"></div><div id="adminHealth" class="dashgrid"></div><h3>Alertes financières</h3><div id="adminAlerts"></div><h3>Rapprochement des paiements</h3><div id="adminPayments"></div><h3>Journal détaillé des paiements · actualisation automatique</h3><p class="muted">Suivi des paiements enregistrés et des notifications prestataire reçues. Actualisation toutes les 15 secondes.</p><button class="btn ghost" type="button" id="adminPaymentRefresh">Actualiser maintenant</button><div id="adminPaymentMonitorStatus" class="seller-status" aria-live="polite"></div><div id="adminPaymentMonitor"></div></div></section>
+ </div><div class="notice">Cette page ne donne aucun privilège supplémentaire. Les fonctions d’administration restent protégées par les rôles et contrôles RLS côté serveur.</div><section class="seller-workspace" id="adminOps"><div class="seller-panel"><h2>Centre de supervision</h2><p class="muted">Indicateurs financiers et alertes provenant directement des fonctions administrateur Supabase.</p><button class="btn orange" type="button" id="adminRefresh">Actualiser les indicateurs</button><div id="adminOpsStatus" class="seller-status" aria-live="polite"></div><div id="adminHealth" class="dashgrid"></div><h3>Alertes financières</h3><div id="adminAlerts"></div><h3>Rapprochement des paiements</h3><div id="adminPayments"></div><h3>Journal détaillé des paiements · actualisation automatique</h3><p class="muted">Suivi des paiements enregistrés et des notifications prestataire reçues. Actualisation toutes les 15 secondes.</p><button class="btn ghost" type="button" id="adminPaymentRefresh">Actualiser maintenant</button> <button class="btn orange" type="button" id="adminReconcileBtn">Réconcilier les paiements Sandbox</button><div id="adminPaymentMonitorStatus" class="seller-status" aria-live="polite"></div><div id="adminPaymentMonitor"></div></div></section>
 </div>
 <section id="dashboard" class="dashboard"><div class="section-head"><div><div class="kicker">Mon espace DROPI</div><h2 id="dashTitle">Tableau de bord</h2><div class="muted" id="dashUser"></div></div><button class="btn ghost" onclick="logout()">Déconnexion</button></div><div class="notice" id="roleNotice"></div><div class="dashgrid" id="dashCards"></div></section>
 </main>
@@ -1594,6 +1594,22 @@ async function loadAdminPaymentMonitor(){
  }catch(e){status.className='seller-status error';status.textContent='Journal des paiements indisponible : '+(e.message||'erreur inconnue')}
 }
 $('adminPaymentRefresh')?.addEventListener('click',loadAdminPaymentMonitor);
+$('adminReconcileBtn')?.addEventListener('click',async()=>{
+ const button=$('adminReconcileBtn'),status=$('adminPaymentMonitorStatus');
+ if(!button||!db||currentProfile?.role!=='admin')return;
+ button.disabled=true;status.className='seller-status';status.textContent='Vérification des paiements incertains auprès de CinetPay Sandbox…';
+ try{
+  const {data,error}=await db.functions.invoke('dropi-cinetpay-reconcile',{body:{limit:10}});
+  if(error)throw error;
+  const s=data?.summary||{};
+  status.className='seller-status success';
+  status.textContent='Rapprochement terminé · '+Number(s.scanned||0)+' examiné(s), '+Number(s.settled||0)+' confirmé(s), '+Number(s.failed||0)+' échec(s) confirmé(s), '+Number(s.pending||0)+' en attente, '+Number(s.skipped||0)+' ignoré(s), '+Number(s.errors||0)+' erreur(s).';
+  await loadAdminPaymentMonitor();
+ }catch(e){
+  status.className='seller-status error';
+  status.textContent='Rapprochement non terminé : '+(e.message||'erreur inconnue')+'. Aucun paiement incertain ne doit être relancé manuellement.';
+ }finally{button.disabled=false}
+});
 async function loadAdminDashboard(){
  const status=$('adminOpsStatus'),healthRoot=$('adminHealth'),alertsRoot=$('adminAlerts'),paymentsRoot=$('adminPayments');
  if(!db||currentProfile?.role!=='admin'||!healthRoot)return;
