@@ -1650,35 +1650,6 @@ async function loadAdminDashboard(){
  }catch(e){console.error('DROPI admin dashboard',e);status.className='seller-status error';status.textContent='Supervision indisponible : '+(e.message||'erreur inconnue')}
 }
 $('adminRefresh')?.addEventListener('click',loadAdminDashboard);
-async function loadDelivererNegotiations(root){
- const section=document.createElement('section');section.className='seller-panel';section.style.marginTop='16px';
- const heading=document.createElement('h3');heading.textContent='Offres de livraison à traiter';
- const info=document.createElement('p');info.className='muted';info.textContent='Chargement des demandes…';
- const list=document.createElement('div');section.append(heading,info,list);root.append(section);
- try{
-  const {data,error}=await db.rpc('dropi_deliverer_open_negotiations',{p_limit:20});if(error)throw error;
-  const rows=data||[];info.textContent=rows.length?rows.length+' demande(s) ouverte(s).':'Aucune demande de livraison ouverte pour le moment.';
-  rows.forEach(item=>{
-   const card=document.createElement('article');card.className='seller-product-row';card.style.marginTop='10px';
-   const meta=document.createElement('div');meta.className='meta';
-   const title=document.createElement('b');title.textContent='Commande '+String(item.order_id||'').slice(0,8).toUpperCase()+' · '+(item.shop_name||'Boutique');
-   const detail=document.createElement('small');detail.textContent='Total commande '+Number(item.order_total||0).toLocaleString('fr-FR')+' FCFA · '+Number(item.offer_count||0)+'/5 offres · Expire '+new Date(item.negotiation_expires_at).toLocaleString('fr-FR');
-   meta.append(title,detail);card.append(meta);
-   if(item.my_offer_id){
-    const mine=document.createElement('p');mine.className='muted';mine.textContent='Votre proposition : '+Number(item.my_offer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA. Vous avez déjà envoyé une offre.';card.append(mine);
-   }else if(Number(item.offer_count||0)<5){
-    const amount=document.createElement('input');amount.type='number';amount.min='100';amount.max='1000000';amount.step='1';amount.inputMode='numeric';amount.placeholder='Votre tarif en FCFA';amount.className='input';amount.setAttribute('aria-label','Votre tarif de livraison en FCFA');
-    const send=document.createElement('button');send.type='button';send.className='btn orange';send.textContent='Envoyer mon offre';
-    const feedback=document.createElement('p');feedback.className='muted';
-    send.onclick=async()=>{const value=Number(amount.value);if(!Number.isInteger(value)||value<100||value>1000000){feedback.textContent='Saisissez un montant entier entre 100 et 1 000 000 FCFA.';return}send.disabled=true;amount.disabled=true;feedback.textContent='Envoi de votre proposition…';try{const {error}=await db.rpc('submit_delivery_offer',{p_negotiation_id:item.negotiation_id,p_amount_fcfa:value});if(error)throw error;await loadDelivererWorkspace()}catch(e){feedback.textContent=e.message||'Envoi impossible.';send.disabled=false;amount.disabled=false}};
-    card.append(amount,send,feedback);
-   }else{
-    const max=document.createElement('p');max.className='muted';max.textContent='Le nombre maximum de propositions est atteint.';card.append(max);
-   }
-   list.append(card);
-  });
- }catch(e){info.textContent='Demandes de livraison indisponibles : '+(e.message||'erreur inconnue)'}
-}
 async function loadDelivererNegotiations(){
  const root=$('delivererNegotiations');if(!root||!db||currentProfile?.role!=='delivery')return;
  root.replaceChildren();const loading=document.createElement('p');loading.className='muted';loading.textContent='Recherche des négociations ouvertes…';root.append(loading);
@@ -1728,7 +1699,6 @@ async function loadDelivererWorkspace(){
    }
    root.append(card);
   });
-  await loadDelivererNegotiations(root);
   await loadRolePaymentHistory('delivererPayments','delivererPaymentsStatus','delivery');
   await loadDelivererNegotiations();
  }catch(e){console.error('DROPI deliverer missions',e);status.className='seller-status error';status.textContent='Missions indisponibles : '+(e.message||'erreur inconnue')}
@@ -1781,7 +1751,7 @@ async function loadSellerOrders(){
   const rows=data||[];
   status.textContent=rows.length?rows.length+' commande(s) trouvée(s).':'Aucune commande reçue pour le moment.';
   if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Vos nouvelles commandes apparaîtront ici.';root.append(empty);return}
-  rows.forEach(o=>{
+  rows.forEach(async o=>{
    const card=document.createElement('article');card.className='seller-product-row';
    const meta=document.createElement('div');meta.className='meta';
    const title=document.createElement('b');title.textContent='Commande '+String(o.order_id).slice(0,8).toUpperCase();
