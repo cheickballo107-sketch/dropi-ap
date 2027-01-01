@@ -1424,7 +1424,7 @@ async function loadBoutiques(term=''){
  }catch(e){console.error('DROPI boutiques:',e);status.textContent='Boutiques indisponibles';const msg=document.createElement('div');msg.className='notice';msg.textContent='Impossible de charger les boutiques pour le moment. Réessayez dans un instant.';root.append(msg)}
 }
 async function openBoutiqueProducts(shopId,shopName){
- if(!db||!shopId)return;navigate('marketplace');$('search').value='';$('catalogStatus').textContent='Chargement des articles de '+(shopName||'la boutique')+'…';
+ if(!db||!shopId)return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-marketplace').classList.add('active');document.querySelectorAll('#topnav button').forEach(b=>b.classList.toggle('active',b.dataset.view==='marketplace'));$('search').value='';window.scrollTo({top:0,behavior:'smooth'});$('catalogStatus').textContent='Chargement des articles de '+(shopName||'la boutique')+'…';
  try{const {data,error}=await db.rpc('dropi_public_shop_products',{p_shop_id:shopId,p_search:null,p_min_price:null,p_max_price:null,p_limit:60,p_offset:0});if(error)throw error;const rows=(data||[]).map(p=>({id:p.product_id,name:p.product_name,description:p.product_description,price:p.product_price,stock:p.stock_available?1:0,shop_id:p.shop_id,shop_name:p.shop_name}));renderProducts('products',rows);$('catalogStatus').textContent=rows.length+' article(s) de '+(shopName||'cette boutique')}
  catch(e){console.error(e);$('catalogStatus').textContent='Articles indisponibles';renderProducts('products',[])}
 }
