@@ -1575,7 +1575,7 @@ async function loadBuyerDeliveryNegotiation(orderId,container){
 }
 async function attachBuyerNegotiationControls(orderId,row,orderStatus){
  if(orderStatus!=='processing')return;
- const panel=document.createElement('div');panel.className='buyer-order-details';panel.style.marginTop='10px';
+ const panel=document.createElement('div');panel.className='buyer-negotiation-panel';panel.style.marginTop='10px';
  const heading=document.createElement('b');heading.textContent='Négociation des frais de livraison';
  const status=document.createElement('p');status.className='muted';status.textContent='Chargement de la négociation…';
  const actions=document.createElement('div');actions.style.marginTop='8px';
