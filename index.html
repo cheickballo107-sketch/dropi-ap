@@ -1727,7 +1727,29 @@ $('studioFile')?.addEventListener('change',e=>{
 ['studioBright','studioContrast','studioSat'].forEach(id=>$(id)?.addEventListener('input',drawStudio));
 
 let campaignIndex=0,campaignTimer=null;function showCampaign(n){const slides=[...document.querySelectorAll('.campaign-slide')];if(!slides.length)return;campaignIndex=(n+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===campaignIndex));const dots=$('campaignDots');if(dots){dots.replaceChildren();slides.forEach((_,i)=>{const b=document.createElement('button');b.className='campaign-dot'+(i===campaignIndex?' active':'');b.type='button';b.setAttribute('aria-label','Afficher la campagne '+(i+1));b.onclick=()=>{showCampaign(i);restartCampaign()};dots.append(b)})}}function moveCampaign(step){showCampaign(campaignIndex+step);restartCampaign()}function restartCampaign(){if(campaignTimer)clearInterval(campaignTimer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)campaignTimer=setInterval(()=>showCampaign(campaignIndex+1),5600)}const campaign=$('campaignCarousel');if(campaign){campaign.addEventListener('mouseenter',()=>{if(campaignTimer)clearInterval(campaignTimer)});campaign.addEventListener('mouseleave',restartCampaign);campaign.addEventListener('focusin',()=>{if(campaignTimer)clearInterval(campaignTimer)});campaign.addEventListener('focusout',restartCampaign);showCampaign(0);restartCampaign();document.addEventListener('visibilitychange',()=>{if(document.hidden){if(campaignTimer)clearInterval(campaignTimer)}else restartCampaign()})}
-$('loginOverlay').addEventListener('click',e=>{if(e.target===$('loginOverlay'))closeLogin()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin()});document.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('loading'))img.loading='lazy';img.decoding='async'});// Initialisation robuste : une fonction facultative absente ne doit pas interrompre l'ouverture de la page.
+$('loginOverlay').addEventListener('click',e=>{if(e.target===$('loginOverlay'))closeLogin()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin()});document.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('loading'))img.loading='lazy';img.decoding='async'});// DROPI_PAYMENT_RETURN_NOTICE : le retour navigateur n'est jamais considéré comme une preuve de paiement.
+(function handleDropiPaymentReturn(){
+ const params=new URLSearchParams(window.location.search);
+ const result=params.get('dropi_payment');
+ if(result!=='success'&&result!=='failed')return;
+ const notice=document.createElement('div');
+ notice.id='dropi-payment-return-notice';
+ notice.setAttribute('role','status');
+ notice.setAttribute('aria-live','polite');
+ notice.style.cssText='position:relative;z-index:40;margin:12px auto;max-width:1192px;padding:14px 18px;border:1px solid #e9e4dc;border-radius:12px;background:#fff;color:#202522;font-size:13px;line-height:1.5';
+ if(result==='success'){
+  notice.textContent='Retour de CinetPay reçu. La confirmation définitive dépend de la vérification sécurisée côté DROPI. Consultez « Mes paiements » pour vérifier le statut confirmé.';
+ }else{
+  notice.textContent='Vous êtes revenu de CinetPay sans confirmation de paiement. Vérifiez le statut dans « Mes paiements » avant de recommencer.';
+ }
+ const header=document.querySelector('header');
+ if(header?.parentNode)header.parentNode.insertBefore(notice,header.nextSibling);
+ else document.body.insertBefore(notice,document.body.firstChild);
+ params.delete('dropi_payment');
+ const clean=window.location.pathname+(params.toString()?'?'+params.toString():'')+window.location.hash;
+ window.history.replaceState({},document.title,clean);
+})();
+// Initialisation robuste : une fonction facultative absente ne doit pas interrompre l'ouverture de la page.
 try{buildCategoryPages()}catch(e){console.error('DROPI catégories:',e)}
 try{showFirstVisit()}catch(e){console.warn('DROPI bienvenue:',e)}
 try{renderRecipe()}catch(e){console.error('DROPI recettes:',e)}
