@@ -1706,32 +1706,6 @@ async function loadDelivererNegotiations(){
   });
  }catch(e){root.replaceChildren();const err=document.createElement('p');err.className='seller-status error';err.textContent='Négociations indisponibles : '+(e.message||'erreur');root.append(err)}
 }
-async function loadDelivererNegotiations(){
- const root=$('delivererNegotiations');if(!root||!db||currentProfile?.role!=='delivery')return;
- root.replaceChildren();const loading=document.createElement('p');loading.className='muted';loading.textContent='Recherche des négociations ouvertes…';root.append(loading);
- try{
-  const {data,error}=await db.rpc('dropi_deliverer_open_negotiations',{p_limit:30});if(error)throw error;
-  const rows=data||[];root.replaceChildren();
-  if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucune négociation disponible. Passez disponible et actualisez pour recevoir les demandes proches.';root.append(empty);return}
-  rows.forEach(n=>{
-   const card=document.createElement('div');card.className='seller-product-row';
-   const meta=document.createElement('div');meta.className='meta';
-   const title=document.createElement('b');title.textContent='Commande '+String(n.order_id).slice(0,8).toUpperCase()+' · '+Number(n.order_total||0).toLocaleString('fr-FR')+' FCFA';
-   const detail=document.createElement('small');detail.textContent=(n.shop_name||'Boutique')+' · '+Number(n.offer_count||0)+'/5 offres · expiration '+new Date(n.negotiation_expires_at).toLocaleString('fr-FR');
-   meta.append(title,detail);card.append(meta);
-   if(n.my_offer_id){
-    const sent=document.createElement('p');sent.className='muted';sent.textContent='Votre offre : '+Number(n.my_offer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA · déjà transmise';card.append(sent);
-   }else{
-    const amount=document.createElement('input');amount.type='number';amount.min='100';amount.max='1000000';amount.step='1';amount.className='input';amount.placeholder='Votre tarif en FCFA';amount.setAttribute('aria-label','Votre tarif de livraison en FCFA');
-    const submit=document.createElement('button');submit.type='button';submit.className='btn orange';submit.textContent='Envoyer mon offre';
-    const feedback=document.createElement('small');feedback.className='muted';
-    submit.onclick=async()=>{const value=Number(amount.value);if(!Number.isSafeInteger(value)||value<100||value>1000000){feedback.textContent='Entrez un montant entier entre 100 et 1 000 000 FCFA.';return}submit.disabled=true;feedback.textContent='Envoi sécurisé de votre offre…';try{const {data,error}=await db.rpc('submit_delivery_offer',{p_negotiation_id:n.negotiation_id,p_amount_fcfa:value});if(error)throw error;if(!data)throw new Error('Offre non confirmée');await loadDelivererNegotiations()}catch(e){feedback.textContent='Offre non envoyée : '+(e.message||'erreur');submit.disabled=false}};
-    card.append(amount,submit,feedback);
-   }
-   root.append(card);
-  });
- }catch(e){root.replaceChildren();const error=document.createElement('p');error.className='seller-status error';error.textContent='Négociations indisponibles : '+(e.message||'erreur');root.append(error)}
-}
 async function loadDelivererWorkspace(){
  const root=$('delivererMissions'),status=$('delivererStatus');
  if(!root||!db||!currentUser||currentProfile?.role!=='delivery')return;
