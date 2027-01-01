@@ -1373,6 +1373,24 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 @media(max-width:600px){.dropi-visual-card{flex-basis:148px;height:160px}.dropi-visual-discover{margin:14px 0 20px}}
 @media(prefers-reduced-motion:reduce){.dropi-visual-card img{transition:none}}
 </style>
+<style id="dropi-home-editorial-gallery-v2">
+#view-home .dropi-visual-discover{margin:22px 0 27px;padding:20px 18px 8px;border:1px solid #e9e1d7;border-radius:22px;background:linear-gradient(135deg,#fffdf9,#f4eee6)}
+#view-home .dropi-visual-head{align-items:center}
+#view-home .dropi-visual-head h2{color:#2d2924}
+#view-home .dropi-visual-card{flex-basis:clamp(175px,22vw,230px);height:clamp(185px,23vw,235px);border-radius:17px;box-shadow:0 7px 20px rgba(40,32,24,.10)}
+#view-home .dropi-visual-card img{filter:saturate(.96);transition:transform .55s ease,filter .55s ease}
+#view-home .dropi-visual-card:hover img{transform:scale(1.06);filter:saturate(1.08)}
+#view-home .dropi-visual-card:after{inset:28% 0 0;background:linear-gradient(0deg,rgba(19,22,20,.76),transparent 82%)}
+#view-home .dropi-visual-card span{font-size:13px;letter-spacing:.1px}
+#view-home .photo-category-bar button{width:126px;height:128px;position:relative;display:block;overflow:hidden;padding:0;border:1px solid #e8e0d7;border-radius:15px;background:#e8e2d9;box-shadow:0 5px 14px rgba(42,35,28,.06)}
+#view-home .photo-category-bar button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+#view-home .photo-category-bar button:hover img{transform:scale(1.07)}
+#view-home .photo-category-bar button:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(17,20,18,.78))}
+#view-home .photo-category-bar button span{position:absolute;z-index:1;left:9px;right:6px;bottom:10px;color:#fff;font-size:11px;font-weight:850;text-align:left;text-shadow:0 1px 5px #000}
+@media(max-width:600px){#view-home .dropi-visual-discover{padding:16px 12px 5px}#view-home .dropi-visual-card{flex-basis:174px;height:185px}#view-home .photo-category-bar button{width:116px;height:118px}}
+@media(prefers-reduced-motion:reduce){#view-home .dropi-visual-card img,#view-home .photo-category-bar button img{transition:none}}
+</style>
+
 </head>
 <body>
 <a class="dropi-skip-link" href="#view-home">Aller au contenu principal</a>
@@ -1382,26 +1400,29 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <main class="wrap" id="main-content" tabindex="-1">
 <div class="view active" id="view-home">
 <section class="home-welcome"><div class="home-welcome-copy"><div class="kicker">LE MARCHÉ EN LIGNE · ABIDJAN & INTERNATIONAL</div><h1>Faites votre marché depuis chez vous.</h1><p>Découvrez les produits des marchands, choisissez vos articles et faites-vous livrer.</p><button class="btn orange home-hero-cta" type="button" onclick="navigate('marketplace')">Explorer les produits <span aria-hidden="true">→</span></button></div></section>
-<section class="home-categories-block" aria-label="Acheter par catégorie"><div class="home-categories-heading"><div><span class="home-eyebrow">TROUVEZ VOTRE UNIVERS</span><h2>Explorer les catégories</h2><p>Des sélections claires pour trouver rapidement ce que vous cherchez.</p></div><span class="home-categories-count">9 univers</span></div><div class="home-category-bar photo-category-bar">
-<button onclick="openDropiSpecialty('Téléphones','téléphone','téléphone')"> <img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Smartphone récent"><span>Téléphones</span></button>
-<button onclick="openDropiSpecialty('Technologie','informatique','informatique')"> <img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Ordinateurs et appareils électroniques"><span>Technologie</span></button>
-<button onclick="openDropiSpecialty('Mode','mode','mode')"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/30067298/pexels-photo-30067298.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mode urbaine photographiée dans la rue"><span>Mode</span></button>
-<button onclick="openDropiSpecialty('Maison & électroménager','maison','maison')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Cuisine et équipement de maison"><span>Maison</span></button>
-<button onclick="openDropiSpecialty('Beauté','beauté','beauté')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Produits de beauté"><span>Beauté</span></button>
-<button onclick="openDropiSpecialty('Accessoires','accessoires','accessoires')"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/167703/pexels-photo-167703.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Sacs et accessoires photographiés en studio"><span>Accessoires</span></button>
-<button onclick="navigate('cuisine')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Produits frais du marché"><span>Marché du mois</span></button>
-<button onclick="openDropiSpecialty('Montres & bijoux','bijoux','bijoux montres')"><img loading="lazy" decoding="async" src="https://users-photos.b-cdn.net/73912/media/asset/54febbaa-43d9-42da-aab0-7538a7a501b9_608A2527-Editar.jpg?width=1080&v=20270101" alt="Photographie éditoriale réelle de montre et bijoux dorés portés"><span>Montres & bijoux</span></button>
-<button onclick="navigate('wholesale')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=90&v=20270101" alt="Stock de marchandises en gros"><span>Grossistes</span></button>
+<section class="home-categories-block" aria-label="Acheter par catégorie"><div class="home-categories-heading"><div><span class="home-eyebrow">TROUVEZ VOTRE UNIVERS</span><h2>Explorez vos envies</h2><p>Des univers variés, des produits du quotidien aux passions et loisirs.</p></div><span class="home-categories-count">10 univers</span></div><div class="home-category-bar photo-category-bar">
+<button onclick="openDropiSpecialty('Téléphones','téléphone','téléphone')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=90" alt="Smartphone récent"><span>Téléphones</span></button>
+<button onclick="openDropiSpecialty('Technologie','informatique','informatique')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=90" alt="Ordinateur portable"><span>Technologie</span></button>
+<button onclick="openDropiSpecialty('Mode','mode','mode')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=90" alt="Collection de vêtements"><span>Mode</span></button>
+<button onclick="openDropiSpecialty('Maison & électroménager','maison','maison')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=640&q=90" alt="Cuisine et équipement de maison"><span>Maison</span></button>
+<button onclick="openDropiSpecialty('Beauté','beauté','beauté')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=640&q=90" alt="Soin et beauté"><span>Beauté</span></button>
+<button onclick="openDropiSpecialty('Accessoires','accessoires','accessoires')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=640&q=90" alt="Sac et accessoires"><span>Accessoires</span></button>
+<button onclick="navigate('cuisine')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=640&q=90" alt="Fruits et légumes frais"><span>Marché du mois</span></button>
+<button onclick="openDropiSpecialty('Montres & bijoux','bijoux','bijoux montres')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=90" alt="Montre élégante"><span>Montres & bijoux</span></button>
+<button onclick="openDropiSpecialty('Sport','sport','football fitness sport')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=640&q=90" alt="Ballon de basketball et équipement sportif"><span>Sport</span></button>
+<button onclick="navigate('wholesale')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=90" alt="Stock de marchandises en gros"><span>Grossistes</span></button>
 </div></section>
-<section class="dropi-visual-discover" aria-label="Découvrir DROPI en images">
- <div class="dropi-visual-head"><div><span class="home-eyebrow">UN APERÇU DU MARCHÉ</span><h2>À découvrir en images</h2><p>Faites défiler les univers et trouvez votre prochaine envie.</p></div><span class="dropi-visual-hint">Glisser →</span></div>
- <div class="dropi-visual-track" tabindex="0" aria-label="Galerie horizontale des univers DROPI">
-  <button class="dropi-visual-card" onclick="openDropiSpecialty('Mode','mode','mode')"><img src="https://images.pexels.com/photos/30067298/pexels-photo-30067298.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tenues de mode"><span>Mode</span></button>
-  <button class="dropi-visual-card" onclick="openDropiSpecialty('Téléphones','téléphone','téléphone')"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=85" alt="Téléphone mobile"><span>Téléphones</span></button>
-  <button class="dropi-visual-card" onclick="openDropiSpecialty('Beauté','beauté','beauté')"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85" alt="Produits de beauté"><span>Beauté</span></button>
-  <button class="dropi-visual-card" onclick="openDropiSpecialty('Maison & électroménager','maison','maison')"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" alt="Équipement de maison"><span>Maison</span></button>
-  <button class="dropi-visual-card" onclick="openDropiSpecialty('Montres & bijoux','bijoux','bijoux montres')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85" alt="Montre élégante"><span>Montres & bijoux</span></button>
-  <button class="dropi-visual-card" onclick="openDropiSpecialty('Accessoires','accessoires','accessoires')"><img src="https://images.pexels.com/photos/167703/pexels-photo-167703.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Accessoires et sacs"><span>Accessoires</span></button>
+<section class="dropi-visual-discover" aria-label="Galerie animée des produits DROPI">
+ <div class="dropi-visual-head"><div><span class="home-eyebrow">LE MARCHÉ EN MOUVEMENT</span><h2>Un défilé de belles trouvailles</h2><p>Sport, accessoires, technologie et idées du quotidien : laissez-vous inspirer.</p></div><span class="dropi-visual-hint">Défile automatiquement · Glisser →</span></div>
+ <div class="dropi-visual-track" tabindex="0" aria-label="Galerie défilante de produits et équipements">
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Sport','sport','football sport')"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=850&q=88" alt="Équipement de basketball"><span>Sport & fitness</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Football','football','ballon football maillot')"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=850&q=88" alt="Terrain et ballon de football"><span>Football</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Chaussures','chaussures','chaussures sport sneakers')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=850&q=88" alt="Chaussure de sport rouge"><span>Sneakers</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Audio','audio','casque audio écouteurs')"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=850&q=88" alt="Casque audio"><span>Audio & musique</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Montres & bijoux','bijoux','montre accessoires')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=850&q=88" alt="Montre de style classique"><span>Style & montres</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Accessoires','accessoires','sac accessoires')"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=850&q=88" alt="Sac à main élégant"><span>Accessoires chic</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Maison','maison','équipement maison cuisine')"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=850&q=88" alt="Cuisine contemporaine"><span>Maison & déco</span></button>
+  <button class="dropi-visual-card" onclick="openDropiSpecialty('Beauté','beauté','soins beauté')"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=850&q=88" alt="Produits de soin"><span>Beauté & soins</span></button>
  </div>
 </section>
 <section class="home-trust-strip" aria-label="Les avantages DROPI"><div><span class="trust-icon">✓</span><span><b>Des vendeurs</b><small>et boutiques à découvrir</small></span></div><div><span class="trust-icon">⌖</span><span><b>Livraison suivie</b><small>selon votre commande</small></span></div><div><span class="trust-icon">◇</span><span><b>Paiement sécurisé</b><small>selon les moyens disponibles</small></span></div></section>
