@@ -3571,4 +3571,68 @@ async function dropiOpenBoutiques(event){
 }
 @media(prefers-reduced-motion:reduce){#products .product,#homeProducts .product{transition:none}}
 </style>
+
+<script id="dropi-intelligent-search-v7">
+(function(){
+ if(window.__dropiIntelligentSearchV7)return;
+ window.__dropiIntelligentSearchV7=true;
+ const normalize=value=>String(value??'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/&/g,' et ').replace(/[^a-z0-9]+/g,' ').trim();
+ const aliases=[
+  {keys:['nike','air force','airforce','air max','jordan','dunk','blazer','adidas','yeezy','new balance','puma','reebok','basket','sneaker','chaussure','chaussures'],category:'chaussures',label:'Chaussures'},
+  {keys:['balenciaga','gucci','prada','louis vuitton','lv','dior','chanel','versace','burberry','hermes'],category:'mode',label:'Mode & grandes marques'},
+  {keys:['iphone','apple','samsung','tecno','redmi','xiaomi','smartphone','telephone','telephone portable'],category:'telephone',label:'Téléphones'},
+  {keys:['macbook','ordinateur','laptop','pc','clavier','souris'],category:'informatique',label:'Informatique'},
+  {keys:['parfum','maquillage','cosmetique','creme','beaute'],category:'beaute',label:'Beauté'},
+  {keys:['montre','watch','rolex','casio'],category:'montre',label:'Montres'}
+ ];
+ const tokens=value=>normalize(value).split(' ').filter(Boolean);
+ const editDistanceAtMostOne=(a,b)=>{
+  if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,edits=0;
+  while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++edits>1)return false;if(a.length>=b.length)i++;if(b.length>=a.length)j++}
+  return edits+(i<a.length||j<b.length?1:0)<=1;
+ };
+ window.inferDropiSearchIntent=function(query){
+  const q=normalize(query);
+  const found=aliases.find(group=>group.keys.some(key=>q.includes(normalize(key))));
+  return found?{category:found.category,label:found.label}:null;
+ };
+ window.scoreDropiProduct=function(product,query,intent){
+  const q=normalize(query);if(!q)return 1;
+  const fields=[product.name,product.description,product.shop_name,product.category,product.category_name,product.brand].map(normalize);
+  const haystack=fields.join(' '),qt=tokens(query),ht=tokens(haystack);
+  let score=0;
+  if(fields[0]===q)score+=150;
+  else if(fields[0].includes(q))score+=85;
+  if(fields.some(field=>field===q))score+=70;
+  const matched=qt.filter(token=>ht.includes(token)|| (token.length>=5&&ht.some(word=>editDistanceAtMostOne(token,word))));
+  const coverage=matched.length/Math.max(1,qt.length);
+  if(coverage<1)return 0;
+  score+=matched.length*14;
+  if(intent){
+   const categoryText=normalize([product.category,product.category_name].join(' '));
+   if(categoryText.includes(normalize(intent.category))|| (intent.category==='mode'&&/vetement|mode|sac|accessoire/.test(categoryText)))score+=28;
+   if(intent.category==='chaussures'&&/nike|air force|airforce|basket|sneaker|jordan|adidas/.test(haystack))score+=24;
+  }
+  const brandQuery=aliases.find(group=>group.keys.some(key=>q.includes(normalize(key))));
+  if(brandQuery&&brandQuery.keys.some(key=>normalize(key).length>2&&q.includes(normalize(key))&&haystack.includes(normalize(key))))score+=45;
+  // Les chiffres de modèle restent obligatoires : « Air Force 2 » ne devient pas « Air Force 1 ».
+  const modelNumbers=qt.filter(token=>/^\\d+$/.test(token));
+  if(modelNumbers.length&&modelNumbers.some(number=>!ht.includes(number)))return 0;
+  return score;
+ };
+ window.applySearch=function(){
+  const query=$('search').value.trim(),intent=inferDropiSearchIntent(query);
+  const scored=products.map(p=>({p,score:query?scoreDropiProduct(p,query,intent):1})).filter(x=>x.score>0);
+  scored.sort((a,b)=>b.score-a.score);
+  const list=scored.map(x=>x.p);
+  renderProducts('products',list);renderProducts('homeProducts',list.slice(0,4));$('homeProducts').setAttribute('aria-busy','false');
+  renderProducts('brandProducts',list);renderProducts('watchProducts',list.filter(p=>/montre|watch|horlog/i.test([p.name,p.description].join(' '))));
+  $('homeCatalogStatus').textContent=list.length?Math.min(list.length,4)+' article(s) affiché(s) sur '+list.length+' résultat(s) correspondant(s)':(products.length?'Aucun article ne correspond à cette recherche. Essayez une autre marque, un autre modèle ou une catégorie.':'Aucun article publié pour le moment.');
+  const status=$('catalogStatus');
+  if(status)status.textContent=query?(list.length+' résultat(s)'+(intent?' · Univers '+intent.label:'')+' pour « '+query+' »'):(products.length+' produit(s) publié(s)');
+ };
+})();
+</script>
+
 </body></html>
