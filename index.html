@@ -2544,26 +2544,34 @@ async function loadRolePaymentHistory(rootId,statusId,role){
 async function loadSellerOrders(){
  const root=$('sellerOrders'),status=$('sellerOrdersStatus');
  if(!root||!db||currentProfile?.role!=='seller')return;
- root.replaceChildren();status.textContent='Chargement des commandes…';
+ root.replaceChildren();status.className='seller-status';status.textContent='Chargement des commandes…';
  try{
   const {data,error}=await db.rpc('dropi_seller_order_dashboard');
   if(error)throw error;
-  const rows=data||[];
+  const rows=Array.isArray(data)?data:[];
   status.textContent=rows.length?rows.length+' commande(s) trouvée(s).':'Aucune commande reçue pour le moment.';
   if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Vos nouvelles commandes apparaîtront ici.';root.append(empty);return}
-  rows.forEach(async o=>{
+  for(const o of rows){
    const card=document.createElement('article');card.className='seller-product-row';
    const meta=document.createElement('div');meta.className='meta';
-   const title=document.createElement('b');title.textContent='Commande '+String(o.order_id).slice(0,8).toUpperCase();
+   const title=document.createElement('b');title.textContent='Commande '+String(o.order_id||'').slice(0,8).toUpperCase();
    const detail=document.createElement('small');
    const when=o.created_at?new Date(o.created_at).toLocaleString('fr-FR'):'Date indisponible';
    detail.textContent=Number(o.total||0).toLocaleString('fr-FR')+' FCFA · '+(o.order_status||'État inconnu')+' · Livraison : '+(o.delivery_status||'à définir')+' · '+when;
    meta.append(title,detail);card.append(meta);
    const actions=document.createElement('div');actions.className='seller-order-actions';
-   const addAction=(label,handler)=>{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await handler();await loadSellerOrders()}catch(err){status.className='seller-status error';status.textContent=err.message||'Action impossible.'}finally{b.disabled=false}};actions.append(b)};
+   const addAction=(label,handler)=>{
+    const b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent=label;
+    b.onclick=async()=>{
+     b.disabled=true;const oldLabel=b.textContent;b.textContent='Traitement…';
+     try{await handler();await loadSellerOrders()}
+     catch(err){status.className='seller-status error';status.textContent=err.message||'Action impossible.';b.textContent=oldLabel;b.disabled=false}
+    };
+    actions.append(b);
+   };
    if(o.order_status==='pending'){
     addAction('Confirmer',async()=>{const {error}=await db.rpc('dropi_seller_confirm_order',{p_order_id:o.order_id});if(error)throw error});
-    addAction('Refuser',async()=>{const reason=window.prompt('Motif du refus (3 à 1000 caractères) :');if(reason===null)return;if(reason.trim().length<3)throw new Error('Le motif doit contenir au moins 3 caractères.');const {error}=await db.rpc('dropi_seller_reject_order',{p_order_id:o.order_id,p_reason:reason.trim()});if(error)throw error});
+    addAction('Refuser',async()=>{const reason=window.prompt('Motif du refus (3 à 1000 caractères) :');if(reason===null)throw new Error('Refus annulé.');if(reason.trim().length<3)throw new Error('Le motif doit contenir au moins 3 caractères.');const {error}=await db.rpc('dropi_seller_reject_order',{p_order_id:o.order_id,p_reason:reason.trim()});if(error)throw error});
    }else if(o.order_status==='confirmed'){
     addAction('Passer en préparation',async()=>{const {error}=await db.rpc('dropi_seller_process_order',{p_order_id:o.order_id});if(error)throw error});
    }
@@ -2588,7 +2596,7 @@ async function loadSellerOrders(){
    }
    if(actions.childElementCount)card.append(actions);
    root.append(card);
-  });
+  }
  }catch(e){console.error('DROPI seller orders',e);status.className='seller-status error';status.textContent='Commandes indisponibles : '+(e.message||'erreur inconnue')}
 }
 async function loadSellerProducts(){const root=$('sellerMyProducts');root.replaceChildren();const {data,error}=await db.from('products').select('id,name,price,stock,is_published,image_urls').eq('shop_id',sellerShop.id).order('created_at',{ascending:false});if(error)throw error;if(!data?.length){root.textContent='Aucun produit pour le moment.';return}data.forEach(p=>{const row=document.createElement('div');row.className='seller-product-row';const photo=productPhoto(p);if(photo){const img=document.createElement('img');img.src=photo;img.alt=p.name;row.append(img)}const meta=document.createElement('div');meta.className='meta';const b=document.createElement('b');b.textContent=p.name;const small=document.createElement('small');small.textContent=Number(p.price).toLocaleString('fr-FR')+' FCFA · Stock '+p.stock+' · '+(p.is_published?'Publié':'Masqué');meta.append(b,small);const btn=document.createElement('button');btn.className='btn ghost';btn.type='button';btn.textContent=p.is_published?'Masquer':'Publier';btn.onclick=async()=>{const {error}=await db.from('products').update({is_published:!p.is_published}).eq('id',p.id).eq('shop_id',sellerShop.id);if(error){$('sellerProductStatus').textContent=error.message;return}await loadSellerProducts();await loadProducts()};row.append(meta,btn);root.append(row)})}
