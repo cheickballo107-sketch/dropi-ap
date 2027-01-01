@@ -1105,9 +1105,25 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
  #view-home .category,#view-home .product{border-radius:7px}
 }
 
+
+/* DROPI — lancement court de l'application */
+#dropi-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fffdf9 0%,#f8eee3 58%,#f1dfce 100%);opacity:1;visibility:visible;transition:opacity .34s ease,visibility .34s ease}
+#dropi-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#dropi-splash .splash-inner{display:flex;flex-direction:column;align-items:center;gap:13px;transform:translateY(9px);animation:dropiSplashRise .62s cubic-bezier(.2,.75,.25,1) both}
+#dropi-splash .splash-mark{font-size:clamp(58px,17vw,82px);font-weight:900;letter-spacing:-7px;line-height:1;color:#211d19}
+#dropi-splash .splash-mark span{color:#e96324;display:inline-block;animation:dropiSplashPop .55s .18s cubic-bezier(.2,.8,.2,1) both}
+#dropi-splash .splash-rule{width:38px;height:3px;border-radius:4px;background:#e96324;transform-origin:center;animation:dropiSplashLine .65s .22s ease both}
+#dropi-splash .splash-caption{font-size:10px;font-weight:750;letter-spacing:3.2px;color:#766b60;text-transform:uppercase;opacity:0;animation:dropiSplashText .35s .3s ease forwards}
+@keyframes dropiSplashRise{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dropiSplashPop{from{opacity:0;transform:translateY(12px) rotate(-8deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes dropiSplashLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dropiSplashText{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#dropi-splash .splash-inner,#dropi-splash .splash-mark span,#dropi-splash .splash-rule,#dropi-splash .splash-caption{animation:none;opacity:1}#dropi-splash{transition:none}}
+
 </style>
 </head>
 <body>
+<div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div></div></div>
 <header><div class="wrap top"><a class="logo" href="#" onclick="navigate('home');return false">drop<span>i</span></a><div class="location">CÔTE D’IVOIRE · ABIDJAN</div><label class="search">⌕ <input id="search" type="search" placeholder="Rechercher sacs, chaussures, produits…"></label><button class="btn orange" id="accountBtn" onclick="openLogin()">Connexion</button></div><nav class="wrap mainnav" id="topnav"><button class="active" data-view="home">Accueil</button><button data-view="explore">Exploration</button><button data-view="africa">Afrique & traditions</button><button data-view="world">Mode mondiale</button><button data-view="marketplace">Marketplace</button><button data-view="brands">Grandes marques</button><button data-view="watches">Montres</button><button data-view="wholesale">Grossistes</button><button data-view="delivery">Livraison</button><button data-view="adjamestreet">Adjamé Street</button><button data-view="photostudio">Photo Studio</button><button data-view="seller-space">Espace vendeur</button><button data-view="deliverer-space">Espace livreur</button><button data-view="admin-space">Administration</button><button class="data-mode" id="dataModeBtn" type="button" aria-pressed="true" onclick="toggleDataMode()">Économie de données : activée</button></nav></header>
 <main class="wrap">
 <div class="view active" id="view-home">
@@ -1386,6 +1402,9 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
 <nav class="mobilebar"><button onclick="navigate('home')"><b>⌂</b>Accueil</button><button onclick="navigate('explore')"><b>✧</b>Explorer</button><button onclick="navigate('marketplace')"><b>▦</b>Marché</button><button onclick="openLogin()"><b>◯</b>Compte</button></nav>
 <div class="activity-toast" id="activityToast" aria-live="polite"><span>✦</span><div><b>DROPI vous guide</b><span id="toastText">Explorez les sélections par univers et par budget.</span></div></div>
 <div class="overlay" id="loginOverlay"><div class="modal"><button style="float:right;border:0;background:none" onclick="closeLogin()">✕</button><div class="logo">drop<span>i</span></div><h2>Connexion à DROPI</h2><p class="muted">Utilise ton compte existant.</p><form id="loginForm"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required><button class="btn orange" id="loginSubmit">Se connecter</button><p class="message" id="loginMessage"></p></form></div></div>
+<script>
+(()=>{const start=()=>{const splash=document.getElementById('dropi-splash');if(!splash)return;const finish=()=>{splash.classList.add('is-leaving');window.setTimeout(()=>splash.remove(),380)};window.setTimeout(finish,1150)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
+</script>
 <script>
 const SUPABASE_URL='https://dvdxyxbysgdxuvupooow.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zrBjtHQ_uA1NUmYBRWo9_w_D2R0ExjR';
