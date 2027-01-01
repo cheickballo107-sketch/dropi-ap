@@ -1255,6 +1255,15 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 @media(max-width:760px){.home-category-bar.photo-category-bar{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.home-category-bar.photo-category-bar button img{height:clamp(94px,27vw,118px)}}
 @media(max-width:360px){.home-category-bar.photo-category-bar button img{height:88px}.home-category-bar.photo-category-bar button span{font-size:10px}}
 </style>
+
+<style id="dropi-home-category-visuals-v22">
+.home-category-bar.photo-category-bar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important;margin:16px 0 22px!important;overflow:visible!important}
+.home-category-bar.photo-category-bar button{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-width:0!important;min-height:0!important;padding:0 0 11px!important;aspect-ratio:auto!important;overflow:hidden!important;border:1px solid #e8d9c8!important;border-radius:16px!important;background:#fffdf9!important;box-shadow:0 7px 20px rgba(65,45,28,.07)!important}
+.home-category-bar.photo-category-bar button img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:clamp(105px,29vw,132px)!important;object-fit:cover!important;object-position:center!important;background:#eee5d9!important}
+.home-category-bar.photo-category-bar button span{display:block!important;padding:10px 5px 0!important;color:#493629!important;font-size:12px!important;font-weight:850!important;line-height:1.25!important;text-align:center!important;white-space:normal!important}
+@media(min-width:761px){.home-category-bar.photo-category-bar{grid-template-columns:repeat(4,minmax(0,1fr))!important}.home-category-bar.photo-category-bar button img{height:150px!important}}
+@media(max-width:360px){.home-category-bar.photo-category-bar{gap:8px!important}.home-category-bar.photo-category-bar button img{height:94px!important}.home-category-bar.photo-category-bar button span{font-size:10px!important}}
+</style>
 </head>
 <body>
 <div id="dropi-splash" role="status" aria-label="Ouverture de DROPI"><div class="splash-inner"><div class="splash-emblem" aria-hidden="true">D</div><div class="splash-mark">drop<span>i</span></div><div class="splash-rule"></div><div class="splash-caption">Le commerce sans frontières</div><div class="splash-loading" aria-hidden="true"></div></div></div>
@@ -1264,14 +1273,14 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <div class="view active" id="view-home">
 <section class="home-welcome"><div class="home-welcome-copy"><div class="kicker">LE MARCHÉ EN LIGNE · ABIDJAN & INTERNATIONAL</div><h1>Faites votre marché depuis chez vous.</h1><p>Découvrez les produits des marchands, choisissez vos articles et faites-vous livrer.</p></div></section>
 <section class="home-category-bar photo-category-bar" aria-label="Acheter par catégorie">
-<button onclick="categorySearch('téléphone smartphone iPhone Samsung')"><img loading="lazy" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=420&q=85" alt=""><span>Téléphones</span></button>
-<button onclick="categorySearch('ordinateur informatique tablette')"><img loading="lazy" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=420&q=85" alt=""><span>IT</span></button>
-<button onclick="categorySearch('vêtements mode chaussures')"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=420&q=85" alt=""><span>Mode</span></button>
-<button onclick="categorySearch('maison cuisine décoration')"><img loading="lazy" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=420&q=85" alt=""><span>Maison</span></button>
-<button onclick="categorySearch('beauté parfums soins')"><img loading="lazy" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=420&q=85" alt=""><span>Beauté</span></button>
-<button onclick="navigate('cuisine')"><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=420&q=85" alt=""><span>Marché du mois</span></button>
-<button onclick="categorySearch('montres bijoux accessoires')"><img loading="lazy" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=420&q=85" alt=""><span>Montres & bijoux</span></button>
-<button onclick="navigate('wholesale')"><img loading="lazy" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=420&q=85" alt=""><span>Grossistes</span></button>
+<button onclick="categorySearch('téléphone smartphone iPhone Samsung')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=90" alt="Smartphone récent"><span>Téléphones</span></button>
+<button onclick="categorySearch('ordinateur informatique tablette')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=90" alt="Ordinateur portable et accessoires IT"><span>IT</span></button>
+<button onclick="categorySearch('vêtements mode chaussures')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=90" alt="Mode et vêtements"><span>Mode</span></button>
+<button onclick="categorySearch('maison cuisine décoration')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=640&q=90" alt="Cuisine et équipement de maison"><span>Maison</span></button>
+<button onclick="categorySearch('beauté parfums soins')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=640&q=90" alt="Produits de beauté"><span>Beauté</span></button>
+<button onclick="navigate('cuisine')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=90" alt="Produits frais du marché"><span>Marché du mois</span></button>
+<button onclick="categorySearch('montres bijoux accessoires')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=90" alt="Montres et accessoires"><span>Montres & bijoux</span></button>
+<button onclick="navigate('wholesale')"><img loading="eager" decoding="async" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8311d?auto=format&fit=crop&w=640&q=90" alt="Stock de marchandises en gros"><span>Grossistes</span></button>
 </section>
 <section class="home-universe-cards" aria-label="Univers DROPI">
 <button class="home-universe-card flash" onclick="navigate('marketplace')"><span>DROPI Flash</span><b>Les bonnes affaires du moment</b><small>Découvrir les articles publiés →</small></button>
