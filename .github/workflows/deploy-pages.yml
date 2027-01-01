@@ -21,14 +21,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/cheickballo107-sketch/dropi-ap/main/index.html" --output _site/index.html
+          test -s _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
