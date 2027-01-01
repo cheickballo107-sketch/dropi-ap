@@ -1650,7 +1650,6 @@ $('adminReconcileBtn')?.addEventListener('click',async()=>{
   status.className='seller-status success';
   status.textContent='Rapprochement terminé · '+Number(s.scanned||0)+' examiné(s), '+Number(s.settled||0)+' confirmé(s), '+Number(s.failed||0)+' échec(s) confirmé(s), '+Number(s.pending||0)+' en attente, '+Number(s.skipped||0)+' ignoré(s), '+Number(s.errors||0)+' erreur(s).';
   await loadAdminPaymentMonitor();
-  await loadDropiReturnCases($('adminReturnCases'),true);
  }catch(e){
   status.className='seller-status error';
   status.textContent='Rapprochement non terminé : '+(e.message||'erreur inconnue')+'. Aucun paiement incertain ne doit être relancé manuellement.';
@@ -1678,6 +1677,7 @@ async function loadAdminDashboard(){
   payments.forEach(x=>{const row=document.createElement('div');row.className='seller-product-row';const meta=document.createElement('div');meta.className='meta';const b=document.createElement('b');b.textContent=x.payment_status;const small=document.createElement('small');small.textContent=Number(x.payment_count||0)+' paiement(s) · '+Number(x.total_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';meta.append(b,small);row.append(meta);paymentsRoot.append(row)});
   status.className='seller-status success';status.textContent='Indicateurs actualisés · '+(data.generated_at?new Date(data.generated_at).toLocaleString('fr-FR'):'date non disponible')+'.';
   await loadAdminPaymentMonitor();
+  await loadDropiReturnCases($('adminReturnCases'),true);
   if(!window.dropiPaymentMonitorTimer)window.dropiPaymentMonitorTimer=setInterval(()=>{if(currentProfile?.role==='admin')loadAdminPaymentMonitor()},15000);
  }catch(e){console.error('DROPI admin dashboard',e);status.className='seller-status error';status.textContent='Supervision indisponible : '+(e.message||'erreur inconnue')}
 }
