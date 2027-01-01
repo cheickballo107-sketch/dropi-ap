@@ -1885,6 +1885,7 @@ async function openBoutiqueProducts(shopId,shopName,shopData={}){
   intro?.insertAdjacentElement('afterend',storefront);
  }
  storefront.replaceChildren();
+ if(intro){const introTitle=intro.querySelector('h1'),introText=intro.querySelector('.muted');if(introTitle)introTitle.textContent='Boutique · '+(shopName||'DROPI');if(introText)introText.textContent='Découvrez les articles publiés par ce commerçant et consultez leurs informations avant de commander.'}
  const top=document.createElement('div');top.className='dropi-storefront-top';
  const identity=document.createElement('div');identity.className='dropi-storefront-identity';
  const mark=document.createElement('div');mark.className='dropi-storefront-mark';mark.textContent=String(shopName||'D').trim().slice(0,1).toLocaleUpperCase('fr');
@@ -1908,7 +1909,8 @@ async function openBoutiqueProducts(shopId,shopName,shopData={}){
   filters.className='boutique-quality-filters';
   filters.setAttribute('aria-label','Classement des articles par gamme de prix');
   const intro=$('view-marketplace').querySelector('.pageintro');
-  intro?.insertAdjacentElement('afterend',filters);
+  const profile=$('dropiPublicStorefront');
+  (profile||intro)?.insertAdjacentElement('afterend',filters);
  }
  filters.replaceChildren();
  const heading=document.createElement('h2');heading.textContent='Les articles de '+currentBoutiqueName;
