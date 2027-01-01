@@ -1425,7 +1425,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <button onclick="openDropiSpecialty('Sport','sport','sport')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=640&q=90" alt="Ballon de basketball et équipement sportif"><span>Sport</span></button>
 <button onclick="navigate('wholesale')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=90" alt="Stock de marchandises en gros"><span>Grossistes</span></button>
 <button onclick="openDropiSpecialty('Chaussures & sneakers','chaussures sneakers','chaussures')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&q=90" alt="Sneakers rouges"><span>Chaussures</span></button>
-<button onclick="openDropiSpecialty('Restaurants','restaurant','restaurant')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=90" alt="Plat gourmand servi au restaurant"><span>Restaurants</span></button>
+<button onclick="openDropiSpecialty('Restaurants','restaurant','restaurant')"><img loading="lazy" decoding="async" src="https://99588517054034056dc4ed3dd2f332bd.cdn.bubble.io/f1773453574332x351572373383235000/ChatGPT%20Image%2013%20de%20mar.%20de%202026%2C%2020_26_21.png" alt="Plat gourmand servi au restaurant"><span>Restaurants</span></button>
 </div></section>
 <section class="dropi-visual-discover" aria-label="Galerie animée des produits DROPI">
  <div class="dropi-visual-head"><div><span class="home-eyebrow">LE MARCHÉ EN MOUVEMENT</span><h2>Un défilé de belles trouvailles</h2><p>Sport, accessoires, technologie et idées du quotidien : laissez-vous inspirer.</p></div><span class="dropi-visual-hint">Défile automatiquement · Glisser →</span></div>
@@ -2745,5 +2745,42 @@ img,video,canvas,svg{max-width:100%}
 #view-home .photo-category-bar button:focus-visible{outline:3px solid #d96b3e;outline-offset:3px}
 @media(max-width:420px){#view-home .home-category-bar.photo-category-bar{gap:9px}#view-home .photo-category-bar button{border-radius:13px}}
 @media(max-width:350px){#view-home .home-category-bar.photo-category-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style id="dropi-mobile-nav-and-restaurant-photo-v1">
+/* Navigation mobile : une seule ligne lisible, défilante au doigt */
+@media(max-width:820px){
+  header nav.mainnav,
+  header .mainnav,
+  #topnav{
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:6px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    white-space:nowrap!important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none!important;
+    padding:8px 12px 12px!important;
+    box-sizing:border-box!important;
+  }
+  #topnav::-webkit-scrollbar{display:none!important}
+  #topnav>button{
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    flex-shrink:0!important;
+    width:auto!important;
+    max-width:none!important;
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+    overflow:visible!important;
+  }
+}
 </style>
 </body></html>
