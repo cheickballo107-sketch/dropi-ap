@@ -1413,7 +1413,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <main class="wrap" id="main-content" tabindex="-1">
 <div class="view active" id="view-home">
 <section class="home-welcome"><div class="home-welcome-copy"><div class="kicker">LE MARCHÉ EN LIGNE · ABIDJAN & INTERNATIONAL</div><h1>Faites votre marché depuis chez vous.</h1><p>Découvrez les produits des marchands, choisissez vos articles et faites-vous livrer.</p><button class="btn orange home-hero-cta" type="button" onclick="navigate('marketplace')">Explorer les produits <span aria-hidden="true">→</span></button></div></section>
-<section class="home-categories-block" aria-label="Acheter par catégorie"><div class="home-categories-heading"><div><span class="home-eyebrow">TROUVEZ VOTRE UNIVERS</span><h2>Explorez vos envies</h2><p>Des univers variés, des produits du quotidien aux passions et loisirs.</p></div><span class="home-categories-count">13 univers</span></div><div class="home-category-bar photo-category-bar">
+<section class="home-categories-block" aria-label="Acheter par catégorie"><div class="home-categories-heading"><div><span class="home-eyebrow">TROUVEZ VOTRE UNIVERS</span><h2>Explorez vos envies</h2><p>Des univers variés, des produits du quotidien aux passions et loisirs.</p></div><span class="home-categories-count">15 univers</span></div><div class="home-category-bar photo-category-bar">
 <button onclick="openDropiSpecialty('Téléphones','téléphone','téléphone')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=90" alt="Smartphone récent"><span>Téléphones</span></button>
 <button onclick="openDropiSpecialty('Technologie','informatique','informatique')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=90" alt="Ordinateur portable"><span>Technologie</span></button>
 <button onclick="openDropiSpecialty('Mode','mode','mode')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=90" alt="Collection de vêtements"><span>Mode</span></button>
@@ -1426,7 +1426,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <button onclick="navigate('wholesale')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=90" alt="Stock de marchandises en gros"><span>Grossistes</span></button>
 <button onclick="openDropiSpecialty('Chaussures & sneakers','chaussures sneakers','chaussures')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&q=90" alt="Sneakers rouges"><span>Chaussures</span></button>
 <button onclick="openDropiSpecialty('Restaurants','restaurant','restaurant')"><img loading="lazy" decoding="async" src="https://99588517054034056dc4ed3dd2f332bd.cdn.bubble.io/f1773453574332x351572373383235000/ChatGPT%20Image%2013%20de%20mar.%20de%202026%2C%2020_26_21.png" alt="Plat gourmand servi au restaurant"><span>Restaurants</span></button>
-<button type="button" onclick="navigate('other')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1455390582262-044c8588d27e?auto=format&fit=crop&w=640&q=90" alt="Objets et fournitures variés représentant les autres commerces"><span>Autres</span></button>
+<button onclick="openDropiSpecialty('Auto & mobilité','automobile','automobile')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=640&q=90" alt="Automobile moderne"><span>Auto & mobilité</span></button><button class="other-universe-tile" type="button" onclick="navigate('other')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1473186505569-9c61870c11f9?auto=format&fit=crop&w=640&q=90" alt="Sélection variée d'objets et accessoires de commerces"><span>Autres</span></button><button onclick="openDropiSpecialty('Loisirs & culture','loisirs culture','loisirs')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=640&q=90" alt="Matériel créatif et loisirs artistiques"><span>Loisirs & culture</span></button>
 </div></section>
 <section class="dropi-visual-discover" aria-label="Galerie animée des produits DROPI">
  <div class="dropi-visual-head"><div><span class="home-eyebrow">LE MARCHÉ EN MOUVEMENT</span><h2>Un défilé de belles trouvailles</h2><p>Sport, accessoires, technologie et idées du quotidien : laissez-vous inspirer.</p></div><span class="dropi-visual-hint">Défile automatiquement · Glisser →</span></div>
@@ -2831,4 +2831,10 @@ function searchOtherCommerce(value){
 .dropi-certified-badge b{font-size:10px;font-weight:850}
 .dropi-certified-badge small{font-size:9px;font-weight:900;letter-spacing:1.1px;color:#b9552c}
 </style>
-</body></html>
+<style id="dropi-other-tile-balance-v2">
+#view-home .photo-category-bar .other-universe-tile{position:relative;border:2px solid #d98a58;background:linear-gradient(145deg,#fff8ef,#f2e4d5);box-shadow:0 8px 22px rgba(130,77,42,.15);transform:translateY(-2px)}
+#view-home .photo-category-bar .other-universe-tile img{object-fit:cover;filter:saturate(1.08)}
+#view-home .photo-category-bar .other-universe-tile span{background:linear-gradient(180deg,#fffaf4,#f7e9dc);color:#9b4d28;font-weight:900}
+#view-home .photo-category-bar .other-universe-tile:before{content:"";position:absolute;z-index:2;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#e58b4e;box-shadow:0 0 0 4px rgba(255,255,255,.75)}
+@media(max-width:350px){#view-home .photo-category-bar .other-universe-tile{transform:none}}
+</style></body></html>
