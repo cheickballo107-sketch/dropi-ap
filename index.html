@@ -1662,6 +1662,89 @@ async function loadDelivererNegotiations(){
   });
  }catch(e){root.replaceChildren();const err=document.createElement('p');err.className='seller-status error';err.textContent='Négociations indisponibles : '+(e.message||'erreur');root.append(err)}
 }
+
+async function captureDelivererProof(orderId,trigger){
+ const status=$('delivererStatus');
+ if(!navigator.mediaDevices?.getUserMedia){status.className='seller-status error';status.textContent='La caméra sécurisée nécessite un navigateur compatible et un accès caméra.';return}
+ let stream=null,storagePath=null,evidenceRegistered=false;
+ const overlay=document.createElement('div');
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Capture sécurisée de livraison');
+ Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'99999',background:'rgba(10,18,15,.94)',display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'});
+ const panel=document.createElement('section');
+ Object.assign(panel.style,{width:'min(100%,560px)',background:'#fff',color:'#17231e',borderRadius:'18px',padding:'18px',boxSizing:'border-box'});
+ const heading=document.createElement('h2');heading.textContent='Preuve sécurisée de livraison';
+ const info=document.createElement('p');info.textContent='Cadrez le colis remis au client. La photo sera prise directement avec la caméra et vérifiée par le serveur.';
+ const video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.muted=true;
+ Object.assign(video.style,{width:'100%',maxHeight:'55vh',background:'#111',borderRadius:'12px',objectFit:'cover'});
+ const message=document.createElement('p');message.setAttribute('aria-live','polite');message.textContent='Activation de la caméra…';
+ const actions=document.createElement('div');Object.assign(actions.style,{display:'flex',gap:'10px',flexWrap:'wrap',marginTop:'12px'});
+ const snap=document.createElement('button');snap.type='button';snap.className='btn orange';snap.textContent='Prendre la photo';snap.disabled=true;
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='btn ghost';cancel.textContent='Annuler';
+ actions.append(snap,cancel);panel.append(heading,info,video,message,actions);overlay.append(panel);document.body.append(overlay);
+ const stop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}overlay.remove();trigger.disabled=false};
+ cancel.onclick=stop;
+ trigger.disabled=true;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}}});
+  video.srcObject=stream;await video.play();
+  const {data:sessionId,error:sessionError}=await db.rpc('dropi_create_capture_session',{p_order_id:orderId,p_capture_type:'deliverer'});
+  if(sessionError)throw sessionError;
+  if(typeof sessionId!=='string')throw new Error('Session de capture non créée.');
+  const {data:token,error:challengeError}=await db.rpc('dropi_issue_capture_challenge',{p_session_id:sessionId});
+  if(challengeError)throw challengeError;
+  if(typeof token!=='string'||token.length!==64)throw new Error('Défi sécurisé invalide.');
+  message.textContent='Caméra prête. Prenez une photo réelle du colis remis au client.';
+  snap.disabled=false;
+  const blob=await new Promise((resolve,reject)=>{
+   snap.onclick=()=>{
+    if(!video.videoWidth||!video.videoHeight){message.textContent='La caméra n’est pas encore prête.';return}
+    snap.disabled=true;message.textContent='Préparation de la preuve…';
+    const canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+    const ctx=canvas.getContext('2d');if(!ctx){reject(new Error('Capture impossible sur cet appareil.'));return}
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+    canvas.toBlob(b=>b?resolve(b):reject(new Error('Impossible de créer la photo.')),'image/jpeg',0.88);
+   };
+  });
+  stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  const hash=[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  const fileName=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(16)+Math.random().toString(16).slice(2))+'.jpg';
+  storagePath=sessionId+'/'+fileName;
+  message.textContent='Envoi de la photo vers le stockage privé…';
+  const {error:uploadError}=await db.storage.from('dropi-capture-evidence').upload(storagePath,blob,{contentType:'image/jpeg',upsert:false});
+  if(uploadError)throw uploadError;
+  const {data:evidenceId,error:registerError}=await db.rpc('dropi_register_capture_evidence',{
+   p_session_id:sessionId,p_token:token,p_storage_path:storagePath,p_evidence_type:'photo',
+   p_content_type:'image/jpeg',p_file_size_bytes:bytes.length,p_sha256_hash:hash
+  });
+  if(registerError)throw registerError;
+  if(typeof evidenceId!=='string')throw new Error('Preuve non enregistrée.');
+  evidenceRegistered=true;
+  message.textContent='Vérification cryptographique côté serveur…';
+  const {data:verification,error:verificationError}=await db.functions.invoke('dropi-verify-capture',{body:{evidence_id:evidenceId}});
+  if(verificationError)throw verificationError;
+  if(!verification?.success||verification.verification!=='verified')throw new Error(verification?.error||'La preuve n’a pas été validée.');
+  const {data:completed,error:completeError}=await db.rpc('dropi_complete_capture_session',{p_session_id:sessionId});
+  if(completeError)throw completeError;
+  if(completed!==true)throw new Error('La session de capture n’a pas été finalisée.');
+  message.textContent='Preuve vérifiée et enregistrée. Vous pouvez maintenant confirmer la livraison.';
+  status.className='seller-status success';status.textContent='Preuve de livraison vérifiée par le serveur.';
+  snap.hidden=true;cancel.textContent='Fermer';
+ }catch(error){
+  if(storagePath&&!evidenceRegistered){try{await db.storage.from('dropi-capture-evidence').remove([storagePath])}catch(cleanupError){console.warn('Nettoyage capture',cleanupError)}}
+  message.textContent='Capture non validée : '+(error?.message||'erreur inconnue');
+  status.className='seller-status error';status.textContent=message.textContent;
+  snap.disabled=true;cancel.textContent='Fermer';
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  cancel.onclick=stop;
+  trigger.disabled=false;
+  return;
+ }
+ trigger.disabled=false;
+ cancel.onclick=stop;
+}
+
 async function loadDelivererWorkspace(){
  const root=$('delivererMissions'),status=$('delivererStatus');
  if(!root||!db||!currentUser||currentProfile?.role!=='delivery')return;
@@ -1678,7 +1761,7 @@ async function loadDelivererWorkspace(){
    const title=document.createElement('b');title.textContent='Mission '+String(o.id).slice(0,8).toUpperCase();
    const detail=document.createElement('small');detail.textContent=Number(o.total||0).toLocaleString('fr-FR')+' FCFA · '+(o.status||'')+' · '+(o.delivery_status||'');
    meta.append(title,detail);card.append(meta);
-   if(o.delivery_status==='in_transit'){const finish=document.createElement('button');finish.type='button';finish.className='btn orange';finish.textContent='Confirmer la livraison';finish.onclick=async()=>{if(!window.confirm('La preuve de livraison doit déjà être capturée et vérifiée. Confirmer maintenant ?'))return;finish.disabled=true;try{const {error}=await db.rpc('dropi_deliverer_confirm_delivery',{p_order_id:o.id});if(error)throw error;await loadDelivererWorkspace()}catch(e){status.className='seller-status error';status.textContent=e.message||'Confirmation impossible. Vérifiez la preuve sécurisée.'}finally{finish.disabled=false}};card.append(finish)}
+   if(o.delivery_status==='in_transit'){const capture=document.createElement('button');capture.type='button';capture.className='btn ghost';capture.textContent='Capturer la preuve sécurisée';capture.onclick=()=>captureDelivererProof(o.id,capture);card.append(capture);const finish=document.createElement('button');finish.type='button';finish.className='btn orange';finish.textContent='Confirmer la livraison';finish.onclick=async()=>{if(!window.confirm('La preuve de livraison doit déjà être capturée et vérifiée. Confirmer maintenant ?'))return;finish.disabled=true;try{const {error}=await db.rpc('dropi_deliverer_confirm_delivery',{p_order_id:o.id});if(error)throw error;await loadDelivererWorkspace()}catch(e){status.className='seller-status error';status.textContent=e.message||'Confirmation impossible. Vérifiez la preuve sécurisée.'}finally{finish.disabled=false}};card.append(finish)}
    if(o.status==='processing'&&o.delivery_status==='awaiting_pickup'){
     const b=document.createElement('button');b.type='button';b.className='btn orange';b.textContent='Confirmer la récupération';
     b.onclick=async()=>{b.disabled=true;try{const {error}=await db.rpc('dropi_deliverer_pickup_order',{p_order_id:o.id});if(error)throw error;await loadDelivererWorkspace()}catch(e){status.className='seller-status error';status.textContent=e.message||'Récupération impossible.'}finally{b.disabled=false}};
