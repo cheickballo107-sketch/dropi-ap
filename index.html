@@ -1548,6 +1548,29 @@ async function loadDropiReturnCases(root,isAdmin=false){
      panel.append(description,decision,history);
      if(isAdmin){
       const funding=document.createElement('p');funding.className='muted';funding.textContent='Garanties de financement : '+((data?.funding||[]).length)+' entrée(s) administratives. Une garantie doit être confirmée par un mécanisme de financement vérifié avant tout remboursement.';panel.append(funding);
+      const guaranteedAmount=(data?.funding||[]).filter(x=>x.status==='GUARANTEED').reduce((sum,x)=>sum+Number(x.amount_fcfa||0),0);
+      const approvedAmount=Number(c.approved_refund_fcfa||0);
+      if(['APPROVED','RETURN_PENDING','RETURNING'].includes(c.status)&&!c.return_received_at&&approvedAmount>0&&guaranteedAmount>=approvedAmount){
+       const receive=document.createElement('button');receive.type='button';receive.className='btn orange';receive.textContent='Confirmer la réception du retour';
+       receive.onclick=async()=>{
+        const notes=window.prompt('Note de réception (au moins 5 caractères) :');
+        if(notes===null)return;if(notes.trim().length<5){alert('Veuillez saisir au moins 5 caractères.');return}
+        receive.disabled=true;
+        try{const {data:ok,error}=await db.rpc('dropi_admin_confirm_return_received',{p_return_case_id:c.id,p_notes:notes.trim()});if(error)throw error;if(ok!==true)throw new Error('Réception non confirmée.');await loadDropiReturnCases(root,true)}
+        catch(e){alert('Confirmation impossible : '+(e.message||'erreur'))}finally{receive.disabled=false}
+       };
+       panel.append(receive);
+      }
+      if(c.status==='RETURNING'&&c.return_received_at&&approvedAmount>0&&guaranteedAmount===approvedAmount){
+       const refund=document.createElement('button');refund.type='button';refund.className='btn orange';refund.textContent='Rembourser sur le portefeuille DROPI';
+       refund.onclick=async()=>{
+        if(!window.confirm('Confirmer le crédit de '+approvedAmount.toLocaleString('fr-FR')+' FCFA sur le portefeuille de l’acheteur ?'))return;
+        refund.disabled=true;
+        try{const {data:tx,error}=await db.rpc('dropi_admin_refund_return_to_wallet',{p_return_case_id:c.id});if(error)throw error;if(!tx)throw new Error('Remboursement non confirmé.');await loadDropiReturnCases(root,true)}
+        catch(e){alert('Remboursement impossible : '+(e.message||'erreur'))}finally{refund.disabled=false}
+       };
+       panel.append(refund);
+      }
       if(c.status==='OPEN'||c.status==='UNDER_REVIEW'){
        const decisionBox=document.createElement('div');decisionBox.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
        const approve=document.createElement('button');approve.type='button';approve.className='btn orange';approve.textContent='Approuver le retour';
