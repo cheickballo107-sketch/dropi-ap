@@ -1599,6 +1599,30 @@ async function loadBuyerDashboard(){
    const button=document.createElement('button');button.type='button';button.className='btn ghost';button.textContent='Suivre';button.onclick=async()=>{button.disabled=true;small.textContent='Chargement du suivi…';try{const {data,error}=await db.rpc('dropi_get_delivery_tracking',{p_order_id:o.order_id});if(error)throw error;const t=(data||[])[0];if(!t)throw new Error('Suivi indisponible');small.textContent='Commande : '+t.order_status+' · Livraison : '+t.delivery_status+' · Livreur : '+(t.deliverer_id?'affecté':'en attente')+(t.deliverer_availability?' · '+t.deliverer_availability:'')+(t.deliverer_last_seen?' · Dernière activité '+new Date(t.deliverer_last_seen).toLocaleString('fr-FR'):'')}catch(e){small.textContent='Suivi indisponible : '+(e.message||'erreur')}finally{button.disabled=false}};row.append(button);
    const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='btn ghost';detailsButton.textContent='Détails';detailsButton.onclick=async()=>{detailsButton.disabled=true;try{let panel=row.querySelector('.buyer-order-details');if(panel){panel.remove();detailsButton.textContent='Détails';return}const {data,error}=await db.rpc('dropi_buyer_order_details',{p_order_id:o.order_id});if(error)throw error;panel=document.createElement('div');panel.className='buyer-order-details';const items=data||[];if(!items.length){panel.textContent='Aucun détail d’article disponible.'}else{items.forEach(item=>{const line=document.createElement('p');line.textContent=(item.product_name||'Article')+' · '+Number(item.quantity||0)+' × '+Number(item.unit_price||0).toLocaleString('fr-FR')+' FCFA = '+Number(item.line_total||0).toLocaleString('fr-FR')+' FCFA';panel.append(line)})}row.append(panel);detailsButton.textContent='Masquer les détails'}catch(e){small.textContent='Détails indisponibles : '+(e.message||'erreur')}finally{detailsButton.disabled=false}};row.append(detailsButton);
    attachDeliveryPaymentOptions(o.order_id,row);attachDeliveryNegotiationOptions(o.order_id,row,o.order_status);
+   if(o.order_status==='completed'&&o.delivery_status==='delivered'){
+    const returnButton=document.createElement('button');returnButton.type='button';returnButton.className='btn ghost';returnButton.textContent='Demander un retour';
+    returnButton.onclick=async()=>{
+     const reason=window.prompt('Motif du retour (ex. article défectueux, non conforme, article manquant) :');
+     if(reason===null)return;
+     if(reason.trim().length<3){small.textContent='Veuillez préciser le motif du retour.';return}
+     const description=window.prompt('Décrivez le problème rencontré :');
+     if(description===null)return;
+     const amountText=window.prompt('Montant du remboursement demandé en FCFA (maximum '+Number(o.total||0).toLocaleString('fr-FR')+') :');
+     if(amountText===null)return;
+     const amount=Number(String(amountText).replace(/[^0-9]/g,''));
+     if(!Number.isSafeInteger(amount)||amount<1||amount>Number(o.total||0)){small.textContent='Montant de remboursement invalide.';return}
+     returnButton.disabled=true;small.textContent='Ouverture sécurisée du dossier de retour…';
+     try{
+      const {data,error}=await db.rpc('dropi_open_return_case',{p_order_id:o.order_id,p_reason:reason.trim(),p_description:description.trim(),p_requested_refund_fcfa:amount,p_evidence:[]});
+      if(error)throw error;
+      if(!data)throw new Error('Le dossier n’a pas été confirmé.');
+      small.textContent='Demande de retour enregistrée. Référence : '+String(data).slice(0,8).toUpperCase();
+      await loadDropiReturnCases($('buyerReturnCases'),false);
+     }catch(e){small.textContent='Demande impossible : '+(e.message||'erreur inconnue')}
+     finally{returnButton.disabled=false}
+    };
+    row.append(returnButton);
+   }
    if(o.order_status==='pending'){
     const cancel=document.createElement('button');cancel.type='button';cancel.className='btn ghost';cancel.textContent='Annuler';cancel.onclick=async()=>{if(!window.confirm('Annuler cette commande en attente ? Le stock réservé sera restitué.'))return;cancel.disabled=true;try{const {data,error}=await db.rpc('dropi_buyer_cancel_order',{p_order_id:o.order_id});if(error)throw error;if(data!==true)throw new Error('Annulation non confirmée.');await loadBuyerDashboard()}catch(e){small.textContent='Annulation impossible : '+(e.message||'erreur')}finally{cancel.disabled=false}};row.append(cancel);
    }
