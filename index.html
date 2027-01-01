@@ -2261,10 +2261,10 @@ if(typeof startGuidance==='function'){try{startGuidance()}catch(e){console.warn(
      message.textContent='Saisissez le numéro au format international, par exemple +225…';
      return;
    }
-   if(!window.db){message.textContent='Service de connexion indisponible.';return}
+   if(typeof db==='undefined'||!db){message.textContent='Service de connexion indisponible.';return}
    send.disabled=true;message.textContent='Envoi du code SMS…';
    try{
-     const {error}=await window.db.auth.signInWithOtp({phone});
+     const {error}=await db.auth.signInWithOtp({phone});
      if(error)throw error;
      pendingPhone=phone;
      document.getElementById('phoneOtpVerify').hidden=false;
@@ -2278,10 +2278,10 @@ if(typeof startGuidance==='function'){try{startGuidance()}catch(e){console.warn(
    if(!pendingPhone||!/^\d{4,8}$/.test(token)){message.textContent='Saisissez le code reçu par SMS.';return}
    confirm.disabled=true;message.textContent='Vérification…';
    try{
-     const {data,error}=await window.db.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+     const {data,error}=await db.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
      if(error)throw error;
      if(!data.user)throw new Error('Compte introuvable après vérification.');
-     const {data:profile,error:profileError}=await window.db.from('profiles').select('role,full_name').eq('id',data.user.id).maybeSingle();
+     const {data:profile,error:profileError}=await db.from('profiles').select('role,full_name').eq('id',data.user.id).maybeSingle();
      if(profileError)throw profileError;
      if(!profile||!['buyer','seller','delivery','admin'].includes(profile.role))throw new Error('Profil non initialisé. Contactez le support DROPI.');
      closeLogin();showDashboard(data.user,profile);
