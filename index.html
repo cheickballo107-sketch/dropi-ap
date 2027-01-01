@@ -1288,6 +1288,7 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
  <label class="wide">Description<textarea id="sellerProductDescription" maxlength="4000"></textarea></label><label class="wide">Photos<input id="sellerProductImages" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
  <div class="wide"><button class="btn orange" id="sellerPublishButton" type="submit">Publier le produit</button></div></form><div id="sellerProductStatus" class="seller-status" aria-live="polite"></div></div>
   <div class="seller-panel" id="sellerOrdersPanel" hidden><h2>Mes commandes</h2><p class="muted">Commandes réellement associées à votre boutique. Les actions sont contrôlées par Supabase.</p><div id="sellerOrdersStatus" class="seller-status" aria-live="polite"></div><div id="sellerOrders"></div></div>
+  <div class="seller-panel" id="sellerPaymentsPanel" hidden><h2>Paiements de livraison</h2><p class="muted">Paiements associés aux commandes de votre boutique, selon les autorisations Supabase.</p><div id="sellerPaymentsStatus" class="seller-status" aria-live="polite"></div><div id="sellerPayments"></div></div>
  <div class="seller-panel" id="sellerMyProductsPanel" hidden><h2>Mes produits</h2><div id="sellerMyProducts"></div></div>
 </section>
 </div>
@@ -1298,7 +1299,7 @@ body.professional-mode #view-seller-space .portal-head,body.professional-mode #v
   <article class="portal-card"><span>01 · Missions</span><h3>Mes livraisons</h3><p>Consulter les missions affectées au compte livreur.</p><button class="btn orange" onclick="openLogin()">Ouvrir mon espace livreur</button></article>
   <article class="portal-card"><span>02 · Navigation</span><h3>GPS & itinéraires</h3><p>Les trajets seront affichés à partir d’une mission réelle et des services de localisation autorisés.</p><button class="btn ghost" onclick="openLogin()">Accéder au GPS de mission</button></article>
   <article class="portal-card"><span>03 · Activité</span><h3>Disponibilité & revenus</h3><p>Gérer votre présence et consulter les montants réellement enregistrés.</p><button class="btn ghost" onclick="openLogin()">Consulter mon activité</button></article>
- </div></div><section class="seller-workspace" id="delivererWorkspace"><div class="seller-panel"><h2>Mes missions réelles</h2><p class="muted">Missions affectées à votre compte. La position GPS n’est pas envoyée sans autorisation.</p><div class="seller-order-actions"><button class="btn orange" type="button" id="delivererOnline">Passer disponible</button><button class="btn ghost" type="button" id="delivererOffline">Passer hors ligne</button><button class="btn ghost" type="button" id="delivererRefresh">Actualiser</button></div><div id="delivererStatus" class="seller-status" aria-live="polite"></div><div id="delivererMissions"></div></div></section><div class="notice">La confirmation finale de livraison exige toujours une preuve de capture vérifiée côté serveur.</div>
+ </div></div><section class="seller-workspace" id="delivererWorkspace"><div class="seller-panel"><h2>Mes missions réelles</h2><p class="muted">Missions affectées à votre compte. La position GPS n’est pas envoyée sans autorisation.</p><div class="seller-order-actions"><button class="btn orange" type="button" id="delivererOnline">Passer disponible</button><button class="btn ghost" type="button" id="delivererOffline">Passer hors ligne</button><button class="btn ghost" type="button" id="delivererRefresh">Actualiser</button></div><div id="delivererStatus" class="seller-status" aria-live="polite"></div><div id="delivererMissions"></div><h3>Mes revenus de livraison</h3><p class="muted">Part livreur enregistrée dans les paiements de livraison.</p><div id="delivererPaymentsStatus" class="seller-status" aria-live="polite"></div><div id="delivererPayments"></div></div></section><div class="notice">La confirmation finale de livraison exige toujours une preuve de capture vérifiée côté serveur.</div>
 </div>
 <div class="view" id="view-admin-space">
  <div class="portal-head admin-head"><div><div class="kicker">Espace protégé · administration</div><h1>Superviser DROPI avec maîtrise.</h1><p>Un espace distinct pour les administrateurs autorisés : sécurité, utilisateurs, boutiques, commandes, paiements et incidents.</p></div><div class="portal-mark">A</div></div>
@@ -1455,7 +1456,7 @@ async function loadSellerWorkspace(){
  const help=$('sellerShopHelp'),form=$('sellerShopForm'),status=$('sellerShopStatus');
  try{const {data,error}=await db.from('shops').select('id,name,description').eq('owner_id',currentUser.id).order('created_at',{ascending:true}).limit(1).maybeSingle();if(error)throw error;sellerShop=data||null;
  if(!sellerShop){help.textContent='Créez votre boutique pour commencer à publier vos articles.';form.hidden=false;$('sellerProductPanel').hidden=true;$('sellerMyProductsPanel').hidden=true;return}
- help.textContent='Boutique active : '+sellerShop.name;form.hidden=true;$('sellerProductPanel').hidden=false;$('sellerMyProductsPanel').hidden=false;await loadSellerCategories();await loadSellerProducts();$('sellerOrdersPanel').hidden=false;await loadSellerOrders();status.textContent='';
+ help.textContent='Boutique active : '+sellerShop.name;form.hidden=true;$('sellerProductPanel').hidden=false;$('sellerMyProductsPanel').hidden=false;await loadSellerCategories();await loadSellerProducts();$('sellerOrdersPanel').hidden=false;$('sellerPaymentsPanel').hidden=false;await loadSellerOrders();await loadRolePaymentHistory('sellerPayments','sellerPaymentsStatus','seller');status.textContent='';
  }catch(e){status.className='seller-status error';status.textContent='Chargement impossible : '+e.message}
 }
 async function loadSellerCategories(){const s=$('sellerProductCategory');try{const {data,error}=await db.from('product_categories').select('id,name').eq('is_active',true).order('sort_order');if(error)throw error;s.replaceChildren(new Option('Choisir une catégorie',''));(data||[]).forEach(x=>s.add(new Option(x.name,x.id)))}catch(e){console.warn(e)}}
@@ -1485,7 +1486,7 @@ async function loadAdminDashboard(){
 $('adminRefresh')?.addEventListener('click',loadAdminDashboard);
 async function loadDelivererWorkspace(){
  const root=$('delivererMissions'),status=$('delivererStatus');
- if(!root||!db||!currentUser||!['delivery','deliverer'].includes(currentProfile?.role))return;
+ if(!root||!db||!currentUser||currentProfile?.role!=='delivery')return;
  root.replaceChildren();status.textContent='Chargement des missions…';
  try{
   const {data,error}=await db.from('orders').select('id,status,delivery_status,total,created_at').eq('deliverer_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
@@ -1506,6 +1507,7 @@ async function loadDelivererWorkspace(){
    }
    root.append(card);
   });
+  await loadRolePaymentHistory('delivererPayments','delivererPaymentsStatus','delivery');
  }catch(e){console.error('DROPI deliverer missions',e);status.className='seller-status error';status.textContent='Missions indisponibles : '+(e.message||'erreur inconnue')}
 }
 async function setDelivererAvailability(value){
@@ -1527,6 +1529,25 @@ async function setDelivererAvailability(value){
 $('delivererOnline')?.addEventListener('click',()=>setDelivererAvailability('available'));
 $('delivererOffline')?.addEventListener('click',()=>setDelivererAvailability('offline'));
 $('delivererRefresh')?.addEventListener('click',loadDelivererWorkspace);
+async function loadRolePaymentHistory(rootId,statusId,role){
+ const root=$(rootId),status=$(statusId);if(!root||!status||!db)return;
+ root.replaceChildren();status.className='seller-status';status.textContent='Chargement des paiements…';
+ try{
+  const {data,error}=await db.from('delivery_payment_records').select('id,order_id,total_amount_fcfa,dropi_commission_fcfa,deliverer_amount_fcfa,currency_code,payment_method,payment_status,paid_at,created_at').order('created_at',{ascending:false}).limit(30);
+  if(error)throw error;
+  const rows=data||[];
+  if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun paiement enregistré pour le moment. Aucun paiement Mobile Money réel n’est encore activé.';root.append(empty)}
+  rows.forEach(p=>{
+   const row=document.createElement('div');row.className='seller-product-row';const meta=document.createElement('div');meta.className='meta';
+   const amount=role==='delivery'?p.deliverer_amount_fcfa:p.total_amount_fcfa;
+   const label=role==='delivery'?'Votre part livreur':'Paiement de livraison';
+   const title=document.createElement('b');title.textContent=label+' · '+Number(amount||0).toLocaleString('fr-FR')+' FCFA';
+   const detail=document.createElement('small');detail.textContent='Commande '+String(p.order_id||'').slice(0,8).toUpperCase()+' · '+(p.payment_method||'Méthode non définie')+' · '+(p.payment_status||'statut inconnu')+(p.paid_at?' · payé le '+new Date(p.paid_at).toLocaleString('fr-FR'):'');
+   meta.append(title,detail);row.append(meta);root.append(row);
+  });
+  status.className='seller-status success';status.textContent=rows.length+' paiement(s) visible(s) selon vos autorisations.';
+ }catch(e){status.className='seller-status error';status.textContent='Historique indisponible : '+(e.message||'erreur inconnue');}
+}
 async function loadSellerOrders(){
  const root=$('sellerOrders'),status=$('sellerOrdersStatus');
  if(!root||!db||currentProfile?.role!=='seller')return;
