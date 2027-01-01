@@ -3125,4 +3125,24 @@ async function dropiOpenBoutiques(event){
   return false;
 }
 </script>
+<script id="dropi-global-navigation-hotfix-v2">
+(function(){
+  if(window.__dropiGlobalNavigationHotfixV2)return;
+  window.__dropiGlobalNavigationHotfixV2=true;
+  document.addEventListener('click',function(event){
+    const button=event.target&&event.target.closest?event.target.closest('#topnav button[data-view]'):null;
+    if(!button)return;
+    const destination=button.dataset.view;
+    if(!destination)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(typeof navigate==='function'){
+      navigate(destination);
+    }else{
+      console.error('DROPI: gestionnaire de navigation indisponible.');
+    }
+  },true);
+})();
+</script>
+
 </body></html>
