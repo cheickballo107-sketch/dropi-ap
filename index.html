@@ -1441,6 +1441,34 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
   }
 }
 </style>
+<style id="dropi-boutiques-refresh-v1">
+.boutique-search-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.05fr);gap:22px;align-items:center;margin:18px 0 22px;padding:clamp(18px,3vw,26px);border:1px solid #eadfd4;border-radius:20px;background:linear-gradient(125deg,#fffaf4 0%,#fff 62%,#fff1e8 100%);box-shadow:0 12px 32px rgba(78,52,31,.055)}
+.boutique-search-copy .kicker{font-size:10px;letter-spacing:.14em;font-weight:900;color:#b85c36}
+.boutique-search-copy h2{margin:7px 0 6px;font-size:clamp(19px,2.4vw,25px);line-height:1.2;color:#28231f}
+.boutique-search-copy p{margin:0;max-width:460px;font-size:12px;line-height:1.6;color:#77716a}
+.boutique-search-form{display:flex;align-items:center;gap:8px;min-width:0;padding:7px;border:1px solid #e8ded3;border-radius:15px;background:#fff;box-shadow:0 5px 16px rgba(55,43,32,.045)}
+.boutique-search-form input{flex:1;min-width:0;height:42px;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0 6px;font-size:13px}
+.boutique-search-icon{font-size:26px;line-height:1;color:#b65a35;padding:0 4px 3px}
+.boutique-search-form .btn{white-space:nowrap;padding:12px 15px}
+.boutique-clear{border:0;background:transparent;color:#746b62;font-size:11px;font-weight:800;padding:8px;cursor:pointer}
+.boutique-specialties{padding:5px 0 17px;scrollbar-width:none}
+.boutique-specialties::-webkit-scrollbar{display:none}
+.boutique-specialties button{transition:background .18s,border-color .18s,transform .18s;box-shadow:0 2px 7px rgba(38,34,29,.035)}
+.boutique-specialties button:active{transform:scale(.97)}
+.boutique-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.boutique-card{position:relative;min-height:145px;padding:18px;gap:14px;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#fffdfa 100%);box-shadow:0 7px 22px rgba(39,32,25,.045);transition:transform .2s,box-shadow .2s,border-color .2s}
+.boutique-card:hover{transform:translateY(-2px);border-color:#e6b99f;box-shadow:0 12px 28px rgba(39,32,25,.085)}
+.boutique-mark{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#ffeadc,#f8d4bf);color:#a94a27;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);font-size:23px}
+.boutique-card h3{font-size:16px;line-height:1.25;margin:1px 0 7px;color:#29241f}
+.boutique-card p{font-size:12px;line-height:1.55;margin-bottom:9px;color:#746e67}
+.boutique-card small{font-size:11px;margin:0 0 13px;color:#8a7667}
+.boutique-card .btn{min-height:38px;padding:10px 14px;border-radius:11px;font-size:11px}
+.boutique-card .dropi-certified-badge{display:inline-flex;vertical-align:middle;margin:4px 0 0 4px}
+#boutiquesStatus{font-size:12px;font-weight:700}
+@media(max-width:700px){.boutique-search-panel{grid-template-columns:1fr;gap:15px;margin-top:14px}.boutique-search-form{flex-wrap:wrap}.boutique-search-form input{flex:1 1 calc(100% - 65px)}.boutique-search-form .btn{flex:1}.boutique-clear{padding:10px 12px}}
+@media(max-width:620px){.boutique-grid{grid-template-columns:1fr;gap:11px}.boutique-card{min-height:0;padding:15px}.boutique-mark{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.boutique-card,.boutique-specialties button{transition:none}}
+</style>
 </head>
 <body>
 
@@ -1497,7 +1525,16 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 </section>
 <section class="home-shortcuts" aria-label="Autres univers"><button onclick="navigate('brands')">Grandes marques <span>→</span></button><button onclick="navigate('adjamestreet')">Adjamé Street <span>→</span></button><button onclick="navigate('delivery')">Livraison DROPI <span>→</span></button></section>
 </div>
-<div class="view" id="view-cuisine"><div class="pageintro"><div class="kicker">DROPI Marché du mois</div><h1>Choisis ton plat, trouve tes ingrédients.</h1><p class="muted">Cuisine ivoirienne, africaine, européenne et internationale : sélectionne un plat pour voir sa liste d’ingrédients. Les prix et disponibilités seront ceux du catalogue réel.</p></div><div class="cuisine-filters" id="cuisineFilters"><button class="active" data-cuisine="Toutes">Toutes les cuisines</button><button data-cuisine="Ivoirienne">Côte d’Ivoire</button><button data-cuisine="Africaine">Afrique</button><button data-cuisine="Européenne">Europe</button><button data-cuisine="Internationale">Internationale</button></div><div class="cuisine-layout"><div><div class="section-head"><h2>Que veux-tu préparer ?</h2><span class="muted" id="recipeCount"></span></div><div class="recipe-grid" id="recipeGrid"></div></div><aside class="recipe-detail" id="recipeDetail"><div class="recipe-detail-empty"><span>🍲</span><h3>Ton prochain repas commence ici</h3><p>Sélectionne un plat pour découvrir les ingrédients et les quantités indicatives.</p></div></aside></div><div class="notice">Les recettes et quantités sont des suggestions de départ. Ajuste-les selon le nombre de personnes, tes habitudes et les produits réellement disponibles. DROPI ne présente aucun prix ou stock fictif.</div></div><div class="view" id="view-boutiques"><div class="pageintro"><div class="kicker">Les commerçants DROPI</div><h1>Marchands & boutiques</h1><p class="muted">Retrouvez les vendeurs par spécialité. Ouvrez une boutique pour découvrir ses articles disponibles.</p></div><div class="boutique-specialties" aria-label="Spécialités"><button class="active" data-specialty="">Toutes</button><button data-specialty="téléphone">📱 Téléphones</button><button data-specialty="informatique">💻 Informatique</button><button data-specialty="mode">👟 Mode</button><button data-specialty="beauté">✨ Beauté</button><button data-specialty="maison">🏠 Maison</button><button data-specialty="alimentation">🛒 Alimentation</button><button data-specialty="artisanat">🧺 Artisanat</button><button data-specialty="bijoux montres">💍 Montres & bijoux</button><button data-specialty="électroménager">⚡ Électroménager</button><button data-specialty="accessoires">👜 Accessoires</button><button data-specialty="sport">🏀 Sport & équipements</button><button data-specialty="restaurant">🍽️ Restaurants</button><button data-specialty="cuisine africaine">🌍 Cuisine africaine</button><button data-specialty="cuisine européenne">🍝 Cuisine européenne</button><button data-specialty="cuisine ivoirienne">🍲 Cuisine ivoirienne</button><button data-specialty="cuisine internationale">🌐 Cuisine du monde</button><button data-specialty="chaussures">👟 Chaussures</button></div><div class="section-head"><h2>Les marchands</h2><span class="muted" id="boutiquesStatus">Chargement…</span></div><div class="boutique-grid" id="boutiquesList"><div class="skeleton"></div><div class="skeleton"></div></div><div class="notice">Seules les boutiques ayant au moins un produit publié sont présentées. Les vendeurs pourront enrichir leur description pour être retrouvés par spécialité.</div></div>
+<div class="view" id="view-cuisine"><div class="pageintro"><div class="kicker">DROPI Marché du mois</div><h1>Choisis ton plat, trouve tes ingrédients.</h1><p class="muted">Cuisine ivoirienne, africaine, européenne et internationale : sélectionne un plat pour voir sa liste d’ingrédients. Les prix et disponibilités seront ceux du catalogue réel.</p></div><div class="cuisine-filters" id="cuisineFilters"><button class="active" data-cuisine="Toutes">Toutes les cuisines</button><button data-cuisine="Ivoirienne">Côte d’Ivoire</button><button data-cuisine="Africaine">Afrique</button><button data-cuisine="Européenne">Europe</button><button data-cuisine="Internationale">Internationale</button></div><div class="cuisine-layout"><div><div class="section-head"><h2>Que veux-tu préparer ?</h2><span class="muted" id="recipeCount"></span></div><div class="recipe-grid" id="recipeGrid"></div></div><aside class="recipe-detail" id="recipeDetail"><div class="recipe-detail-empty"><span>🍲</span><h3>Ton prochain repas commence ici</h3><p>Sélectionne un plat pour découvrir les ingrédients et les quantités indicatives.</p></div></aside></div><div class="notice">Les recettes et quantités sont des suggestions de départ. Ajuste-les selon le nombre de personnes, tes habitudes et les produits réellement disponibles. DROPI ne présente aucun prix ou stock fictif.</div></div><div class="view" id="view-boutiques"><div class="pageintro"><div class="kicker">Les commerçants DROPI</div><h1>Marchands & boutiques</h1><p class="muted">Retrouvez les vendeurs par spécialité. Ouvrez une boutique pour découvrir ses articles disponibles.</p></div><section class="boutique-search-panel" aria-label="Rechercher une boutique">
+ <div class="boutique-search-copy"><span class="kicker">TROUVEZ VOTRE COMMERÇANT</span><h2>Quelle boutique recherchez-vous ?</h2><p>Recherchez par nom ou par spécialité, puis ouvrez la vitrine pour voir les articles disponibles.</p></div>
+ <form id="boutiqueSearchForm" class="boutique-search-form" role="search">
+  <label class="sr-only" for="boutiqueSearchInput">Nom ou spécialité de la boutique</label>
+  <span class="boutique-search-icon" aria-hidden="true">⌕</span>
+  <input id="boutiqueSearchInput" type="search" maxlength="100" placeholder="Ex. mode, téléphones, boutique…" autocomplete="off">
+  <button class="btn orange" type="submit">Rechercher</button>
+  <button class="boutique-clear" id="boutiqueSearchClear" type="button">Effacer</button>
+ </form>
+</section><div class="boutique-specialties" aria-label="Spécialités"><button class="active" data-specialty="">Toutes</button><button data-specialty="téléphone">📱 Téléphones</button><button data-specialty="informatique">💻 Informatique</button><button data-specialty="mode">👟 Mode</button><button data-specialty="beauté">✨ Beauté</button><button data-specialty="maison">🏠 Maison</button><button data-specialty="alimentation">🛒 Alimentation</button><button data-specialty="artisanat">🧺 Artisanat</button><button data-specialty="bijoux montres">💍 Montres & bijoux</button><button data-specialty="électroménager">⚡ Électroménager</button><button data-specialty="accessoires">👜 Accessoires</button><button data-specialty="sport">🏀 Sport & équipements</button><button data-specialty="restaurant">🍽️ Restaurants</button><button data-specialty="cuisine africaine">🌍 Cuisine africaine</button><button data-specialty="cuisine européenne">🍝 Cuisine européenne</button><button data-specialty="cuisine ivoirienne">🍲 Cuisine ivoirienne</button><button data-specialty="cuisine internationale">🌐 Cuisine du monde</button><button data-specialty="chaussures">👟 Chaussures</button></div><div class="section-head"><h2>Les marchands</h2><span class="muted" id="boutiquesStatus">Chargement…</span></div><div class="boutique-grid" id="boutiquesList"><div class="skeleton"></div><div class="skeleton"></div></div><div class="notice">Seules les boutiques ayant au moins un produit publié sont présentées. Les vendeurs pourront enrichir leur description pour être retrouvés par spécialité.</div></div>
 <div class="view" id="view-other">
  <div class="pageintro"><div class="kicker">L’univers sans limites de DROPI</div><h1>Autres commerces</h1><p class="muted">Vous cherchez un article qui ne figure pas dans nos univers ? Décrivez-le ou dites son nom : DROPI vous aidera à retrouver les produits publiés correspondants.</p></div>
  <section class="other-search-panel">
@@ -2579,6 +2616,14 @@ document.querySelectorAll('#view-boutiques [data-specialty]').forEach(button=>bu
  document.querySelectorAll('#view-boutiques [data-specialty]').forEach(b=>b.classList.toggle('active',b===button));
  loadBoutiques(term);
 }));
+const boutiqueSearchForm=document.getElementById('boutiqueSearchForm');
+const boutiqueSearchInput=document.getElementById('boutiqueSearchInput');
+const boutiqueSearchClear=document.getElementById('boutiqueSearchClear');
+if(boutiqueSearchForm&&boutiqueSearchInput){
+ boutiqueSearchForm.addEventListener('submit',event=>{event.preventDefault();const term=boutiqueSearchInput.value.trim();document.querySelectorAll('#view-boutiques [data-specialty]').forEach(button=>button.classList.toggle('active',!term&&!(button.dataset.specialty||'')));const heading=document.querySelector('#view-boutiques .pageintro h1');if(heading)heading.textContent=term?'Résultats pour « '+term+' »':'Marchands & boutiques';loadBoutiques(term)});
+ boutiqueSearchInput.addEventListener('keydown',event=>{if(event.key==='Escape'){boutiqueSearchInput.value='';boutiqueSearchInput.blur();loadBoutiques('')}});
+ boutiqueSearchClear?.addEventListener('click',()=>{boutiqueSearchInput.value='';boutiqueSearchInput.focus();const heading=document.querySelector('#view-boutiques .pageintro h1');if(heading)heading.textContent='Marchands & boutiques';document.querySelectorAll('#view-boutiques [data-specialty]').forEach(button=>button.classList.toggle('active',!(button.dataset.specialty||'')));loadBoutiques('')});
+}
 try{buildCategoryPages()}catch(e){console.error('DROPI catégories:',e)}
 try{showFirstVisit()}catch(e){console.warn('DROPI bienvenue:',e)}
 try{renderRecipe()}catch(e){console.error('DROPI recettes:',e)}
