@@ -1560,7 +1560,9 @@ async function loadDropiReturnCases(root,isAdmin=false){
         if(responsibility===null)return;
         const allowed=['SELLER','BUYER','DELIVERER','DROPI','SHARED','UNDETERMINED'];
         if(!allowed.includes(responsibility.trim().toUpperCase())){alert('Responsabilité invalide.');return}
-        const notes=window.prompt('Notes de décision (facultatif) :')||'';
+        const notes=window.prompt('Notes de décision (au moins 5 caractères) :');
+        if(notes===null)return;
+        if(notes.trim().length<5){alert('Les notes doivent contenir au moins 5 caractères.');return}
         approve.disabled=true;
         try{const {data,error}=await db.rpc('dropi_admin_decide_return_case',{p_return_case_id:c.id,p_decision:'APPROVED',p_responsibility:responsibility.trim().toUpperCase(),p_approved_refund_fcfa:amount,p_notes:notes});if(error)throw error;if(data!==true)throw new Error('Décision non confirmée.');await loadDropiReturnCases(root,true)}
         catch(e){alert('Approbation impossible : '+(e.message||'erreur'))}finally{approve.disabled=false}
@@ -1637,8 +1639,9 @@ async function loadBuyerDashboard(){
      const reason=window.prompt('Motif du retour (ex. article défectueux, non conforme, article manquant) :');
      if(reason===null)return;
      if(reason.trim().length<3){small.textContent='Veuillez préciser le motif du retour.';return}
-     const description=window.prompt('Décrivez le problème rencontré :');
+     const description=window.prompt('Décrivez le problème rencontré (au moins 5 caractères) :');
      if(description===null)return;
+     if(description.trim().length<5){small.textContent='La description doit contenir au moins 5 caractères.';return}
      const amountText=window.prompt('Montant du remboursement demandé en FCFA (maximum '+Number(o.total||0).toLocaleString('fr-FR')+') :');
      if(amountText===null)return;
      const amount=Number(String(amountText).replace(/[^0-9]/g,''));
