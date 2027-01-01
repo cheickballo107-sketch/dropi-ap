@@ -1832,30 +1832,32 @@ async function createOrderForProduct(product,button){
 function renderProducts(rootId,list){
  const root=$(rootId);if(!root)return;root.replaceChildren();
  for(const p of list){
-  const el=document.createElement('article');el.className='product';
+  const el=document.createElement('article');el.className='product dropi-product-card-polish-v1';if(p.id)el.dataset.productId=String(p.id);
+  const photoWrap=document.createElement('div');photoWrap.className='dropi-product-media';
   const photo=productPhoto(p);
   if(photo){
    el.classList.add('has-photo');const img=document.createElement('img');img.className='product-photo';img.src=photo;img.alt='Photo de '+(p.name||'ce produit');img.loading='lazy';img.decoding='async';
-   img.addEventListener('error',()=>{img.remove();el.classList.remove('has-photo');const fallback=document.createElement('div');fallback.className='product-photo-fallback';fallback.setAttribute('role','img');fallback.setAttribute('aria-label','Photo indisponible pour '+(p.name||'ce produit'));fallback.textContent='Photo indisponible';el.insertBefore(fallback,el.firstChild)},{once:true});el.append(img);
-  }else{const fallback=document.createElement('div');fallback.className='product-photo-fallback';fallback.setAttribute('role','img');fallback.setAttribute('aria-label','Aucune photo fournie pour '+(p.name||'ce produit'));fallback.textContent='Photo à ajouter';el.append(fallback)}
+   img.addEventListener('error',()=>{img.remove();el.classList.remove('has-photo');const fallback=document.createElement('div');fallback.className='product-photo-fallback';fallback.setAttribute('role','img');fallback.setAttribute('aria-label','Photo indisponible pour '+(p.name||'ce produit'));fallback.textContent='Photo indisponible';photoWrap.insertBefore(fallback,photoWrap.firstChild)},{once:true});photoWrap.append(img);
+  }else{const fallback=document.createElement('div');fallback.className='product-photo-fallback';fallback.setAttribute('role','img');fallback.setAttribute('aria-label','Aucune photo fournie pour '+(p.name||'ce produit'));fallback.textContent='Photo à ajouter';photoWrap.append(fallback)}
+  const category=String(p.category_name||p.category||'').trim();
+  if(category){const chip=document.createElement('span');chip.className='dropi-product-category';chip.textContent=category;photoWrap.append(chip)}
   const details=document.createElement('div');details.className='product-details';
   const shop=document.createElement('div');shop.className='shop';shop.textContent=p.shop_name||'Boutique DROPI';
   const name=document.createElement('b');name.className='product-name';name.textContent=p.name||'Produit';
   const summary=document.createElement('p');summary.className='product-summary';const fullDescription=String(p.description||'').trim();
   const updateDescription=(expanded)=>{summary.textContent=expanded?fullDescription:(fullDescription.length>180?fullDescription.slice(0,177).trimEnd()+'…':fullDescription);summary.classList.toggle('is-truncated',!expanded&&fullDescription.length>180);summary.classList.toggle('is-expanded',expanded)};
   updateDescription(false);
-  const price=document.createElement('div');price.className='price';const numericPrice=p.price===null||p.price===undefined||String(p.price).trim()===''?NaN:Number(p.price);
-  price.textContent=Number.isFinite(numericPrice)&&numericPrice>=0?numericPrice.toLocaleString('fr-FR')+' FCFA':'Prix à confirmer';
+  const numericPrice=p.price===null||p.price===undefined||String(p.price).trim()===''?NaN:Number(p.price);
+  const price=document.createElement('div');price.className='price';price.textContent=Number.isFinite(numericPrice)&&numericPrice>=0?numericPrice.toLocaleString('fr-FR')+' FCFA':'Prix à confirmer';
   const meta=document.createElement('div');meta.className='product-meta';
-  const category=String(p.category_name||p.category||'').trim();if(category){const chip=document.createElement('span');chip.className='product-chip';chip.textContent=category;meta.append(chip)}
-  const stock=document.createElement('span');stock.className='product-stock';
   const stockKnown=p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''&&Number.isFinite(Number(p.stock));
   const stockQuantity=stockKnown?Number(p.stock):null;const available=stockKnown&&stockQuantity>0;
-  stock.classList.add(available?'is-available':'is-unavailable');stock.textContent=!stockKnown?'Disponibilité à confirmer':stockQuantity>1?'Disponible · '+stockQuantity+' en stock':available?'Disponible':'Indisponible';meta.append(stock);
+  const stock=document.createElement('span');stock.className='product-stock '+(available?'is-available':'is-unavailable');
+  stock.textContent=!stockKnown?'Disponibilité à confirmer':stockQuantity>1?'Disponible · '+stockQuantity+' en stock':available?'Disponible':'Indisponible';meta.append(stock);
   details.append(shop,name);if(fullDescription){details.append(summary);if(fullDescription.length>180){const more=document.createElement('button');more.type='button';more.className='product-description-toggle';more.textContent='Lire la description complète';more.setAttribute('aria-expanded','false');more.addEventListener('click',()=>{const expanded=more.getAttribute('aria-expanded')==='true';more.setAttribute('aria-expanded',String(!expanded));updateDescription(!expanded);more.textContent=expanded?'Lire la description complète':'Réduire la description'});details.append(more)}}
-  if(meta.childElementCount)details.append(meta);details.append(price);
+  details.append(meta,price);
   const buy=document.createElement('button');buy.type='button';buy.className='btn orange';buy.textContent=available?'Commander':stockKnown?'Indisponible':'Vérifier la disponibilité';buy.disabled=!available;buy.setAttribute('aria-label',available?'Commander '+(p.name||'ce produit'):(p.name||'Ce produit')+' : disponibilité non confirmée ou article indisponible');if(available)buy.addEventListener('click',()=>createOrderForProduct(p,buy));details.append(buy);
-  el.append(details);root.append(el);
+  el.append(photoWrap,details);root.append(el);
  }
  if(!list.length){const empty=document.createElement('div');empty.className='notice';empty.textContent=rootId==='products'&&$('dropiPublicStorefront')?'Aucun article ne correspond à vos critères. Modifiez la recherche ou les filtres pour retrouver les articles de cette boutique.':'Aucun produit publié accessible actuellement. Les articles apparaîtront ici dès que les boutiques auront publié leurs offres.';root.append(empty)}
 }
@@ -3689,4 +3691,28 @@ async function dropiOpenBoutiques(event){
  if(typeof originalLoad==='function')window.loadProducts=async function(){await originalLoad();refreshCategories();};
 })();
 </script>
+
+<style id="dropi-product-card-polish-v1">
+.product.dropi-product-card-polish-v1{display:flex;flex-direction:column;min-width:0;height:100%;padding:0;overflow:hidden;border:1px solid #e9dfd5;border-radius:17px;background:#fffdf9;box-shadow:0 7px 21px rgba(55,43,32,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.product.dropi-product-card-polish-v1:hover{transform:translateY(-3px);border-color:#dfc0aa;box-shadow:0 13px 28px rgba(55,43,32,.12)}
+.dropi-product-media{position:relative;overflow:hidden;aspect-ratio:1/1;background:#f1ece6}
+.dropi-product-media>.product-photo,.dropi-product-media>.product-photo-fallback{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}
+.dropi-product-media>.product-photo{transition:transform .35s ease}
+.product.dropi-product-card-polish-v1:hover .dropi-product-media>.product-photo{transform:scale(1.035)}
+.dropi-product-media>.product-photo-fallback{display:grid;place-items:center;padding:15px;background:linear-gradient(145deg,#f5f0e9,#e9e1d8);color:#887869;font-size:11px;font-weight:800;text-align:center}
+.dropi-product-category{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 9px;border:1px solid #ffffff66;border-radius:999px;background:#30271fc9;color:#fff;font-size:9px;font-weight:850;backdrop-filter:blur(8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.product.dropi-product-card-polish-v1 .product-details{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:13px}
+.product.dropi-product-card-polish-v1 .shop{margin:0;color:#92745e;font-size:10px;font-weight:800;letter-spacing:.025em;overflow-wrap:anywhere}
+.product.dropi-product-card-polish-v1 .product-name{display:block;min-height:2.5em;color:#30271f;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.product.dropi-product-card-polish-v1 .product-summary{margin:0;color:#75695e;font-size:10.5px;line-height:1.5;overflow-wrap:anywhere}
+.product.dropi-product-card-polish-v1 .product-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto}
+.product.dropi-product-card-polish-v1 .product-stock{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#f5f0e9;color:#78634f;font-size:9px;font-weight:850}
+.product.dropi-product-card-polish-v1 .product-stock.is-available{background:#edf6ef;color:#287044}
+.product.dropi-product-card-polish-v1 .product-stock.is-unavailable{background:#f7eeee;color:#98514a}
+.product.dropi-product-card-polish-v1 .price{margin:0;padding-top:3px;color:#b84f2b;font-size:clamp(16px,1.8vw,19px);font-weight:950;letter-spacing:-.4px;line-height:1.2;overflow-wrap:anywhere}
+.product.dropi-product-card-polish-v1 .btn{width:100%;min-height:42px;margin-top:2px;border-radius:11px;font-size:11px;font-weight:850}
+.product.dropi-product-card-polish-v1 .btn:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:620px){.product.dropi-product-card-polish-v1 .product-details{gap:7px;padding:10px}.product.dropi-product-card-polish-v1 .product-name{font-size:12px}.product.dropi-product-card-polish-v1 .price{font-size:15px}.product.dropi-product-card-polish-v1 .btn{min-height:39px}}
+@media(prefers-reduced-motion:reduce){.product.dropi-product-card-polish-v1,.dropi-product-media>.product-photo{transition:none}.product.dropi-product-card-polish-v1:hover{transform:none}.product.dropi-product-card-polish-v1:hover .dropi-product-media>.product-photo{transform:none}}
+</style>
 </body></html>
