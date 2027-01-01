@@ -1568,7 +1568,7 @@ let sellerShop=null;
 async function loadSellerWorkspace(){
  if(!db||!currentUser||currentProfile?.role!=='seller')return;
  const help=$('sellerShopHelp'),form=$('sellerShopForm'),status=$('sellerShopStatus');
- try{const {data,error}=await db.from('shops').select('id,name,description').eq('owner_id',currentUser.id).order('created_at',{ascending:true}).limit(1).maybeSingle();if(error)throw error;sellerShop=data||null;
+ try{const {data,error}=await db.rpc('dropi_get_my_shop');if(error)throw error;sellerShop=Array.isArray(data)?(data[0]||null):null;
  if(!sellerShop){help.textContent='Créez votre boutique pour commencer à publier vos articles.';form.hidden=false;$('sellerProductPanel').hidden=true;$('sellerMyProductsPanel').hidden=true;return}
  help.textContent='Boutique active : '+sellerShop.name;form.hidden=true;$('sellerProductPanel').hidden=false;$('sellerMyProductsPanel').hidden=false;await loadSellerCategories();await loadSellerProducts();$('sellerOrdersPanel').hidden=false;$('sellerPaymentsPanel').hidden=false;await loadSellerOrders();await loadRolePaymentHistory('sellerPayments','sellerPaymentsStatus','seller');status.textContent='';
  }catch(e){status.className='seller-status error';status.textContent='Chargement impossible : '+e.message}
