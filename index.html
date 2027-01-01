@@ -1547,6 +1547,31 @@ async function attachDeliveryNegotiationOptions(orderId,orderStatus,row){
  }
  start.onclick=async()=>{start.disabled=true;info.textContent='Ouverture sécurisée de la négociation…';try{const {data,error}=await db.rpc('start_delivery_negotiation',{p_order_id:orderId});if(error)throw error;if(!data)throw new Error('Négociation non créée.');info.textContent='Négociation ouverte. Les offres des livreurs apparaîtront ici.';await refreshOffers(data)}catch(e){info.textContent='Négociation impossible : '+(e.message||'erreur inconnue')}finally{start.disabled=false}};
 }
+async function loadBuyerDeliveryNegotiation(orderId,container){
+ if(!db||!currentUser||currentProfile?.role!=='buyer')return;
+ container.replaceChildren();
+ const status=document.createElement('p');status.className='muted';status.textContent='Chargement des offres de livraison…';container.append(status);
+ try{
+  const {data,error}=await db.rpc('dropi_buyer_delivery_offers',{p_order_id:orderId});if(error)throw error;
+  const rows=data||[];container.replaceChildren();
+  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucune offre reçue pour le moment. Les livreurs disponibles pourront proposer leur tarif.';container.append(p);return}
+  const n=rows[0];
+  const heading=document.createElement('p');heading.className='muted';heading.textContent='Négociation '+(n.negotiation_status==='open'?'ouverte':'acceptée')+' · '+rows.length+' offre(s) reçue(s).';container.append(heading);
+  rows.filter(x=>x.offer_id).forEach(offer=>{
+   const item=document.createElement('div');item.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent=Number(offer.amount_fcfa||0).toLocaleString('fr-FR')+' FCFA';
+   const detail=document.createElement('small');detail.textContent='Offre du livreur · '+(offer.offer_status==='pending'?'En attente':offer.offer_status==='accepted'?'Acceptée':offer.offer_status==='rejected'?'Refusée':'Expirée');
+   meta.append(title,detail);item.append(meta);
+   if(n.negotiation_status==='open'&&offer.offer_status==='pending'){
+    const accept=document.createElement('button');accept.type='button';accept.className='btn orange';accept.textContent='Accepter cette offre';
+    accept.onclick=async()=>{accept.disabled=true;detail.textContent='Acceptation et création du devis sécurisé…';try{const {data,error}=await db.rpc('accept_delivery_offer',{p_offer_id:offer.offer_id});if(error)throw error;if(data!==true)throw new Error('Acceptation non confirmée');await loadBuyerDashboard()}catch(e){detail.textContent='Impossible d’accepter : '+(e.message||'erreur');accept.disabled=false}};
+    item.append(accept);
+   }
+   container.append(item);
+  });
+ }catch(e){container.replaceChildren();const p=document.createElement('p');p.className='seller-status error';p.textContent='Négociation indisponible : '+(e.message||'erreur inconnue');container.append(p)}
+}
 async function loadBuyerDashboard(){
  const root=$('dashCards');if(!root||!db||currentProfile?.role!=='buyer')return;
  root.replaceChildren();
@@ -1583,7 +1608,11 @@ async function loadBuyerDashboard(){
    const meta=document.createElement('div');meta.className='meta';const b=document.createElement('b');b.textContent='Commande '+String(o.order_id).slice(0,8).toUpperCase();
    const small=document.createElement('small');small.textContent=(o.order_status||'État indisponible')+' · Livraison : '+(o.delivery_status||'à définir')+' · '+Number(o.total||0).toLocaleString('fr-FR')+' FCFA';meta.append(b,small);row.append(meta);
    const button=document.createElement('button');button.type='button';button.className='btn ghost';button.textContent='Suivre';button.onclick=async()=>{button.disabled=true;small.textContent='Chargement du suivi…';try{const {data,error}=await db.rpc('dropi_get_delivery_tracking',{p_order_id:o.order_id});if(error)throw error;const t=(data||[])[0];if(!t)throw new Error('Suivi indisponible');small.textContent='Commande : '+t.order_status+' · Livraison : '+t.delivery_status+' · Livreur : '+(t.deliverer_id?'affecté':'en attente')+(t.deliverer_availability?' · '+t.deliverer_availability:'')+(t.deliverer_last_seen?' · Dernière activité '+new Date(t.deliverer_last_seen).toLocaleString('fr-FR'):'')}catch(e){small.textContent='Suivi indisponible : '+(e.message||'erreur')}finally{button.disabled=false}};row.append(button);
-   const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='btn ghost';detailsButton.textContent='Détails';detailsButton.onclick=async()=>{detailsButton.disabled=true;try{let panel=row.querySelector('.buyer-order-details');if(panel){panel.remove();detailsButton.textContent='Détails';return}const {data,error}=await db.rpc('dropi_buyer_order_details',{p_order_id:o.order_id});if(error)throw error;panel=document.createElement('div');panel.className='buyer-order-details';const items=data||[];if(!items.length){panel.textContent='Aucun détail d’article disponible.'}else{items.forEach(item=>{const line=document.createElement('p');line.textContent=(item.product_name||'Article')+' · '+Number(item.quantity||0)+' × '+Number(item.unit_price||0).toLocaleString('fr-FR')+' FCFA = '+Number(item.line_total||0).toLocaleString('fr-FR')+' FCFA';panel.append(line)})}row.append(panel);detailsButton.textContent='Masquer les détails'}catch(e){small.textContent='Détails indisponibles : '+(e.message||'erreur')}finally{detailsButton.disabled=false}};row.append(detailsButton);attachDeliveryPaymentOptions(o.order_id,row);attachDeliveryNegotiationOptions(o.order_id,o.order_status,row);attachDeliveryNegotiationOptions(o.order_id,row,o.order_status);
+   const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='btn ghost';detailsButton.textContent='Détails';detailsButton.onclick=async()=>{detailsButton.disabled=true;try{let panel=row.querySelector('.buyer-order-details');if(panel){panel.remove();detailsButton.textContent='Détails';return}const {data,error}=await db.rpc('dropi_buyer_order_details',{p_order_id:o.order_id});if(error)throw error;panel=document.createElement('div');panel.className='buyer-order-details';const items=data||[];if(!items.length){panel.textContent='Aucun détail d’article disponible.'}else{items.forEach(item=>{const line=document.createElement('p');line.textContent=(item.product_name||'Article')+' · '+Number(item.quantity||0)+' × '+Number(item.unit_price||0).toLocaleString('fr-FR')+' FCFA = '+Number(item.line_total||0).toLocaleString('fr-FR')+' FCFA';panel.append(line)})}row.append(panel);detailsButton.textContent='Masquer les détails'}catch(e){small.textContent='Détails indisponibles : '+(e.message||'erreur')}finally{detailsButton.disabled=false}};row.append(detailsButton);
+   const negotiate=document.createElement('button');negotiate.type='button';negotiate.className='btn ghost';negotiate.textContent='Négocier la livraison';
+   const negotiationPanel=document.createElement('div');negotiationPanel.className='buyer-negotiation-panel';negotiationPanel.style.width='100%';
+   negotiate.onclick=async()=>{negotiate.disabled=true;negotiate.textContent='Ouverture…';try{const {data,error}=await db.rpc('start_delivery_negotiation',{p_order_id:o.order_id});if(error)throw error;if(!data)throw new Error('Négociation non créée');await loadBuyerDeliveryNegotiation(o.order_id,negotiationPanel);negotiate.textContent='Actualiser les offres'}catch(e){negotiationPanel.textContent='Négociation impossible : '+(e.message||'erreur');negotiate.textContent='Réessayer'}finally{negotiate.disabled=false}};
+   row.append(negotiate,negotiationPanel);attachDeliveryPaymentOptions(o.order_id,row);attachDeliveryNegotiationOptions(o.order_id,o.order_status,row);attachDeliveryNegotiationOptions(o.order_id,row,o.order_status);
    if(o.order_status==='pending'){
     const cancel=document.createElement('button');cancel.type='button';cancel.className='btn ghost';cancel.textContent='Annuler';cancel.onclick=async()=>{if(!window.confirm('Annuler cette commande en attente ? Le stock réservé sera restitué.'))return;cancel.disabled=true;try{const {data,error}=await db.rpc('dropi_buyer_cancel_order',{p_order_id:o.order_id});if(error)throw error;if(data!==true)throw new Error('Annulation non confirmée.');await loadBuyerDashboard()}catch(e){small.textContent='Annulation impossible : '+(e.message||'erreur')}finally{cancel.disabled=false}};row.append(cancel);
    }
@@ -1676,10 +1705,37 @@ async function loadDelivererNegotiations(){
   });
  }catch(e){root.replaceChildren();const err=document.createElement('p');err.className='seller-status error';err.textContent='Négociations indisponibles : '+(e.message||'erreur');root.append(err)}
 }
+async function loadDelivererNegotiations(){
+ const root=$('delivererNegotiations');if(!root||!db||currentProfile?.role!=='delivery')return;
+ root.replaceChildren();const loading=document.createElement('p');loading.className='muted';loading.textContent='Recherche des négociations ouvertes…';root.append(loading);
+ try{
+  const {data,error}=await db.rpc('dropi_deliverer_open_negotiations',{p_limit:30});if(error)throw error;
+  const rows=data||[];root.replaceChildren();
+  if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucune négociation disponible. Passez disponible et actualisez pour recevoir les demandes proches.';root.append(empty);return}
+  rows.forEach(n=>{
+   const card=document.createElement('div');card.className='seller-product-row';
+   const meta=document.createElement('div');meta.className='meta';
+   const title=document.createElement('b');title.textContent='Commande '+String(n.order_id).slice(0,8).toUpperCase()+' · '+Number(n.order_total||0).toLocaleString('fr-FR')+' FCFA';
+   const detail=document.createElement('small');detail.textContent=(n.shop_name||'Boutique')+' · '+Number(n.offer_count||0)+'/5 offres · expiration '+new Date(n.negotiation_expires_at).toLocaleString('fr-FR');
+   meta.append(title,detail);card.append(meta);
+   if(n.my_offer_id){
+    const sent=document.createElement('p');sent.className='muted';sent.textContent='Votre offre : '+Number(n.my_offer_amount_fcfa||0).toLocaleString('fr-FR')+' FCFA · déjà transmise';card.append(sent);
+   }else{
+    const amount=document.createElement('input');amount.type='number';amount.min='100';amount.max='1000000';amount.step='1';amount.className='input';amount.placeholder='Votre tarif en FCFA';amount.setAttribute('aria-label','Votre tarif de livraison en FCFA');
+    const submit=document.createElement('button');submit.type='button';submit.className='btn orange';submit.textContent='Envoyer mon offre';
+    const feedback=document.createElement('small');feedback.className='muted';
+    submit.onclick=async()=>{const value=Number(amount.value);if(!Number.isSafeInteger(value)||value<100||value>1000000){feedback.textContent='Entrez un montant entier entre 100 et 1 000 000 FCFA.';return}submit.disabled=true;feedback.textContent='Envoi sécurisé de votre offre…';try{const {data,error}=await db.rpc('submit_delivery_offer',{p_negotiation_id:n.negotiation_id,p_amount_fcfa:value});if(error)throw error;if(!data)throw new Error('Offre non confirmée');await loadDelivererNegotiations()}catch(e){feedback.textContent='Offre non envoyée : '+(e.message||'erreur');submit.disabled=false}};
+    card.append(amount,submit,feedback);
+   }
+   root.append(card);
+  });
+ }catch(e){root.replaceChildren();const error=document.createElement('p');error.className='seller-status error';error.textContent='Négociations indisponibles : '+(e.message||'erreur');root.append(error)}
+}
 async function loadDelivererWorkspace(){
  const root=$('delivererMissions'),status=$('delivererStatus');
  if(!root||!db||!currentUser||currentProfile?.role!=='delivery')return;
  root.replaceChildren();status.textContent='Chargement des missions…';
+ await loadDelivererNegotiations();
  try{
   const {data,error}=await db.from('orders').select('id,status,delivery_status,total,created_at').eq('deliverer_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
   if(error)throw error;
