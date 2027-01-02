@@ -2160,7 +2160,88 @@ async function openBoutiqueProducts(shopId,shopName,shopData={}){
 $('search').addEventListener('input',()=>{if(!$('view-marketplace').classList.contains('active'))navigate('marketplace');applySearch()});document.querySelectorAll('#topnav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.querySelectorAll('[data-specialty]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-specialty]').forEach(x=>x.classList.toggle('active',x===b));const term=b.dataset.specialty||'';const heading=document.querySelector('#view-boutiques .pageintro h1');if(heading)heading.textContent=term?'Boutiques · '+b.textContent.trim():'Marchands & boutiques';navigate('boutiques',term)}));
 function roleName(role){return({buyer:'Acheteur',seller:'Vendeur',delivery:'Livreur',admin:'Administrateur'})[role]||'Compte'}
-function showDashboard(user,profile){currentUser=user;currentProfile=profile;document.body.dataset.accountRole=profile.role;document.body.classList.toggle('professional-mode',['seller','delivery','admin'].includes(profile.role));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('dashboard').classList.remove('show');const routes={seller:'seller-space',delivery:'deliverer-space',admin:'admin-space',buyer:'dashboard'};const target=routes[profile.role]||'dashboard';if(target==='dashboard')$('dashboard').classList.add('show');else $('view-'+target)?.classList.add('active');$('dashTitle').textContent='Espace '+roleName(profile.role);$('dashUser').textContent=profile.full_name||user.email;$('accountBtn').textContent='Mon espace';$('roleNotice').textContent='Compte authentifié. Les données et actions affichées restent soumises aux permissions serveur.';$('dashCards').replaceChildren();let bar=$('professionalBar');if(bar)bar.remove();if(['seller','delivery','admin'].includes(profile.role)){bar=document.createElement('div');bar.id='professionalBar';bar.className='professional-bar';const label=document.createElement('div');label.innerHTML='<strong>DROPI · ESPACE '+roleName(profile.role).toUpperCase()+'</strong><span>Connecté : '+(profile.full_name||user.email)+'</span>';const out=document.createElement('button');out.type='button';out.className='btn ghost';out.textContent='Déconnexion';out.onclick=logout;bar.append(label,out);const targetView=$('view-'+target);targetView?.prepend(bar)}if(profile.role==='seller')loadSellerWorkspace();if(profile.role==='buyer')loadBuyerDashboard();if(profile.role==='delivery')loadDelivererWorkspace();if(profile.role==='admin')loadAdminDashboard();window.scrollTo({top:0,behavior:'smooth'})}
+function showDashboard(user,profile){
+ currentUser=user;currentProfile=profile;
+ document.body.dataset.accountRole=profile.role;
+ document.body.classList.toggle('professional-mode',['seller','delivery','admin'].includes(profile.role));
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ $('dashboard').classList.remove('show');
+ const routes={seller:'seller-space',delivery:'deliverer-space',admin:'admin-space',buyer:'dashboard'};
+ const target=routes[profile.role]||'dashboard';
+ if(target==='dashboard')$('dashboard').classList.add('show');else $('view-'+target)?.classList.add('active');
+ $('dashTitle').textContent='Espace '+roleName(profile.role);
+ $('dashUser').textContent=profile.full_name||user.email;
+ $('accountBtn').textContent='Mon espace';
+ $('roleNotice').textContent='Compte authentifié. Les données et actions affichées restent soumises aux permissions serveur.';
+ $('dashCards').replaceChildren();
+ document.querySelectorAll('.dropi-role-switcher').forEach(x=>x.remove());
+ let bar=$('professionalBar');if(bar)bar.remove();
+ if(['seller','delivery','admin'].includes(profile.role)){
+  bar=document.createElement('div');bar.id='professionalBar';bar.className='professional-bar';
+  const label=document.createElement('div');
+  label.innerHTML='<strong>DROPI · ESPACE '+roleName(profile.role).toUpperCase()+'</strong><span>Connecté : '+(profile.full_name||user.email)+'</span>';
+  const out=document.createElement('button');out.type='button';out.className='btn ghost';out.textContent='Déconnexion';out.onclick=logout;
+  bar.append(label,out);const targetView=$('view-'+target);targetView?.prepend(bar);
+ }
+ if(profile.role==='seller')loadSellerWorkspace();
+ if(profile.role==='buyer')loadBuyerDashboard();
+ if(profile.role==='delivery')loadDelivererWorkspace();
+ if(profile.role==='admin')loadAdminDashboard();
+ loadDropiRoleSwitcher(user,profile);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+async function loadDropiRoleSwitcher(user,profile){
+ if(!db||!user)return;
+ try{
+  const {data:roleRows,error}=await db.from('user_roles').select('role_code').eq('user_id',user.id).eq('status','active');
+  if(error)throw error;
+  const active=[...new Set((roleRows||[]).map(x=>x.role_code))];
+  if(!active.includes(profile.role))active.push(profile.role);
+  const {data:requests,error:requestError}=await db.from('role_requests').select('role_code,status').eq('user_id',user.id).in('status',['submitted','reviewing']);
+  if(requestError)throw requestError;
+  const root=profile.role==='buyer'?$('dashboard'):$('view-'+({seller:'seller-space',delivery:'deliverer-space',admin:'admin-space'}[profile.role]||'dashboard'));
+  if(!root)return;
+  const panel=document.createElement('section');panel.className='dropi-role-switcher';
+  panel.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:10px 0 16px;border:1px solid #e9e4dc;border-radius:14px;background:rgba(255,255,255,.94)';
+  const label=document.createElement('strong');label.textContent='Mes espaces DROPI';label.style.cssText='font-size:12px;color:#202522';
+  panel.append(label);
+  if(active.length>1){
+   const select=document.createElement('select');select.setAttribute('aria-label','Changer d’espace DROPI');
+   select.style.cssText='min-height:38px;border:1px solid #ddd5cb;border-radius:9px;padding:7px 10px;background:#fff;color:#202522;font-weight:700';
+   active.forEach(role=>{const option=document.createElement('option');option.value=role;option.textContent=roleName(role);option.selected=role===profile.role;select.append(option)});
+   select.addEventListener('change',()=>{const next=select.value;if(next&&next!==currentProfile?.role)showDashboard(currentUser,{...currentProfile,role:next})});
+   panel.append(select);
+  }else{
+   const current=document.createElement('span');current.textContent=roleName(active[0]||profile.role);current.style.cssText='font-size:12px;color:#555';
+   panel.append(current);
+  }
+  const pending=new Set((requests||[]).map(x=>x.role_code));
+  ['seller','delivery'].forEach(role=>{
+   if(active.includes(role))return;
+   const button=document.createElement('button');button.type='button';button.className='btn ghost';
+   button.textContent=pending.has(role)?'Demande '+roleName(role).toLowerCase()+' en cours':'Demander accès '+roleName(role).toLowerCase();
+   button.disabled=pending.has(role);
+   button.addEventListener('click',async()=>{
+    button.disabled=true;button.textContent='Envoi de la demande…';
+    try{
+     const {error:rpcError}=await db.rpc('dropi_request_role',{p_role_code:role,p_request_note:null});
+     if(rpcError)throw rpcError;
+     button.textContent='Demande envoyée';
+     button.title='Votre demande attend la validation de DROPI.';
+    }catch(err){
+     button.disabled=false;button.textContent='Demander accès '+roleName(role).toLowerCase();
+     alert(err.message||'Impossible d’envoyer la demande.');
+    }
+   });
+   panel.append(button);
+  });
+  if(requests?.length){
+   const note=document.createElement('span');note.textContent='Une ou plusieurs demandes attendent validation.';note.style.cssText='font-size:11px;color:#8a5b28';
+   panel.append(note);
+  }
+  root.prepend(panel);
+ }catch(error){console.warn('DROPI role switcher unavailable',error)}
+}
 function buyerCard(title,subtitle){const card=document.createElement('article');card.className='dashcard';const heading=document.createElement('b');heading.textContent=title;const detail=document.createElement('span');detail.textContent=subtitle;card.append(heading,detail);return {card,detail}}
 async function attachDeliveryPaymentOptions(orderId,row){
  const existing=row.querySelector('.delivery-payment-panel');if(existing)existing.remove();
