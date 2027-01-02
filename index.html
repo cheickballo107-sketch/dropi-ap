@@ -4294,14 +4294,10 @@ if(window.__dropiPremiumNavigation2027)return;window.__dropiPremiumNavigation202
 function addShortcuts(){
  const home=document.getElementById('view-home');if(!home||document.getElementById('dropiPremiumShortcuts'))return;
  const items=[
-  ['Afrique & traditions','Culture, création et savoir-faire','✳','africa'],
+  ['Univers Afrique','Cultures, créations et savoir-faire','✳','africa'],
   ['Marché intelligent','Préparer les provisions du foyer','▦','cuisine'],
-  ['Supermarché','Les essentiels du quotidien','▤','supermarket'],
-  ['Restaurants','Découvrir les plats et menus','♨','restaurants'],
-  ['Boutiques','Explorer les commerçants','⌂','boutiques'],
-  ['Mode & monde','Tendances et lifestyle','◇','world'],
-  ['Tous les produits','Parcourir le catalogue','◈','marketplace'],
-  ['Livraison','Suivi et services de livraison','➜','delivery']
+  ['Restaurants','Découvrir les tables et les menus','♨','restaurants'],
+  ['Livraison DROPI','Les services et le suivi','➜','delivery']
  ];
  const panel=document.createElement('section');panel.id='dropiPremiumShortcuts';panel.className='dropi-premium-shortcuts';panel.setAttribute('aria-label','Accès rapide aux univers DROPI');
  for(const [title,desc,symbol,view] of items){
@@ -4325,3 +4321,59 @@ function boot(){addShortcuts();syncNavigation();const observer=new MutationObser
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
+
+
+<style id="dropi-home-premium-composition-2027">
+/* Accueil DROPI — composition éditoriale resserrée */
+#view-home{--home-ink:#20372d;--home-copper:#c9673d;--home-line:rgba(45,68,54,.13)}
+#view-home .home-welcome{
+ position:relative;display:flex;align-items:center;min-height:clamp(410px,45vw,570px);
+ margin:25px 0 22px;border:1px solid rgba(255,255,255,.62);border-radius:30px;
+ overflow:hidden;isolation:isolate;
+ background:
+ linear-gradient(90deg,rgba(17,39,31,.94) 0%,rgba(25,47,37,.84) 43%,rgba(28,42,34,.2) 100%),
+ url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=88') center 36%/cover;
+ box-shadow:0 26px 65px rgba(26,45,34,.17)
+}
+#view-home .home-welcome:after{content:"";position:absolute;z-index:-1;right:5%;top:12%;width:clamp(130px,19vw,250px);aspect-ratio:1;border:1px solid rgba(255,255,255,.24);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.045),0 0 0 48px rgba(255,255,255,.025);pointer-events:none}
+#view-home .home-welcome-copy{max-width:760px;padding:clamp(30px,6vw,76px)}
+#view-home .home-welcome .kicker{display:inline-flex;align-items:center;gap:9px;color:#f4c49a;font-size:10px;letter-spacing:.17em}
+#view-home .home-welcome .kicker:before{content:"";width:25px;height:1px;background:#e58a5c}
+#view-home .home-welcome h1{max-width:690px;margin:17px 0 15px;font-size:clamp(39px,6.2vw,76px);line-height:.98;letter-spacing:-.055em;text-wrap:balance}
+#view-home .home-welcome p{max-width:490px;color:rgba(255,255,255,.86);font-size:clamp(13px,1.3vw,16px);line-height:1.8}
+#view-home .home-hero-cta{margin-top:22px;min-height:51px;padding:0 22px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:linear-gradient(135deg,#e88756,#c85e35);box-shadow:0 12px 28px rgba(0,0,0,.17)}
+#view-home .home-categories-block{margin:25px 0 30px;padding:clamp(17px,2.5vw,27px);border:1px solid var(--home-line);border-radius:24px;background:linear-gradient(145deg,#fffefa,#f4f3ec);box-shadow:0 14px 38px rgba(34,49,38,.045)}
+#view-home .home-categories-heading{margin-bottom:18px}
+#view-home .home-categories-heading h2{color:var(--dropi-forest);font-size:clamp(22px,3vw,30px);letter-spacing:-.045em}
+#view-home .home-categories-block .home-category-bar.photo-category-bar{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+#view-home .home-categories-block .home-category-bar.photo-category-bar button{border-radius:15px!important;background:#fff!important;box-shadow:0 5px 16px rgba(30,47,37,.045)!important;transition:transform .2s ease,box-shadow .2s ease!important}
+#view-home .home-categories-block .home-category-bar.photo-category-bar button:hover{transform:translateY(-4px)!important;box-shadow:0 13px 26px rgba(30,47,37,.12)!important}
+#view-home .home-categories-block .home-category-bar.photo-category-bar button img{height:clamp(100px,12vw,155px)!important}
+#view-home .dropi-premium-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 30px}
+#view-home .dropi-premium-shortcut{min-height:76px;padding:13px 14px;border-radius:15px;background:#fff;border-color:var(--home-line);box-shadow:0 5px 18px rgba(30,47,37,.045)}
+#view-home .dropi-premium-shortcut .symbol{width:38px;height:38px;flex-basis:38px}
+#view-home .home-universe-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 25px}
+#view-home .home-universe-card{min-height:175px;padding:20px;border-radius:19px}
+#view-home .home-universe-card b{font-size:clamp(17px,2vw,22px)}
+#view-home .home-products-section{padding:22px 0 30px}
+#view-home .home-section-head h2{color:var(--dropi-forest);font-size:clamp(22px,3vw,29px)}
+#view-home .home-trust-strip{border:1px solid var(--home-line);border-radius:18px;background:rgba(255,255,255,.72)}
+@media(max-width:900px){#view-home .home-categories-block .home-category-bar.photo-category-bar{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:620px){
+ #view-home .home-welcome{min-height:440px;margin:15px 0 18px;border-radius:22px;background-position:58% center}
+ #view-home .home-welcome:after{right:-55px;top:7%}
+ #view-home .home-welcome-copy{padding:28px 22px}
+ #view-home .home-welcome h1{font-size:clamp(39px,11vw,54px);letter-spacing:-.05em}
+ #view-home .home-categories-block{padding:15px;border-radius:19px}
+ #view-home .home-categories-block .home-category-bar.photo-category-bar{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ #view-home .home-categories-block .home-category-bar.photo-category-bar button img{height:clamp(88px,26vw,125px)!important}
+ #view-home .dropi-premium-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #view-home .dropi-premium-shortcut{min-height:70px;padding:10px;gap:8px}
+ #view-home .dropi-premium-shortcut small{font-size:9px}
+ #view-home .home-universe-cards{gap:9px}
+ #view-home .home-universe-card{min-height:135px;padding:13px}
+ #view-home .home-universe-card small{font-size:10px}
+}
+@media(max-width:360px){#view-home .home-categories-block .home-category-bar.photo-category-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){#view-home .home-category-bar button{transition:none!important}}
+</style>
