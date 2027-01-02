@@ -554,3 +554,87 @@
   observer.observe(document.documentElement,{childList:true,subtree:true});
   window.setTimeout(()=>observer.disconnect(),12000);
 })();
+
+
+/* DROPI Afrique & traditions — hiérarchie et confort des cartes culturelles (V10) */
+(()=> {
+  if(window.__dropiAfricaCardsV10) return;
+  window.__dropiAfricaCardsV10 = true;
+  const install = () => {
+    const root=document.getElementById('view-africa');
+    if(!root || document.getElementById('dropi-africa-cards-v10')) return;
+    const style=document.createElement('style');
+    style.id='dropi-africa-cards-v10';
+    style.textContent=`
+      #view-africa .ethnic-grid{
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:16px;margin:18px 0 30px
+      }
+      #view-africa .ethnic-card{
+        display:flex;flex-direction:column;min-width:0;
+        border:1px solid #dfcfb8;border-radius:17px;overflow:hidden;
+        background:linear-gradient(155deg,#fffdf8 0%,#f6ecdc 100%);
+        box-shadow:0 8px 24px rgba(52,39,25,.07);
+        transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease
+      }
+      #view-africa .ethnic-card:hover{
+        transform:translateY(-3px);border-color:#c99b5d;
+        box-shadow:0 14px 30px rgba(52,39,25,.12)
+      }
+      #view-africa .ethnic-card>img,
+      #view-africa .ethnic-card>.textile-swatch{
+        width:100%;height:clamp(150px,19vw,220px);min-height:0;
+        object-fit:cover;flex:0 0 auto
+      }
+      #view-africa .ethnic-card>div:not(.textile-swatch){
+        display:flex;flex:1;flex-direction:column;align-items:flex-start;
+        padding:17px 18px 18px
+      }
+      #view-africa .ethnic-card .kicker{
+        display:inline-flex;align-items:center;margin:0 0 7px;
+        padding:5px 8px;border:1px solid #e2cfaa;border-radius:5px;
+        background:#fff8e9;color:#80502e;font-size:9px;letter-spacing:1px
+      }
+      #view-africa .ethnic-card h3{
+        margin:0 0 8px;font-size:clamp(17px,2vw,21px);line-height:1.2;
+        letter-spacing:-.3px
+      }
+      #view-africa .ethnic-card p{
+        margin:0 0 15px;color:#6d5b4a;font-size:12px;line-height:1.7
+      }
+      #view-africa .ethnic-card .text-action{
+        margin-top:auto;padding:9px 0 0;border:0;border-top:1px solid #e6d7c1;
+        background:transparent;color:#9a4d2c;font-size:11px;font-weight:850;
+        text-align:left
+      }
+      #view-africa .ethnic-card .text-action:hover{color:#63351f;text-decoration:underline}
+      #view-africa .ethnic-card .dropi-photo-note{top:10px;left:10px}
+      @media(max-width:620px){
+        #view-africa .ethnic-grid{grid-template-columns:1fr;gap:12px}
+        #view-africa .ethnic-card{display:grid;grid-template-columns: minmax(105px,34%) minmax(0,1fr);min-height:170px}
+        #view-africa .ethnic-card>img,
+        #view-africa .ethnic-card>.textile-swatch{
+          width:100%;height:100%;min-height:170px;max-height:240px
+        }
+        #view-africa .ethnic-card>div:not(.textile-swatch){padding:13px 12px}
+        #view-africa .ethnic-card h3{font-size:16px}
+        #view-africa .ethnic-card p{font-size:11px;line-height:1.55;margin-bottom:10px}
+        #view-africa .ethnic-card .kicker{font-size:8px;letter-spacing:.6px}
+        #view-africa .ethnic-card .text-action{font-size:10px}
+        #view-africa .ethnic-card .dropi-photo-note{top:7px;left:7px;font-size:8px}
+        #view-africa .ethnic-card .textile-swatch:after{left:6px;bottom:7px;font-size:8px}
+      }
+      @media(max-width:360px){
+        #view-africa .ethnic-card{grid-template-columns:100px minmax(0,1fr)}
+        #view-africa .ethnic-card>div:not(.textile-swatch){padding:11px 9px}
+      }
+      @media(prefers-reduced-motion:reduce){
+        #view-africa .ethnic-card{transition:none}
+        #view-africa .ethnic-card:hover{transform:none}
+      }
+    `;
+    document.head.appendChild(style);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
+  else install();
+})();
