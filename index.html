@@ -4205,7 +4205,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   let list=all.filter(p=>foodPattern.test([p.name,p.description,p.category_name,p.category,p.shop_name].join(' ')));
   if(tokens.length)list=list.filter(p=>{const hay=normalize([p.name,p.description,p.category_name,p.category,p.shop_name].join(' '));return tokens.some(t=>hay.includes(t))});
   if(activeTerm){const terms=normalize(activeTerm).split(/\s+/).filter(Boolean);list=list.filter(p=>{const hay=normalize([p.name,p.description,p.category_name,p.category,p.shop_name].join(' '));return terms.some(t=>hay.includes(t))})}
-  if(typeof renderProducts==='function')renderProducts('supermarketProducts',list.slice(0,24));
+  if(typeof renderProducts==='function'){try{renderProducts('supermarketProducts',list.slice(0,8));}catch(error){console.error('DROPI supermarché: rendu des annonces impossible',error);const root=document.getElementById('supermarketProducts');if(root){root.replaceChildren();const notice=document.createElement('p');notice.className='notice';notice.textContent='Les annonces des boutiques sont momentanément indisponibles. Les rayons du marché restent accessibles.';root.append(notice);}}}
   const seedCards=[...document.querySelectorAll('#supermarketSeedGrid .sm-seed-card')];
   const seedQuery=normalize(query), seedTerm=normalize(activeTerm);
   let seedVisible=0;
