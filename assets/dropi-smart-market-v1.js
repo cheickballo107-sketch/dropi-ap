@@ -13,7 +13,7 @@ function install(){
 }
 function render(){
  const root=$('dropiCompareResults');if(!root)return;
- const list=Array.isArray(window.products)?window.products:[];
+ const list=typeof products!=='undefined'&&Array.isArray(products)?products:[];
  if(!list.length){root.innerHTML='<p class="dropi-compare-empty">Le catalogue n’est pas encore chargé. Revenez dans quelques instants.</p>';return;}
  const q=norm($('dropiCompareQuery')?.value);
  const groups=new Map();
@@ -35,6 +35,6 @@ function render(){
   root.append(card);
  });
 }
-function boot(){install();let attempts=0;const timer=setInterval(()=>{attempts++;if(Array.isArray(window.products)&&window.products.length){render();clearInterval(timer)}if(attempts>=30)clearInterval(timer)},1000);}
+function boot(){install();let attempts=0;const timer=setInterval(()=>{attempts++;if(typeof products!=='undefined'&&Array.isArray(products)&&products.length){render();clearInterval(timer)}if(attempts>=30)clearInterval(timer)},1000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
