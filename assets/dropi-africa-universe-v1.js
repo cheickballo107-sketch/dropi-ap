@@ -66,21 +66,23 @@
     if (heading) heading.textContent = 'Votre savoir-faire mérite sa place ici.';
     if (paragraph) paragraph.textContent = 'Artisans, tisserands, créateurs, couturiers et commerçants : connectez-vous à votre compte vendeur DROPI pour présenter vos créations dans cet espace dédié. La navigation reste libre pour les visiteurs ; la mise en vente et la gestion des articles sont réservées aux vendeurs connectés.';
     if (button) {
-      button.textContent = 'Accéder à mon espace vendeur →';
-      button.addEventListener('click', event => {
+      const secureButton = button.cloneNode(true);
+      button.replaceWith(secureButton);
+      secureButton.textContent = 'Accéder à mon espace vendeur →';
+      secureButton.addEventListener('click', event => {
         event.preventDefault();
         event.stopImmediatePropagation();
-        if (!window.currentUser || !window.currentProfile) {
+        if (typeof currentUser === 'undefined' || !currentUser || typeof currentProfile === 'undefined' || !currentProfile) {
           const msg = document.getElementById('loginMessage');
           if (msg) msg.textContent = 'Connectez-vous avec votre compte vendeur DROPI pour proposer vos créations dans Afrique & traditions.';
           if (typeof window.openLogin === 'function') window.openLogin();
           return;
         }
-        if (window.currentProfile.role !== 'seller' && window.currentProfile.role !== 'admin') {
+        if (currentProfile.role !== 'seller' && currentProfile.role !== 'admin') {
           alert('La mise en vente dans cet univers nécessite un profil vendeur. Connectez-vous avec un compte vendeur ou demandez l’activation du profil vendeur.');
           return;
         }
-        if (typeof window.navigate === 'function') window.navigate('seller-space');
+        if (typeof navigate === 'function') navigate('seller-space');
       }, true);
     }
     const note = document.createElement('div');
