@@ -430,3 +430,82 @@
   observer.observe(document.documentElement,{childList:true,subtree:true});
   window.setTimeout(()=>observer.disconnect(),12000);
 })();
+
+
+/* DROPI Côte d’Ivoire — visuel éditorial distinct pour éviter les doublons (V8) */
+(() => {
+  if (window.__dropiIvoryEditorialV8) return;
+  window.__dropiIvoryEditorialV8 = true;
+  const css = document.createElement('style');
+  css.id = 'dropi-ivory-editorial-v8-style';
+  css.textContent = `
+    #view-africa .ivory-hero{background:#1d3d30!important;border-color:#d5a65e!important}
+    #view-africa .ivory-hero>img.dropi-ivory-scene{
+      display:block;width:100%;height:100%;min-height:300px;max-height:430px;
+      object-fit:cover;object-position:center;background:#294a38;
+    }
+    #view-africa .ivory-hero-copy{color:#fff}
+    #view-africa .ivory-hero-copy .kicker{color:#e9c77e}
+    #view-africa .ivory-hero-copy h2{color:#fff}
+    #view-africa .ivory-hero-copy p{color:rgba(255,255,255,.84)}
+    #view-africa .ivory-hero-copy .btn{background:#e4a64e;color:#23372b;border-color:#f0c77f}
+    @media(max-width:760px){#view-africa .ivory-hero>img.dropi-ivory-scene{min-height:215px;max-height:260px}}
+  `;
+  document.head.appendChild(css);
+  function replaceRepeatedHeroPhoto(){
+    const root=document.getElementById('view-africa');
+    if(!root) return;
+    const hero=root.querySelector('.ivory-hero');
+    const img=hero && hero.querySelector(':scope > img');
+    if(!img || img.dataset.dropiEditorialV8==='1') return;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+      <defs>
+        <linearGradient id="sky8" x2="0" y2="1"><stop stop-color="#e9b65e"/><stop offset="1" stop-color="#f3d9a7"/></linearGradient>
+        <linearGradient id="ground8" x2="0" y2="1"><stop stop-color="#b96a3e"/><stop offset="1" stop-color="#70412e"/></linearGradient>
+        <pattern id="cloth8" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 16H32M16 0V32" stroke="#f2d28e" stroke-width="3" opacity=".55"/><path d="M0 0 32 32M32 0 0 32" stroke="#1d4735" stroke-width="2" opacity=".45"/></pattern>
+      </defs>
+      <rect width="900" height="600" fill="url(#sky8)"/>
+      <circle cx="720" cy="112" r="58" fill="#fff0c7" opacity=".8"/>
+      <path d="M0 360Q160 280 320 345T620 320T900 350V600H0Z" fill="#315b42"/>
+      <path d="M0 425Q180 350 360 410T700 395T900 420V600H0Z" fill="url(#ground8)"/>
+      <path d="M0 505Q180 450 360 490T700 470T900 500V600H0Z" fill="#d28a49" opacity=".65"/>
+      <g stroke="#f2d28e" stroke-width="5" stroke-linejoin="round">
+        <path d="M85 365V230L190 160L295 230V365Z" fill="#a95335"/>
+        <path d="M65 235 190 145 315 235" fill="none"/>
+        <path d="M160 365V285Q190 255 220 285V365Z" fill="#234533"/>
+        <path d="M345 380V270L440 205L535 270V380Z" fill="#8a4b31"/>
+        <path d="M325 275 440 190 555 275" fill="none"/>
+        <path d="M415 380V305Q440 280 465 305V380Z" fill="#244632"/>
+      </g>
+      <g>
+        <path d="M650 390Q630 300 650 220Q625 185 635 155Q650 135 665 160Q685 115 700 153Q725 130 735 160Q760 150 765 180Q750 215 725 230Q745 300 735 390Z" fill="#284d37"/>
+        <path d="M690 390Q685 280 700 205M700 245Q670 210 650 185M705 235Q735 205 750 180" fill="none" stroke="#d9ad62" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g stroke="#f4d69b" stroke-width="5" stroke-linejoin="round">
+        <path d="M80 435H315L290 510H105Z" fill="#e5b45f"/>
+        <path d="M92 435H303L283 475H112Z" fill="url(#cloth8)"/>
+        <path d="M365 440H565L545 505H385Z" fill="#284a39"/>
+        <path d="M375 440H555L535 470H395Z" fill="#bd6039"/>
+        <path d="M600 440Q650 400 700 440L685 520H615Z" fill="#c98948"/>
+        <path d="M610 445Q650 420 690 445M620 465H680M625 485H675" fill="none"/>
+      </g>
+      <g fill="#f3d49a" opacity=".9">
+        <circle cx="145" cy="395" r="10"/><path d="M130 410Q145 395 160 410L170 455H120Z"/>
+        <circle cx="340" cy="400" r="10"/><path d="M325 415Q340 400 355 415L365 455H315Z"/>
+        <circle cx="570" cy="398" r="10"/><path d="M555 413Q570 398 585 413L595 455H545Z"/>
+      </g>
+      <path d="M0 545L30 520L60 545L90 520L120 545L150 520L180 545L210 520L240 545L270 520L300 545L330 520L360 545L390 520L420 545L450 520L480 545L510 520L540 545L570 520L600 545L630 520L660 545L690 520L720 545L750 520L780 545L810 520L840 545L870 520L900 545V600H0Z" fill="#203d30" opacity=".92"/>
+      <path d="M0 548H900M0 565H900" stroke="#e8bd6c" stroke-width="4"/>
+    </svg>`;
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    img.alt='Illustration originale d’un marché ivoirien, avec étals, étoffes, paniers, maisons et paysage';
+    img.classList.add('dropi-ivory-scene');
+    img.dataset.dropiEditorialV8='1';
+    img.removeAttribute('loading');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',replaceRepeatedHeroPhoto,{once:true});
+  else replaceRepeatedHeroPhoto();
+  const observer=new MutationObserver(replaceRepeatedHeroPhoto);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  window.setTimeout(()=>observer.disconnect(),12000);
+})();
