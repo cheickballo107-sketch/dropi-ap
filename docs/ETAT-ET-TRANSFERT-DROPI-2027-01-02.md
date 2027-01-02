@@ -91,3 +91,26 @@ La beauté, les soins et les cosmétiques restent un univers distinct. La techno
 
 ## Consigne de reprise
 Commencer par lire ce document et vérifier le dernier état de la branche `main`. Ne pas refaire les modifications déjà enregistrées. Préserver la version phare approuvée, poursuivre les améliorations sur cette version et confirmer le déploiement public avant d'annoncer que les changements sont visibles.
+
+
+## Mise à jour complémentaire — 2 janvier 2027 (extension de la Mode)
+Commit complémentaire de l'interface : `8d1ffc4ff2b0b2a3a9d308409cc85d8924d4de9c4d5018153419386351c27045`.
+
+### Modifications ajoutées
+1. La définition de MODE précise désormais qu'il s'agit de l'ensemble des habits et vêtements pour femme, homme et enfant.
+2. Termes intégrés à la recherche et à la présentation : robes, jupes, pantalons, jeans, shorts, chemises, t-shirts, polos, blouses, pulls, vestes, manteaux, costumes, ensembles, tenues de cérémonie, uniformes, lingerie et vêtements de nuit.
+3. Chaussures intégrées : baskets, sneakers, sandales, talons, bottes et mocassins.
+4. Accessoires intégrés : sacs, maroquinerie, ceintures, portefeuilles, chapeaux, casquettes, foulards, écharpes, lunettes et bijoux de mode.
+5. Deux sous-univers visuels supplémentaires ont été ajoutés : « Cérémonie & travail » et « Lingerie & nuit », chacun avec une référence photo dédiée.
+6. Les six cartes existantes gardent leurs photos distinctes : vêtements, chaussures, sacs/accessoires, mode enfant, sportswear et mode traditionnelle.
+7. La beauté et les cosmétiques restent une rubrique indépendante ; la maison et la technologie ne deviennent pas des sous-catégories de MODE.
+
+### Consignes images pour la suite
+- Continuer à remplacer les images répétées par des photos éditoriales réelles, distinctes et adaptées à chaque catégorie.
+- Vérifier les images dans le navigateur après publication : une URL différente ne garantit pas à elle seule que le fichier distant charge correctement.
+- Ne jamais utiliser les visuels éditoriaux comme photos de produits en vente : les annonces doivent montrer les photos réelles fournies par les vendeurs.
+- Préserver la version phare approuvée, son identité, sa disposition, ses couleurs et sa typographie.
+
+### Contrôle de publication
+- Le commit précédent `440150767d57314e49a545866519a14bf542238c13e9bad5d5283926ac2e80a9` a bien terminé son workflow GitHub Pages avec succès.
+- Le commit d'extension Mode ci-dessus vient d'être écrit sur `main`. Son workflow de déploiement doit être contrôlé avant d'affirmer que cette dernière extension est visible publiquement.
