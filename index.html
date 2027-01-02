@@ -4199,7 +4199,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   let list=all.filter(p=>foodPattern.test([p.name,p.description,p.category_name,p.category,p.shop_name].join(' ')));
   if(tokens.length)list=list.filter(p=>{const hay=normalize([p.name,p.description,p.category_name,p.category,p.shop_name].join(' '));return tokens.some(t=>hay.includes(t))});
   if(activeTerm){const terms=normalize(activeTerm).split(/\s+/).filter(Boolean);list=list.filter(p=>{const hay=normalize([p.name,p.description,p.category_name,p.category,p.shop_name].join(' '));return terms.some(t=>hay.includes(t))})}
-  if(typeof renderProducts==='function')renderProducts('supermarketProducts',list);
+  if(typeof renderProducts==='function')renderProducts('supermarketProducts',list.slice(0,24));
   const seedCards=[...document.querySelectorAll('#supermarketSeedGrid .sm-seed-card')];
   const seedQuery=normalize(query), seedTerm=normalize(activeTerm);
   let seedVisible=0;
@@ -4215,8 +4215,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   document.getElementById('supermarketSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchDropiSupermarket()}});
   document.querySelectorAll('[data-market-term]').forEach(b=>b.addEventListener('click',()=>{activeTerm=b.dataset.marketTerm||'';document.querySelectorAll('[data-market-term]').forEach(x=>x.classList.toggle('active',x===b));searchDropiSupermarket()}));
  });
- const originalNavigate=window.navigate;
- if(typeof originalNavigate==='function')window.navigate=async function(name,...args){const result=await originalNavigate.call(this,name,...args);if(name==='supermarket')searchDropiSupermarket();return result};
+ // La navigation principale déclenche déjà la recherche après le chargement : pas de second rendu.
 })();
 </script>
 <style id="dropi-supermarket-admin-note">
