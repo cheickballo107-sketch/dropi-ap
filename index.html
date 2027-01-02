@@ -1943,8 +1943,15 @@ function renderProducts(rootId,list){
   stock.textContent=!stockKnown?'Disponibilité à confirmer':stockQuantity>1?'Disponible · '+stockQuantity+' en stock':available?'Disponible':'Indisponible';meta.append(stock);
   details.append(shop,name);if(fullDescription){details.append(summary);if(fullDescription.length>180){const more=document.createElement('button');more.type='button';more.className='product-description-toggle';more.textContent='Lire la description complète';more.setAttribute('aria-expanded','false');more.addEventListener('click',()=>{const expanded=more.getAttribute('aria-expanded')==='true';more.setAttribute('aria-expanded',String(!expanded));updateDescription(!expanded);more.textContent=expanded?'Lire la description complète':'Réduire la description'});details.append(more)}}
   details.append(meta,price);
+  const unitLabel=String(p.unit||p.unit_name||p.measurement_unit||p.packaging||'unité').trim()||'unité';
+  const quantityWrap=document.createElement('label');quantityWrap.className='dropi-purchase-quantity';
+  const quantityCaption=document.createElement('span');quantityCaption.textContent='Quantité · '+unitLabel;
+  const quantityInput=document.createElement('input');quantityInput.type='number';quantityInput.min='1';quantityInput.step='1';quantityInput.value='1';quantityInput.max=String(Math.max(1,stockQuantity||1));quantityInput.disabled=!available;quantityInput.setAttribute('aria-label','Quantité de '+(p.name||'ce produit')+' en '+unitLabel);
+  const subtotal=document.createElement('strong');subtotal.className='dropi-purchase-subtotal';
+  const updatePurchaseTotal=()=>{const q=Math.max(1,Math.floor(Number(quantityInput.value)||1));const safeQ=Math.min(q,stockQuantity||1);quantityInput.value=String(safeQ);subtotal.textContent=Number.isFinite(numericPrice)&&numericPrice>=0?'Sous-total : '+(numericPrice*safeQ).toLocaleString('fr-FR')+' FCFA':'Prix à confirmer'};
+  quantityInput.addEventListener('change',updatePurchaseTotal);quantityWrap.append(quantityCaption,quantityInput,subtotal);details.append(quantityWrap);updatePurchaseTotal();
   const detail=document.createElement('button');detail.type='button';detail.className='dropi-product-detail-link';detail.textContent='Voir les détails';detail.addEventListener('click',()=>openDropiProductDetails(p));details.append(detail);
-  const buy=document.createElement('button');buy.type='button';buy.className='btn orange';buy.textContent=available?'Commander':stockKnown?'Indisponible':'Vérifier la disponibilité';buy.disabled=!available;buy.setAttribute('aria-label',available?'Commander '+(p.name||'ce produit'):(p.name||'Ce produit')+' : disponibilité non confirmée ou article indisponible');if(available)buy.addEventListener('click',()=>createOrderForProduct(p,buy));details.append(buy);
+  const buy=document.createElement('button');buy.type='button';buy.className='btn orange';buy.textContent=available?'Commander':stockKnown?'Indisponible':'Vérifier la disponibilité';buy.disabled=!available;buy.setAttribute('aria-label',available?'Commander '+(p.name||'ce produit'):(p.name||'Ce produit')+' : disponibilité non confirmée ou article indisponible');if(available)buy.addEventListener('click',()=>createOrderForProduct(p,buy,Number(quantityInput.value)));details.append(buy);
   el.append(photoWrap,details);root.append(el);
  }
  if(!list.length){const empty=document.createElement('div');empty.className='notice';empty.textContent=rootId==='products'&&$('dropiPublicStorefront')?'Aucun article ne correspond à vos critères. Modifiez la recherche ou les filtres pour retrouver les articles de cette boutique.':'Aucun produit publié accessible actuellement. Les articles apparaîtront ici dès que les boutiques auront publié leurs offres.';root.append(empty)}
@@ -4182,4 +4189,12 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
 })();
 </script>
 
+
+<style id="dropi-purchase-quantity-v1">
+.dropi-purchase-quantity{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:6px 10px;align-items:center;margin:9px 0;padding:9px 10px;border:1px solid #eee5dc;border-radius:10px;background:#fffdfb;color:#59483b;font-size:11px;font-weight:750}
+.dropi-purchase-quantity span{min-width:0;overflow-wrap:anywhere}
+.dropi-purchase-quantity input{width:86px;max-width:100%;padding:8px;border:1px solid #e6d9ce;border-radius:8px;background:#fff;color:#382e26;font:inherit}
+.dropi-purchase-subtotal{grid-column:1/-1;font-size:11px;color:#9b4e2f}
+@media(max-width:420px){.dropi-purchase-quantity{grid-template-columns:minmax(0,1fr) 72px}.dropi-purchase-quantity input{width:72px}}
+</style>
 </body></html>
