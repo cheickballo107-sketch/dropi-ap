@@ -7,6 +7,12 @@ const $=s=>document.querySelector(s);
 const byId=id=>document.getElementById(id);
 let focus=false;
 const css=`
+.dropi-rider-live-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.dropi-rider-live-stat{min-width:0;padding:13px 14px;border:1px solid #e5ebe5;border-radius:15px;background:#fff}
+.dropi-rider-live-stat strong{display:block;color:#20372a;font-size:clamp(20px,3vw,27px);line-height:1.1;font-weight:950;font-variant-numeric:tabular-nums}
+.dropi-rider-live-stat span{display:block;margin-top:5px;color:#748078;font-size:10px;font-weight:800;line-height:1.4}
+@media(max-width:420px){.dropi-rider-live-stats{gap:7px}.dropi-rider-live-stat{padding:11px 9px}.dropi-rider-live-stat span{font-size:9px}}
+
 .dropi-rider-voice-tools{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
 .dropi-rider-voice-tools button{min-height:48px;padding:0 15px;border:1px solid #dfe7e0;border-radius:13px;background:#fff;color:#284333;font-size:12px;font-weight:900}
 .dropi-rider-voice-tools button.primary{border-color:#e96a36;background:#e96a36;color:#fff}
@@ -93,6 +99,9 @@ function addCockpit(){
  const stopSpeech=()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();stopVoice.disabled=true;speak.disabled=false};
  speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){hint.textContent='La lecture vocale n’est pas disponible sur cet appareil.';return}stopSpeech();const parts=[byId('delivererStatus')?.textContent,byId('delivererNegotiations')?.innerText,byId('delivererMissions')?.innerText,byId('delivererPaymentsStatus')?.textContent,byId('delivererPayments')?.innerText].map(x=>String(x||'').replace(/\\s+/g,' ').trim()).filter(Boolean);const summary=parts.join('. ').slice(0,4200);if(!summary){hint.textContent='Aucune information de mission à lire pour le moment.';return}const utterance=new SpeechSynthesisUtterance('Résumé DROPI livreur. '+summary);utterance.lang='fr-FR';utterance.rate=.92;utterance.onend=stopSpeech;utterance.onerror=stopSpeech;speak.disabled=true;stopVoice.disabled=false;window.speechSynthesis.speak(utterance)});
  stopVoice.addEventListener('click',stopSpeech);
+ const stats=el('section','dropi-rider-live-stats');stats.setAttribute('aria-label','Résumé des éléments chargés');const statDefs=[['delivererMissions','Missions affichées'],['delivererNegotiations','Négociations affichées'],['delivererPayments','Paiements affichés']];const statNodes=[];statDefs.forEach(([id,label])=>{const card=el('div','dropi-rider-live-stat');const value=el('strong','','—');value.setAttribute('aria-live','polite');const caption=el('span','',label);card.append(value,caption);stats.append(card);statNodes.push({id,value})});voice.insertAdjacentElement('afterend',stats);
+ const updateStats=()=>statNodes.forEach(({id,value})=>{const target=byId(id);value.textContent=target?String(target.querySelectorAll('.seller-product-row').length):'—'});updateStats();
+ ['delivererMissions','delivererNegotiations','delivererPayments'].forEach(id=>{const target=byId(id);if(target)new MutationObserver(updateStats).observe(target,{childList:true,subtree:true})});
  root.addEventListener('click',e=>{if(e.target.closest('#delivererOnline,#delivererOffline,#delivererRefresh'))stopSpeech()});
  const shade=el('div','dropi-rider-focus-shade');shade.innerHTML='<div class="dropi-rider-focus-panel"><div class="focus-icon">🏍️</div><div class="dropi-rider-eyebrow" style="color:#f5b18b">DROPI DELIVERY · MODE CONCENTRATION</div><h2>Les yeux sur la route.</h2><p>Votre écran est volontairement mis de côté. Ne touchez pas au téléphone pendant que vous conduisez. Arrêtez-vous dans un endroit sûr avant de consulter une mission ou une carte.</p><button type="button" id="dropiRiderExitFocus">Je suis stationné · reprendre</button></div>';
  root.append(shade);byId('dropiRiderExitFocus').addEventListener('click',()=>setFocus(false));
