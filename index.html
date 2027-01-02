@@ -4150,7 +4150,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   '<label>Durée (jours)<input id="v2Days" type="number" min="1" max="365" value="30"></label>'+
   '<label>Budget total (FCFA)<input id="v2Budget" type="number" min="1" step="500" value="50000"></label>'+
   '<label>Budget du riz (FCFA, 0 si déjà acheté)<input id="v2RiceBudget" type="number" min="0" step="500" value="0"></label>'+
-  '<label>Budget des sauces (FCFA)<input id="v2SauceBudget" type="number" min="0" step="500" value="50000"></label>'+
+  '<label>Budget des sauces (FCFA)<input id="v2SauceBudget" type="number" min="0" step="500" value="30000"></label>'+
   '<label>Budget petit déjeuner (FCFA)<input id="v2BreakfastBudget" type="number" min="0" step="500" value="0"></label>'+
   '<label>Qualité recherchée<select id="v2Quality"><option value="economy">Économique · prix bas</option><option value="balanced" selected>Équilibrée · prix et qualité</option><option value="comfort">Confortable · gamme supérieure</option></select></label>'+
   '<label>Repas préparés par jour<select id="v2Meals"><option value="1">1 repas</option><option value="2" selected>2 repas</option><option value="3">3 repas</option></select></label>'+
@@ -4184,11 +4184,11 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
    const sorted=candidates.sort((a,b)=>Number(a.price)-Number(b.price));
    let p=null;if(sorted.length){const idx=quality==='economy'?0:quality==='comfort'?Math.min(sorted.length-1,Math.floor(sorted.length*.75)):Math.floor((sorted.length-1)/2);p=sorted[idx]}
    const stock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;
-   return {...item,product:p,price:p?Number(p.price):null,stock,unit:p?(p.unit||p.unit_name||p.measurement_unit||'Unité vendeur'):'',qty:p&&stock!==0?Math.max(1,Math.ceil((people/4)*(days/30))):0};
+   return {...item,product:p,price:p?Number(p.price):null,stock,unit:p?(p.unit||p.unit_name||p.measurement_unit||'Unité vendeur'):'',qty:p&&stock!==0?1:0};
   });
   const priced=all.filter(x=>x.product),missing=all.filter(x=>!x.product);
   const list=document.createElement('div');list.innerHTML='<h3>Liste détaillée selon les offres publiées</h3><p class="v2-note">'+adults+' adulte(s), '+children+' enfant(s) · '+people+' personnes · '+days+' jours · '+meals+' repas préparés par jour · qualité '+({economy:'économique',balanced:'équilibrée',comfort:'confortable'}[quality])+'</p>';
-  const rows=document.createElement('div');rows.className='v2-results';
+  const guidance=document.createElement('p');guidance.className='v2-note';guidance.textContent='Quantité initiale : un conditionnement par ingrédient. Les recettes ne définissent pas encore tous les grammages nécessaires pour chaque foyer ; ajustez les quantités avant tout achat.';list.append(guidance);const rows=document.createElement('div');rows.className='v2-results';
   let sum=0;
   all.forEach(item=>{
    const line=document.createElement('div');line.className='v2-row';
@@ -4196,13 +4196,13 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
    if(item.product){small.textContent=(item.product.name||'Produit vendeur')+' · '+item.unit+' · stock '+(item.stock===null?'non renseigné':item.stock)+' · prix publié '+Number(item.price).toLocaleString('fr-FR')+' FCFA';}
    else small.textContent='Aucune offre correspondante avec prix et disponibilité exploitables';
    info.append(b,small);
-   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value=String(item.qty);qty.setAttribute('aria-label','Quantité de '+item.name);if(item.stock!==null)qty.max=String(item.stock);
+   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value=String(item.qty);qty.setAttribute('aria-label','Nombre de conditionnements souhaités pour '+item.name);if(item.stock!==null)qty.max=String(item.stock);
    const price=document.createElement('strong');price.className='v2-price';price.textContent=item.product?Math.round(item.qty*item.price).toLocaleString('fr-FR')+' FCFA':'Prix indisponible';
    qty.addEventListener('change',()=>{let q=Math.max(0,Math.floor(Number(qty.value)||0));if(item.stock!==null)q=Math.min(q,item.stock);qty.value=String(q);item.qty=q;price.textContent=item.product?Math.round(q*item.price).toLocaleString('fr-FR')+' FCFA':'Prix indisponible';summary();});
    line.append(info,qty,price);rows.append(line);
   });
   const sumBox=document.createElement('div');sumBox.className='v2-total';sumBox.id='v2Total';
-  function summary(){sum=all.filter(x=>x.product).reduce((n,x)=>n+x.qty*x.price,0);sumBox.replaceChildren();const strong=document.createElement('strong');strong.textContent=Math.round(sum).toLocaleString('fr-FR')+' FCFA';const p=document.createElement('p');p.textContent='Budget total saisi : '+budget.toLocaleString('fr-FR')+' FCFA · enveloppes riz/sauces/petit déjeuner : '+totalParts.toLocaleString('fr-FR')+' FCFA. '+(missing.length?missing.length+' ingrédient(s) sans offre tarifée. ':'')+(sum<=budget?'Le total des produits sélectionnés reste dans le budget saisi.':'La sélection dépasse le budget : réduisez les quantités ou choisissez une gamme moins chère.');const detail=document.createElement('p');detail.textContent='Petit déjeuner : '+(includeBreakfast?(reuse?'restes certains matins, pain et autres produits selon le budget':'budget dédié, sans déduction automatique des restes'):'non inclus')+'. Riz : '+(riceOwned?'déjà acheté':'budget séparé')+'.';sumBox.append(strong,p,detail)}
+  function summary(){sum=all.filter(x=>x.product).reduce((n,x)=>n+x.qty*x.price,0);const committed=sum+totalParts,remaining=budget-committed;sumBox.replaceChildren();const strong=document.createElement('strong');strong.textContent=Math.round(sum).toLocaleString('fr-FR')+' FCFA de produits tarifés';const p=document.createElement('p');p.textContent='Budget total : '+budget.toLocaleString('fr-FR')+' FCFA · enveloppes réservées (riz/sauces/petit déjeuner) : '+totalParts.toLocaleString('fr-FR')+' FCFA · produits sélectionnés : '+Math.round(sum).toLocaleString('fr-FR')+' FCFA. '+(missing.length?missing.length+' ingrédient(s) sans offre tarifée. ':'')+(remaining>=0?'Reste estimé après enveloppes et produits : '+Math.round(remaining).toLocaleString('fr-FR')+' FCFA.':'Dépassement estimé du budget : '+Math.round(-remaining).toLocaleString('fr-FR')+' FCFA. Réduisez les quantités ou les enveloppes.');const detail=document.createElement('p');detail.textContent='Petit déjeuner : '+(includeBreakfast?(reuse?'restes certains matins, pain et autres produits selon le budget':'budget dédié, sans déduction automatique des restes'):'non inclus')+'. Riz : '+(riceOwned?'déjà acheté':'budget séparé')+'.';sumBox.append(strong,p,detail)}
   list.append(rows,sumBox);out.append(list);summary();
  }
  document.addEventListener('DOMContentLoaded',addPlanner);
@@ -4220,6 +4220,10 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
 </style>
 <script src="assets/dropi-smart-delivery-v1.js" defer></script>
 <script src="assets/dropi-africa-universe-v1.js" defer></script>
+<style id="dropi-live-price-compare-styles">
+.dropi-live-compare{margin:18px 0;padding:18px;border:1px solid #e7d8c8;border-radius:18px;background:linear-gradient(145deg,#fffaf3,#fff)}.dropi-live-compare h3{margin:5px 0 8px;color:#3b3028;font-size:19px}.dropi-compare-note,.dropi-compare-empty{color:#76685c;font-size:12px;line-height:1.6}.dropi-compare-search{display:grid;gap:6px;margin:13px 0;font-size:12px;font-weight:800;color:#5d4c3e}.dropi-compare-search input{width:100%;padding:11px 12px;border:1px solid #e6d9ce;border-radius:10px;background:#fff;font:inherit}.dropi-compare-card{margin-top:11px;padding:13px;border:1px solid #eee2d6;border-radius:13px;background:#fff}.dropi-compare-card h4{margin:0 0 8px;color:#3d3428;font-size:14px}.dropi-compare-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #f0e9e1;font-size:11px}.dropi-compare-offer span{color:#67594d}.dropi-compare-offer strong{color:#3e3027;text-align:right}.dropi-compare-offer.is-lowest{background:#f6fbf7;margin:0 -5px;padding:9px 5px;border-radius:8px}.dropi-compare-best{grid-column:1/-1;color:#2c6651;font-size:10px;font-weight:850}.dropi-compare-difference{margin:8px 0 0;color:#80634e;font-size:10px;line-height:1.5}@media(max-width:430px){.dropi-live-compare{padding:13px}.dropi-compare-offer{grid-template-columns:1fr}.dropi-compare-offer strong{text-align:left}}
+</style>
+<script src="assets/dropi-smart-market-v1.js" defer></script>
 </body></html>
 
 <style id="dropi-cultural-product-provenance-v11">
