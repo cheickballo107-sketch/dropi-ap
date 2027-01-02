@@ -1522,6 +1522,19 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 .product .btn:disabled{opacity:.48;cursor:not-allowed}
 @media(max-width:620px){.product .product-photo{height:145px}.product .product-details{padding:11px}.product .product-details>b{font-size:13px}.product .price{font-size:15px}}
 </style>
+
+<style id="dropi-delivery-rider-visibility-v9">
+/* Le livreur reste toujours visible : moto et personnage ne sont jamais rognés. */
+.dropi-delivery-scene{align-items:center;overflow:visible!important}
+.dropi-delivery-scene .dropi-story-doodles{width:min(66%,650px)!important;max-height:260px!important;height:auto!important;flex:0 1 66%!important;object-fit:contain!important;object-position:center!important;display:block!important;visibility:visible!important;opacity:1!important}
+.dropi-delivery-scene .dropi-delivery-mini-copy{flex:1 1 34%;min-width:0}
+@media(max-width:520px){
+ .dropi-delivery-scene{flex-direction:column!important;align-items:center!important;gap:8px!important;min-height:0!important;padding:14px 12px 8px!important}
+ .dropi-delivery-scene .dropi-delivery-mini-copy{width:100%;flex:none;text-align:center;align-items:center}
+ .dropi-delivery-scene .dropi-delivery-mini-copy strong,.dropi-delivery-scene .dropi-delivery-mini-copy small{max-width:100%!important}
+ .dropi-delivery-scene .dropi-story-doodles{width:min(100%,480px)!important;max-width:100%!important;max-height:none!important;height:auto!important;flex:none!important;object-fit:contain!important;object-position:center!important;margin:0 auto}
+}
+</style>
 </head>
 <body>
 
@@ -1716,7 +1729,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 </main>
 <section class="dropi-delivery-mini dropi-delivery-scene" aria-label="Animation de livraison DROPI">
   <div class="dropi-delivery-mini-copy"><span>DE LA BOUTIQUE À CHEZ VOUS</span><strong>Votre colis arrive avec DROPI.</strong><small>Une livraison, un sourire.</small></div>
-  <img class="dropi-story dropi-story-doodles" src="/dropi-ap/assets/dropi-rider-crisp.webp" alt="Livreur DROPI sur sa moto avec sac de livraison orange et itinéraire en pointillés" loading="eager" decoding="async">
+  <img class="dropi-story dropi-story-doodles" src="/dropi-ap/assets/dropi-rider-crisp.webp" alt="Livreur DROPI bien visible, portant son casque et son sac orange, au guidon de sa moto orange entière avec les deux roues visibles et le trajet en pointillés" loading="eager" decoding="async">
 </section><footer><div class="wrap"><div class="logo">drop<span>i</span></div><p>Le commerce sans frontières, la livraison en confiance.</p>© 2026 DROPI · Pilote Abidjan</div></footer>
 <nav class="mobilebar"><button onclick="navigate('home')"><b>⌂</b>Accueil</button><button onclick="navigate('explore')"><b>✧</b>Explorer</button><button onclick="navigate('marketplace')"><b>▦</b>Marché</button><button onclick="openLogin()"><b>◯</b>Compte</button></nav>
 <div class="activity-toast" id="activityToast" aria-live="polite"><span>✦</span><div><b>DROPI vous guide</b><span id="toastText">Explorez les sélections par univers et par budget.</span></div></div>
