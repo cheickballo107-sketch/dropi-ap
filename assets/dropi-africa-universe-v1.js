@@ -102,3 +102,51 @@
   observer.observe(document.documentElement, {childList:true,subtree:true});
   window.setTimeout(() => observer.disconnect(), 12000);
 })();
+
+/* DROPI Africa — signature visuelle et finitions d’accessibilité */
+(() => {
+  if (window.__dropiAfricaSignatureV3) return;
+  window.__dropiAfricaSignatureV3 = true;
+  const css = document.createElement('style');
+  css.id = 'dropi-africa-signature-v3-style';
+  css.textContent = `
+    #view-africa .dropi-africa-signature{display:flex;align-items:center;gap:13px;margin:0 0 17px;position:relative;z-index:2}
+    #view-africa .dropi-africa-signature-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid rgba(231,196,122,.72);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:inset 0 0 0 4px rgba(231,196,122,.08)}
+    #view-africa .dropi-africa-signature-mark svg{width:31px;height:31px;display:block}
+    #view-africa .dropi-africa-signature-copy{display:flex;flex-direction:column;gap:3px}
+    #view-africa .dropi-africa-signature-copy strong{font-family:Georgia,serif;color:#fff;font-size:17px;letter-spacing:.1px}
+    #view-africa .dropi-africa-signature-copy small{color:#e9c77e;font-size:9px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}
+    #view-africa .dropi-africa-intro{padding-top:25px}
+    #view-africa .dropi-africa-intro .kicker{letter-spacing:1.8px}
+    #view-africa .dropi-africa-entry:focus-visible{outline:3px solid #c49a52;outline-offset:3px}
+    #view-africa .seller-tradition .btn:focus-visible{outline:3px solid #f4d99e;outline-offset:3px}
+    @media(max-width:480px){#view-africa .dropi-africa-signature{gap:10px;margin-bottom:13px}#view-africa .dropi-africa-signature-mark{width:42px;height:42px;flex-basis:42px}#view-africa .dropi-africa-signature-copy strong{font-size:15px}#view-africa .dropi-africa-intro{padding-top:20px}}
+  `;
+  document.head.appendChild(css);
+  function applySignature(){
+    const root=document.getElementById('view-africa');
+    if(!root) return;
+    const intro=root.querySelector('.pageintro');
+    if(intro && !intro.querySelector('.dropi-africa-signature')){
+      const mark='<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 36 20 20 37 4 20 20 3Z" stroke="#E9C77E" stroke-width="1.8"/><path d="M20 9 30 20 20 31 10 20 20 9Z" stroke="#E9C77E" stroke-width="1.5"/><path d="M20 14v12M14 20h12M15.8 15.8l8.4 8.4m0-8.4-8.4 8.4" stroke="#F7E8C7" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="20" r="2.3" fill="#D58A49"/></svg>';
+      const signature=document.createElement('div');
+      signature.className='dropi-africa-signature';
+      signature.innerHTML='<span class="dropi-africa-signature-mark">'+mark+'</span><span class="dropi-africa-signature-copy"><strong>DROPI · Afrique & traditions</strong><small>Identité, héritage et création</small></span>';
+      intro.insertBefore(signature,intro.firstChild);
+    }
+    root.querySelectorAll('.dropi-africa-entry img').forEach(img=>{
+      if(img.dataset.dropiFallback==='1') return;
+      img.dataset.dropiFallback='1';
+      img.addEventListener('error',()=>{
+        img.style.display='none';
+        const card=img.closest('.dropi-africa-entry');
+        if(card) card.style.background='linear-gradient(145deg,#274235,#815039)';
+      },{once:true});
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',applySignature,{once:true});
+  else applySignature();
+  const observer=new MutationObserver(applySignature);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  window.setTimeout(()=>observer.disconnect(),12000);
+})();
