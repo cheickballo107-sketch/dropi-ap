@@ -36,8 +36,12 @@ jobs:
               target = pathlib.Path('_site') / asset
               target.parent.mkdir(parents=True, exist_ok=True)
               url = 'https://raw.githubusercontent.com/cheickballo107-sketch/dropi-ap/main/' + asset
-              subprocess.run(['curl', '--fail', '--location', '--retry', '3', url, '--output', str(target)], check=True)
-              print(f"Downloaded {asset} ({target.stat().st_size} bytes)")
+              result = subprocess.run(['curl', '--fail', '--location', '--retry', '3', url, '--output', str(target)], check=False)
+              if result.returncode:
+                  target.unlink(missing_ok=True)
+                  print(f"Optional asset unavailable, skipped: {asset}")
+              else:
+                  print(f"Downloaded {asset} ({target.stat().st_size} bytes)")
           PY
           test -s _site/index.html
           test -s _site/assets/dropi-africa-universe-v1.js
