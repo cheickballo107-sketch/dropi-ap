@@ -1555,6 +1555,10 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 .dropi-shop-verification{display:inline-flex;margin:2px 0 9px;padding:5px 8px;border:1px solid #e8e1d9;border-radius:7px;background:#f8f6f2;color:#746d65;font-size:9px;font-weight:800}
 .boutique-card[hidden]{display:none!important}
 </style>
+
+<style id="dropi-shop-directory-tiers-v1">
+.dropi-shop-tier-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-5px 0 14px;padding:10px 0}.dropi-shop-tier-heading{margin-right:4px;color:#77685c;font-size:11px;font-weight:850}.dropi-shop-tier-filters button{border:1px solid #e8ddd2;border-radius:999px;background:#fff;padding:8px 12px;color:#655344;font-size:11px;font-weight:800;cursor:pointer}.dropi-shop-tier-filters button.active{border-color:#bd633e;background:#fff1e8;color:#a34828}.dropi-shop-tier-badge{display:inline-flex;align-self:flex-start;margin:2px 0 5px;padding:5px 8px;border-radius:7px;background:#f5f0e9;color:#72543c;font-size:10px;font-weight:850}.dropi-shop-tier-badge.premium{background:#f5ecdf;color:#76501f}.dropi-shop-tier-badge.equilibre{background:#eef1ed;color:#4e6654}.dropi-shop-tier-badge.accessible{background:#edf4ef;color:#37634b}.dropi-shop-tier-badge.unknown{background:#f1efed;color:#766e67}@media(max-width:520px){.dropi-shop-tier-filters{gap:6px}.dropi-shop-tier-heading{width:100%}.dropi-shop-tier-filters button{padding:8px 10px;font-size:10px}}
+</style>
 </head>
 <body>
 
@@ -1946,44 +1950,26 @@ function openDropiSpecialty(title,term,specialtyKey){
 let boutiqueSearchTerm='';
 let boutiqueLoadSequence=0;
 let boutiqueCategoryFilter='';
+let boutiqueTierFilter='all';
 async function loadBoutiques(term=''){
- const requestId=++boutiqueLoadSequence;
- boutiqueCategoryFilter='';
- boutiqueSearchTerm=String(term||'');const root=$('boutiquesList'),status=$('boutiquesStatus');if(!root||!status)return;status.textContent='Chargement…';root.replaceChildren();
+ const requestId=++boutiqueLoadSequence;boutiqueCategoryFilter='';boutiqueTierFilter='all';boutiqueSearchTerm=String(term||'');
+ const root=$('boutiquesList'),status=$('boutiquesStatus');if(!root||!status)return;status.textContent='Chargement…';root.replaceChildren();
  if(!db){status.textContent='Service temporairement indisponible';root.textContent='Connexion au catalogue impossible pour le moment.';return}
  try{
-  const {data,error}=await db.rpc('dropi_public_search_shops',{p_search:boutiqueSearchTerm||null,p_limit:60,p_offset:0});
-  if(error)throw error;if(requestId!==boutiqueLoadSequence)return;
-  const shops=Array.isArray(data)?data:[];status.textContent=shops.length+' boutique(s) trouvée(s)';
-  const filterRoot=$('dropiBoutiqueCategoryFilters');
-  let categoryMap=new Map();
-  if(shops.length){
-   const ids=shops.map(x=>x.shop_id).filter(Boolean);
-   const {data:products,error:productsError}=await db.from('dropi_public_products').select('shop_id,category_name').in('shop_id',ids);
-   if(productsError)console.warn('Catégories des boutiques indisponibles:',productsError);
-   else (products||[]).forEach(product=>{const category=String(product.category_name||'').trim();if(!category)return;const key=product.shop_id;if(!categoryMap.has(key))categoryMap.set(key,new Set());categoryMap.get(key).add(category)});
-  }
-  const categories=[...new Set([...categoryMap.values()].flatMap(set=>[...set]))].sort((a,b)=>a.localeCompare(b,'fr'));
-  if(filterRoot){
-   filterRoot.replaceChildren();
-   const all=document.createElement('button');all.type='button';all.className='active';all.textContent='Toutes les catégories';all.addEventListener('click',()=>{boutiqueCategoryFilter='';filterRoot.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===all));root.querySelectorAll('.boutique-card').forEach(card=>card.hidden=false);const visible=root.querySelectorAll('.boutique-card:not([hidden])').length;status.textContent=visible+' boutique(s) affichée(s)'});filterRoot.append(all);
-   categories.forEach(category=>{const button=document.createElement('button');button.type='button';button.textContent=category;button.addEventListener('click',()=>{boutiqueCategoryFilter=category;filterRoot.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));let visible=0;root.querySelectorAll('.boutique-card').forEach(card=>{const show=card.dataset.categories.split('|').includes(category);card.hidden=!show;if(show)visible++});status.textContent=visible+' boutique(s) dans « '+category+' »'});filterRoot.append(button)});
-  }
-  if(!shops.length){const empty=document.createElement('div');empty.className='notice';empty.textContent=boutiqueSearchTerm?'Aucune boutique publiée ne correspond encore à cette spécialité. Essayez une autre catégorie.':'Les marchands arrivent bientôt. Dès qu’une boutique aura publié ses premiers articles, elle apparaîtra ici.';root.append(empty);return}
-  for(const shop of shops){
-   const shopCategories=[...(categoryMap.get(shop.shop_id)||[])];const card=document.createElement('article');card.className='boutique-card';card.dataset.categories=shopCategories.join('|');
-   const mark=document.createElement('div');mark.className='boutique-mark';mark.textContent=(shop.shop_name||'D').trim().slice(0,1).toLocaleUpperCase('fr');
-   const body=document.createElement('div');body.className='boutique-card-body';const name=document.createElement('h3');name.textContent=shop.shop_name||'Boutique DROPI';
-   const desc=document.createElement('p');desc.textContent=shop.shop_description||'Découvrez les articles publiés par ce marchand.';
-   const tags=document.createElement('div');tags.className='dropi-shop-tags';
-   shopCategories.slice(0,3).forEach(category=>{const tag=document.createElement('span');tag.textContent=category;tags.append(tag)});
-   const verification=document.createElement('span');verification.className='dropi-shop-verification';verification.textContent='Certification non renseignée';
-   const count=document.createElement('small');count.textContent=Number(shop.published_products_count||0)+' article(s) disponible(s)';
-   const action=document.createElement('button');action.className='btn orange';action.textContent='Voir les articles →';action.addEventListener('click',()=>openBoutiqueProducts(shop.shop_id,shop.shop_name,shop));
-   body.append(name,desc,tags,verification,count,action);card.append(mark,body);root.append(card);
-  }
-  if(boutiqueCategoryFilter){root.querySelectorAll('.boutique-card').forEach(card=>card.hidden=!card.dataset.categories.split('|').includes(boutiqueCategoryFilter))}
- }catch(e){if(requestId!==boutiqueLoadSequence)return;console.error('DROPI boutiques:',e);status.textContent='Boutiques indisponibles';const msg=document.createElement('div');msg.className='notice';msg.textContent='Impossible de charger les boutiques pour le moment. Réessayez dans un instant.';root.append(msg)}
+  const {data,error}=await db.rpc('dropi_public_search_shops',{p_search:boutiqueSearchTerm||null,p_limit:60,p_offset:0});if(error)throw error;if(requestId!==boutiqueLoadSequence)return;
+  const shops=Array.isArray(data)?data:[],filterRoot=$('dropiBoutiqueCategoryFilters');let categoryMap=new Map(),priceMap=new Map();
+  if(shops.length){const ids=shops.map(x=>x.shop_id).filter(Boolean);const {data:rows,error:rowsError}=await db.from('dropi_public_products').select('shop_id,category_name,price').in('shop_id',ids);if(rowsError)console.warn('Métadonnées boutiques indisponibles:',rowsError);else(rows||[]).forEach(p=>{const id=p.shop_id,cat=String(p.category_name||'').trim();if(cat){if(!categoryMap.has(id))categoryMap.set(id,new Set());categoryMap.get(id).add(cat)}const price=p.price===null||p.price===undefined||String(p.price).trim()===''?NaN:Number(p.price);if(Number.isFinite(price)&&price>=0){if(!priceMap.has(id))priceMap.set(id,[]);priceMap.get(id).push(price)}})}
+  const averages=shops.map(x=>{const a=priceMap.get(x.shop_id)||[];return a.length?a.reduce((n,v)=>n+v,0)/a.length:null}).filter(v=>v!==null).sort((a,b)=>a-b),unique=[...new Set(averages)],low=unique.length?unique[Math.max(0,Math.ceil(unique.length/3)-1)]:null,mid=unique.length?unique[Math.max(0,Math.ceil(unique.length*2/3)-1)]:null,tierMap=new Map();
+  shops.forEach(x=>{const a=priceMap.get(x.shop_id)||[];const avg=a.length?a.reduce((n,v)=>n+v,0)/a.length:null;tierMap.set(x.shop_id,avg===null?'unknown':unique.length===1||avg<=low?'accessible':avg<=mid?'equilibre':'premium')});
+  const categories=[...new Set([...categoryMap.values()].flatMap(x=>[...x]))].sort((a,b)=>a.localeCompare(b,'fr'));
+  let tierRoot=$('dropiBoutiqueTierFilters');if(!tierRoot&&filterRoot){tierRoot=document.createElement('div');tierRoot.id='dropiBoutiqueTierFilters';tierRoot.className='dropi-shop-tier-filters';tierRoot.setAttribute('aria-label','Gamme de prix des boutiques');filterRoot.insertAdjacentElement('afterend',tierRoot)}
+  const apply=()=>{let count=0;root.querySelectorAll('.boutique-card').forEach(card=>{const okCat=!boutiqueCategoryFilter||card.dataset.categories.split('|').includes(boutiqueCategoryFilter),okTier=boutiqueTierFilter==='all'||card.dataset.priceTier===boutiqueTierFilter;card.hidden=!(okCat&&okTier);if(!card.hidden)count++});status.textContent=count+' boutique(s) affichée(s)'+(boutiqueCategoryFilter?' · '+boutiqueCategoryFilter:'')+(boutiqueTierFilter!=='all'?' · '+({accessible:'Prix accessibles',equilibre:'Milieu de gamme',premium:'Haut de gamme',unknown:'Prix à préciser'}[boutiqueTierFilter]||''):'')};
+  if(filterRoot){filterRoot.replaceChildren();[['Toutes les catégories',''],...categories.map(x=>[x,x])].forEach(([label,value])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.classList.toggle('active',!value);b.addEventListener('click',()=>{boutiqueCategoryFilter=value;filterRoot.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));apply()});filterRoot.append(b)})}
+  if(tierRoot){tierRoot.replaceChildren();const label=document.createElement('span');label.className='dropi-shop-tier-heading';label.textContent='Gamme de prix indicative';tierRoot.append(label);[['Toutes','all'],['Accessible','accessible'],['Milieu de gamme','equilibre'],['Haut de gamme','premium'],['Prix à préciser','unknown']].forEach(([text,value])=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.classList.toggle('active',value==='all');b.addEventListener('click',()=>{boutiqueTierFilter=value;tierRoot.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));apply()});tierRoot.append(b)})}
+  if(!shops.length){status.textContent='Aucune boutique trouvée';const empty=document.createElement('div');empty.className='notice';empty.textContent=boutiqueSearchTerm?'Aucune boutique ne correspond à cette recherche.':'Les boutiques apparaîtront ici dès la publication de leurs premiers articles.';root.append(empty);return}
+  shops.forEach(shop=>{const cats=[...(categoryMap.get(shop.shop_id)||[])],tier=tierMap.get(shop.shop_id)||'unknown',labels={accessible:'Prix accessibles',equilibre:'Milieu de gamme',premium:'Haut de gamme',unknown:'Gamme à préciser'};const card=document.createElement('article');card.className='boutique-card';card.dataset.categories=cats.join('|');card.dataset.priceTier=tier;const mark=document.createElement('div');mark.className='boutique-mark';mark.textContent=(shop.shop_name||'D').trim().slice(0,1).toLocaleUpperCase('fr');const body=document.createElement('div');body.className='boutique-card-body';const name=document.createElement('h3');name.textContent=shop.shop_name||'Boutique DROPI';const desc=document.createElement('p');desc.textContent=shop.shop_description||'Découvrez les articles publiés par ce marchand.';const tags=document.createElement('div');tags.className='dropi-shop-tags';cats.slice(0,3).forEach(cat=>{const tag=document.createElement('span');tag.textContent=cat;tags.append(tag)});const tierBadge=document.createElement('span');tierBadge.className='dropi-shop-tier-badge '+tier;tierBadge.textContent=labels[tier]+' · indicatif';const verification=document.createElement('span');verification.className='dropi-shop-verification';verification.textContent='Certification non renseignée';const count=document.createElement('small');count.textContent=Number(shop.published_products_count||0)+' article(s) disponible(s)';const action=document.createElement('button');action.className='btn orange';action.textContent='Voir les articles →';action.addEventListener('click',()=>openBoutiqueProducts(shop.shop_id,shop.shop_name,shop));body.append(name,desc,tags,tierBadge,verification,count,action);card.append(mark,body);root.append(card)});
+  apply();
+ }catch(e){if(requestId!==boutiqueLoadSequence)return;console.error('DROPI boutiques:',e);status.textContent='Boutiques indisponibles';const msg=document.createElement('div');msg.className='notice';msg.textContent='Impossible de charger les boutiques pour le moment. Réessayez.';root.append(msg)}
 }
 let currentBoutiqueRows=[];
 let currentBoutiqueName='';
