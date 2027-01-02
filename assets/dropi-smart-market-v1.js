@@ -37,3 +37,43 @@ function render(){
 function boot(){install();let attempts=0;const timer=setInterval(()=>{attempts++;if(typeof products!=='undefined'&&Array.isArray(products)&&products.length){render();clearInterval(timer)}if(attempts>=30)clearInterval(timer)},1000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+
+
+/* DROPI · Panier familial multi-vendeurs — prévisualisation sans commande */
+(()=> {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const money=n=>Math.round(n).toLocaleString('fr-FR')+' FCFA';
+ function install(){
+  const host=$('dropiProvisionPlanner');if(!host||$('dropi-family-smart-basket'))return;
+  const box=document.createElement('section');box.id='dropi-family-smart-basket';box.className='dropi-family-basket';
+  box.innerHTML='<div class="kicker">DROPI · PANIER FAMILIAL INTELLIGENT</div><h3>Préparer les achats auprès de plusieurs vendeurs</h3><p class="dropi-family-note">DROPI rassemble les ingrédients des plats sélectionnés, évite les doublons, propose les offres disponibles et répartit la liste par vendeur. Rien n’est commandé ni payé depuis cette simulation.</p><button type="button" class="btn orange" id="dropiBuildFamilyBasket">Construire mon panier familial</button><div id="dropiFamilyBasketResults" aria-live="polite"></div>';
+  host.insertAdjacentElement('afterend',box);$('dropiBuildFamilyBasket').addEventListener('click',build);
+ }
+ function catalog(){return Array.isArray(window.products)?window.products:(typeof products!=='undefined'&&Array.isArray(products)?products:[])}
+ function recipeList(){const source=Array.isArray(window.dropiRecipes)?window.dropiRecipes:(typeof dropiRecipes!=='undefined'&&Array.isArray(dropiRecipes)?dropiRecipes:[]);return [...document.querySelectorAll('#provisionRecipeChoices input:checked')].map(i=>source.find(r=>String(r.id)===String(i.value))).filter(Boolean)}
+ function build(){
+  const out=$('dropiFamilyBasketResults');out.replaceChildren();const recipes=recipeList();
+  if(!recipes.length){out.textContent='Sélectionnez d’abord au moins un plat dans les recettes du Marché du mois.';return}
+  const ingredients=new Map();recipes.forEach(r=>(r.ingredients||[]).forEach(pair=>{const name=String(pair[0]||'').trim(),query=String(pair[1]||pair[0]||'').trim(),key=norm(name);if(key&&!ingredients.has(key))ingredients.set(key,{name,query})}));
+  const productsList=catalog();if(!productsList.length){out.textContent='Le catalogue n’est pas encore chargé. Réessayez après son chargement.';return}
+  const rows=[...ingredients.values()].map(item=>{const q=norm(item.query);const offers=productsList.filter(p=>{const name=norm([p.name,p.brand,p.category_name,p.description].join(' '));const price=p.price===null||p.price===undefined||String(p.price).trim()===''?NaN:Number(p.price);const stock=p.stock===null||p.stock===undefined||String(p.stock).trim()===''?null:Number(p.stock);return q&&name&&q.split(' ').some(w=>w.length>2&&name.includes(w))&&Number.isFinite(price)&&price>=0&&stock!==0}).map(p=>({p,price:Number(p.price),shop:String(p.shop_name||p.shop?.name||'Vendeur non précisé'),unit:String(p.unit||p.unit_name||p.measurement_unit||p.attributes?.dropi_packaging?.sale_unit_label||'Conditionnement non précisé'),stock:p.stock===null||p.stock===undefined||String(p.stock).trim()===''?null:Number(p.stock)})).sort((a,b)=>a.price-b.price);return {...item,offers,selected:0,qty:offers.length?1:0}});
+  const title=document.createElement('h4');title.textContent='Votre sélection regroupée';out.append(title);
+  const note=document.createElement('p');note.className='dropi-family-note';note.textContent=rows.length+' ingrédient(s) uniques après suppression des doublons. Quantité initiale : un conditionnement par ingrédient, à ajuster selon les besoins réels.';out.append(note);
+  const list=document.createElement('div');list.className='dropi-family-lines';out.append(list);
+  function draw(){list.replaceChildren();const groups=new Map();rows.forEach((r,index)=>{const chosen=r.offers[r.selected],seller=chosen?chosen.shop:'À trouver';if(!groups.has(seller))groups.set(seller,[]);groups.get(seller).push({r,index,chosen})});let total=0;
+   groups.forEach((items,seller)=>{const group=document.createElement('section');group.className='dropi-family-seller';const h=document.createElement('h4');h.textContent=seller;group.append(h);
+    items.forEach(({r,chosen})=>{const line=document.createElement('div');line.className='dropi-family-line';const info=document.createElement('div'),name=document.createElement('b'),detail=document.createElement('small');name.textContent=r.name;detail.textContent=chosen?chosen.p.name+' · '+chosen.unit+' · '+(chosen.stock===null?'stock non renseigné':'stock '+chosen.stock):'Produit manquant : aucune offre avec prix publié et stock disponible';info.append(name,detail);line.append(info);
+     if(chosen){if(r.offers.length>1){const select=document.createElement('select');select.setAttribute('aria-label','Choisir le vendeur pour '+r.name);r.offers.forEach((o,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=o.shop+' — '+money(o.price);select.append(option)});select.value=String(r.selected);select.addEventListener('change',()=>{r.selected=Number(select.value);draw()});line.append(select)}
+      const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value=String(r.qty);qty.setAttribute('aria-label','Nombre de conditionnements pour '+r.name);if(chosen.stock!==null)qty.max=String(chosen.stock);qty.addEventListener('change',()=>{let n=Math.max(0,Math.floor(Number(qty.value)||0));if(chosen.stock!==null)n=Math.min(n,chosen.stock);r.qty=n;draw()});line.append(qty);const subtotal=chosen.price*r.qty;total+=subtotal;const price=document.createElement('strong');price.textContent=money(subtotal);line.append(price)}
+     group.append(line)});list.append(group)});
+   const summary=document.createElement('div');summary.className='dropi-family-summary';const sum=document.createElement('strong');sum.textContent='Total estimatif des produits tarifés : '+money(total);summary.append(sum);
+   const missing=rows.filter(r=>!r.offers.length);const info=document.createElement('p');info.textContent=missing.length?missing.length+' produit(s) sans offre exploitable : '+missing.map(r=>r.name).join(', ')+'. Le total est incomplet.':'Tous les ingrédients disposent d’au moins une offre avec prix publié.';summary.append(info);
+   const sellers=new Set(rows.filter(r=>r.offers.length&&r.qty>0).map(r=>r.offers[r.selected].shop));const split=document.createElement('p');split.textContent=sellers.size+' vendeur(s) dans cette simulation. Les frais de livraison ne sont pas inclus.';summary.append(split);
+   const safety=document.createElement('p');safety.textContent='Préparation uniquement : aucune commande, substitution, dépense ou modification de commande sans validation explicite du client.';summary.append(safety);list.append(summary)}
+  draw();
+ }
+ function boot(){install();let tries=0;const timer=setInterval(()=>{tries++;install();if($('dropi-family-smart-basket')||tries>=20)clearInterval(timer)},500)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
