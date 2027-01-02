@@ -7,6 +7,13 @@ const $=s=>document.querySelector(s);
 const byId=id=>document.getElementById(id);
 let focus=false;
 const css=`
+.dropi-rider-voice-tools{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+.dropi-rider-voice-tools button{min-height:48px;padding:0 15px;border:1px solid #dfe7e0;border-radius:13px;background:#fff;color:#284333;font-size:12px;font-weight:900}
+.dropi-rider-voice-tools button.primary{border-color:#e96a36;background:#e96a36;color:#fff}
+.dropi-rider-voice-tools button:disabled{opacity:.55}
+.dropi-rider-voice-hint{align-self:center;color:#77837a;font-size:10px;line-height:1.5}
+@media(max-width:420px){.dropi-rider-voice-tools button{flex:1 1 135px}}
+
 #view-deliverer-space{--rider-ink:#182820;--rider-muted:#718078;--rider-orange:#f16b32;--rider-line:rgba(31,54,42,.11);color:var(--rider-ink)}
 #view-deliverer-space .driver-head{position:relative;overflow:hidden;border:1px solid rgba(220,235,226,.9)!important;border-radius:26px!important;padding:clamp(22px,4vw,38px)!important;background:radial-gradient(circle at 88% 12%,rgba(244,161,103,.22),transparent 32%),linear-gradient(125deg,#102b21,#1d4433 58%,#294c3c)!important;color:#fff;box-shadow:0 18px 48px rgba(18,46,32,.13)}
 #view-deliverer-space .driver-head .kicker{color:#f7b88f;letter-spacing:1.8px;font-weight:900}
@@ -82,6 +89,11 @@ function addCockpit(){
  shortcuts.forEach(([g,t,d,id])=>{const b=el('button','dropi-rider-quick');b.type='button';b.append(el('span','glyph',g),el('b','',t),el('small','',d));b.addEventListener('click',()=>{const target=byId(id);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})});quick.append(b)});
  cockpit.insertAdjacentElement('afterend',quick);
  const toggle=el('button','dropi-rider-focus-toggle','◉  Mode concentration — sécuriser l’écran avant de rouler');toggle.type='button';toggle.addEventListener('click',()=>setFocus(true));quick.insertAdjacentElement('afterend',toggle);
+ const voice=el('div','dropi-rider-voice-tools');const speak=el('button','primary','🔊 Écouter mon résumé');speak.type='button';const stopVoice=el('button','','■ Arrêter la lecture');stopVoice.type='button';stopVoice.disabled=true;const hint=el('span','dropi-rider-voice-hint','Lecture vocale à utiliser à l’arrêt. Aucun ordre de mission n’est créé par la voix.');voice.append(speak,stopVoice,hint);toggle.insertAdjacentElement('afterend',voice);
+ const stopSpeech=()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();stopVoice.disabled=true;speak.disabled=false};
+ speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){hint.textContent='La lecture vocale n’est pas disponible sur cet appareil.';return}stopSpeech();const parts=[byId('delivererStatus')?.textContent,byId('delivererNegotiations')?.innerText,byId('delivererMissions')?.innerText,byId('delivererPaymentsStatus')?.textContent,byId('delivererPayments')?.innerText].map(x=>String(x||'').replace(/\\s+/g,' ').trim()).filter(Boolean);const summary=parts.join('. ').slice(0,4200);if(!summary){hint.textContent='Aucune information de mission à lire pour le moment.';return}const utterance=new SpeechSynthesisUtterance('Résumé DROPI livreur. '+summary);utterance.lang='fr-FR';utterance.rate=.92;utterance.onend=stopSpeech;utterance.onerror=stopSpeech;speak.disabled=true;stopVoice.disabled=false;window.speechSynthesis.speak(utterance)});
+ stopVoice.addEventListener('click',stopSpeech);
+ root.addEventListener('click',e=>{if(e.target.closest('#delivererOnline,#delivererOffline,#delivererRefresh'))stopSpeech()});
  const shade=el('div','dropi-rider-focus-shade');shade.innerHTML='<div class="dropi-rider-focus-panel"><div class="focus-icon">🏍️</div><div class="dropi-rider-eyebrow" style="color:#f5b18b">DROPI DELIVERY · MODE CONCENTRATION</div><h2>Les yeux sur la route.</h2><p>Votre écran est volontairement mis de côté. Ne touchez pas au téléphone pendant que vous conduisez. Arrêtez-vous dans un endroit sûr avant de consulter une mission ou une carte.</p><button type="button" id="dropiRiderExitFocus">Je suis stationné · reprendre</button></div>';
  root.append(shade);byId('dropiRiderExitFocus').addEventListener('click',()=>setFocus(false));
  const workspace=byId('delivererWorkspace');if(workspace){const h=workspace.querySelector('.seller-panel');if(h){const safe=el('div','dropi-rider-safety-note');safe.append(el('span','','⚠'),(()=>{const x=el('div');x.append(el('b','','Utilisation à l’arrêt uniquement'),el('span','','Les boutons de mission, les offres et les preuves de livraison doivent être utilisés lorsque la moto est immobilisée dans un lieu sûr.'));return x})());h.prepend(safe)}}
