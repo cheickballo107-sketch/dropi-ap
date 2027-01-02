@@ -8,16 +8,18 @@
     tissus: 'https://www.seamstars.com/assets/blog/african_fabrics_guide.webp',
     bijoux: 'https://images.squarespace-cdn.com/content/v1/5f17619b983c685c7b863b59/1603319009647-UPDHE3GLCRKSA0DO8HSF/resized%2Bbraceletsstill.jpg',
     chaussures: 'https://nyotakazuri.com/cdn/shop/files/WhatsApp_Image_2025-09-19_at_17.16.45_34c74d39.jpg?v=1758614678',
-    artisanat: 'https://drctourism.com/assets/experience-kuba-artisan-C7iG0mIX.jpg',
+    artisanat: 'https://images.goway.com/production/hero_image/AdobeStock_275450759.jpeg',
     festival: 'https://s.yimg.com/ny/api/res/1.2/WNdQ1cLe.7OD2La5HgqXeA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/euronews_us_news_articles_566/3f0d490194f85b99ea10d542674744c9',
     kente: 'https://www.mgkente.com/cdn/shop/collections/323.jpg?v=1690130967',
     terroir: 'https://savannahsoulfruits.com/cdn/shop/files/small.jpg?v=1768728358&width=3840',
     beaute: 'https://cdn.24.co.za/files/Cms/General/d/562/c0c218cffe2746e5ba3d38dc3b0ef462.jpg',
     maison: 'https://www.dilwana.com/cdn/shop/files/Handcrafted_Nile_Amphora_by_Dilwana_5.jpg?v=1755091474&width=720',
-    musique: 'https://www.pabsttheatergroup.com/assets/img/2024.11.11-V-Habib-Koite500x500-Web-Thumbnail-cb2069f751.png',
-    cuisine: 'https://media.assettype.com/outlooktraveller%2F2026-02-24%2Fdaohs0tq%2FTo_order_contact_0714678114_or_visit_our_website_www_marikiti_Mombasa_com_Payment_option_cash_on.jpg?auto=format%2Ccompress&w=640',
+    musique: 'https://res.cloudinary.com/jerrick/image/upload/v1745080715/6803d18aa86ed7001d763cc7.png',
+    cuisine: 'https://www.africanewstracker.com/sites/default/files/2025-05/African%20utensils.jpg',
     soin: 'https://d2j6dbq0eux0bg.cloudfront.net/images/89847032/4151413376.jpg',
-    vannerie: 'https://www.dilwana.com/cdn/shop/files/Handcrafted_Nile_Amphora_by_Dilwana_5.jpg?v=1755091474&width=720'
+    jeux: 'https://www.africaheartwoodproject.org/wp-content/uploads/2016/08/OWAE_1.jpg',
+    cadeaux: 'https://www.reflektiondesign.com/cdn/shop/files/small-african-decor-gift-baskets_d0c233c5-a269-4e5d-b585-4630a06dd3ea_1024x1024.jpg?v=1734737162',
+    vannerie: 'https://rufinadesigns.com/cdn/shop/articles/how-long-do-bolga-baskets-last-1_1200x800.jpg?v=1723474982'
   };
 
   const css = [
@@ -114,8 +116,8 @@
     {name:'Instruments de musique',tag:'Sons du continent',desc:'Djembés, koras, balafons, tambours, shakers et accessoires de musiciens.',query:'instruments musique traditionnels africains djembé kora balafon tambour',img:IMG.musique,alt:'Musiciens africains jouant de la kora du balafon et du djembé'},
     {name:'Cuisine & ustensiles',tag:'Cuisine traditionnelle',desc:'Mortiers, pilons, bols en terre, cuillères en bois, plateaux et accessoires de service.',query:'ustensiles cuisine africaine mortier pilon bois bol terre cuillère artisanale',img:IMG.cuisine,alt:'Ustensiles de cuisine et paniers artisanaux africains'},
     {name:'Vannerie & rangement',tag:'Fibres naturelles',desc:'Paniers Bolga, corbeilles, nattes, éventails, sacs tressés et rangements en raphia.',query:'vannerie africaine panier bolga raphia nattes éventails sacs tressés',img:IMG.vannerie,alt:'Vannerie africaine et objets tressés en fibres naturelles'},
-    {name:'Jeux, livres & enfance',tag:'Transmission',desc:'Awalé, jeux traditionnels, poupées en tissu, livres jeunesse et cartes de langues africaines.',query:'jeux traditionnels africains awalé poupées tissu livres enfants langues africaines',img:IMG.artisanat,alt:'Objets artisanaux et créations culturelles africaines'},
-    {name:'Cadeaux & pièces uniques',tag:'Créations personnalisées',desc:'Coffrets découverte, objets gravés, souvenirs de villes, cadeaux d’entreprise et pièces sur commande.',query:'cadeaux africains artisanaux coffrets découverte souvenirs personnalisés objets gravés',img:IMG.bijoux,alt:'Cadeaux artisanaux et objets africains faits main'}
+    {name:'Jeux, livres & enfance',tag:'Transmission',desc:'Awalé, jeux traditionnels, poupées en tissu, livres jeunesse et cartes de langues africaines.',query:'jeux traditionnels africains awalé poupées tissu livres enfants langues africaines',img:IMG.jeux,alt:'Jeu traditionnel africain awalé en bois sculpté'},
+    {name:'Cadeaux & pièces uniques',tag:'Créations personnalisées',desc:'Coffrets découverte, objets gravés, souvenirs de villes, cadeaux d’entreprise et pièces sur commande.',query:'cadeaux africains artisanaux coffrets découverte souvenirs personnalisés objets gravés',img:IMG.cadeaux,alt:'Coffret de cadeaux artisanaux africains dans un panier tressé'}
   ];
 
   const countries=[
