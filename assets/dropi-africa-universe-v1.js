@@ -8,8 +8,8 @@
     tissus: 'https://www.seamstars.com/assets/blog/african_fabrics_guide.webp',
     bijoux: 'https://images.squarespace-cdn.com/content/v1/5f17619b983c685c7b863b59/1603319009647-UPDHE3GLCRKSA0DO8HSF/resized%2Bbraceletsstill.jpg',
     chaussures: 'https://nyotakazuri.com/cdn/shop/files/WhatsApp_Image_2025-09-19_at_17.16.45_34c74d39.jpg?v=1758614678',
-    artisanat: 'https://images.goway.com/production/hero_image/AdobeStock_275450759.jpeg?VersionId=VH0CYUqq1.riiyNEYd407afkrufZMwqi',
-    festival: 'https://site.finab.bj/_next/image?q=75&url=%2Fstorage%2Fuploads%2Factuality%2F5.png&w=3840',
+    artisanat: 'https://www.lemagvoyage.fr/content/images/thumbnail/bba5017d-3300-4c7e-9bae-5df34bb24af1-1.png',
+    festival: 'https://idsb.tmgrup.com.tr/ly/uploads/images/2024/08/09/340786.jpg',
     kente: 'https://www.mgkente.com/cdn/shop/collections/323.jpg?v=1690130967'
   };
 
@@ -31,7 +31,7 @@
     '#view-africa .af27-heading p{max-width:450px;margin:0;color:var(--af-muted);font-size:11px;line-height:1.65}',
     '#view-africa .af27-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}',
     '#view-africa .af27-card{position:relative;min-height:270px;overflow:hidden;border:0;border-radius:16px;background:#35463b;color:#fff;isolation:isolate;cursor:pointer;text-align:left;padding:0}',
-    '#view-africa .af27-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}',
+    '#view-africa .af27-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease;background:linear-gradient(135deg,#203d30,#b16a3b 55%,#d7a653)}',
     '#view-africa .af27-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(13,24,19,.9),rgba(13,24,19,.02) 78%)}',
     '#view-africa .af27-card:hover img{transform:scale(1.045)}',
     '#view-africa .af27-card-copy{position:absolute;left:0;right:0;bottom:0;padding:18px}',
@@ -39,7 +39,7 @@
     '#view-africa .af27-card-copy strong{display:block;font:700 22px/1.1 Georgia,serif}',
     '#view-africa .af27-card-copy span{display:block;margin-top:7px;color:#f1eee7;font-size:10px;line-height:1.55}',
     '#view-africa .af27-culture{display:grid;grid-template-columns:1.12fr .88fr;min-height:350px;overflow:hidden;border-radius:20px;background:#203d30;color:#fff}',
-    '#view-africa .af27-culture-photo{min-height:350px;background:url("'+IMG.festival+'") center 38%/cover}',
+    '#view-africa .af27-culture-photo{min-height:350px;background-color:#314638;background-image:url("'+IMG.festival+'"),linear-gradient(135deg,#203d30,#b16a3b 55%,#d7a653);background-position:center 38%,center;background-size:cover,cover;background-repeat:no-repeat}',
     '#view-africa .af27-culture-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vw,42px)}',
     '#view-africa .af27-culture-copy h2{margin:9px 0 12px;color:#fff;font:700 clamp(27px,3.5vw,42px)/1.04 Georgia,serif}',
     '#view-africa .af27-culture-copy p{margin:0;color:#e5e8df;font-size:12px;line-height:1.8}',
