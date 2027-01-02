@@ -1808,7 +1808,7 @@ function openPortalSection(requiredRole,targetId){
  window.setTimeout(()=>target.classList.remove('portal-focus'),1500);
 }
 function openLogin(){$('loginOverlay').classList.add('open');$('loginMessage').textContent=''}function closeLogin(){$('loginOverlay').classList.remove('open')}function closeWelcome(){const panel=$('welcomeOverlay');if(panel)panel.classList.remove('open');try{localStorage.setItem('dropi_intro_seen_v20','1')}catch(e){}}function showFirstVisit(){try{if(localStorage.getItem('dropi_intro_seen_v20')!=='1')window.setTimeout(()=>{$('welcomeOverlay')?.classList.add('open')},1450)}catch(e){}}
-function productPhoto(p){let v=p.image_urls||p.image_url||p.photo_url||p.cover_image||p.image||p.thumbnail_url||p.images;if(Array.isArray(v))v=v.find(x=>typeof x==='string'&&x.trim())||v[0];if(v&&typeof v==='object')v=v.url||v.publicUrl||v.public_url||v.src;return typeof v==='string'&&/^https?:\/\//i.test(v.trim())?v.trim():''}
+function productPhotos(p){const raw=p.image_urls||p.images||p.image_url||p.photo_url||p.cover_image||p.image||p.thumbnail_url||[];const values=Array.isArray(raw)?raw:[raw];return [...new Set(values.map(v=>{if(v&&typeof v==='object')v=v.url||v.publicUrl||v.public_url||v.src;return typeof v==='string'&&/^https?:\/\//i.test(v.trim())?v.trim():''}).filter(Boolean))]}function productPhoto(p){return productPhotos(p)[0]||''}
 async function createOrderForProduct(product,button){
  if(!db||!product?.id||!product?.shop_id){alert('Ce produit ne peut pas être commandé pour le moment.');return}
  if(!currentUser||currentProfile?.role!=='buyer'){
@@ -3757,10 +3757,17 @@ async function dropiOpenBoutiques(event){
  window.openDropiProductDetails=function(p){
   if(!p)return;previousFocus=document.activeElement;content.replaceChildren();
   const body=document.createElement('div');body.className='dropi-product-detail-body';
-  const visual=document.createElement('div');visual.className='dropi-product-detail-visual';
-  const src=productPhoto(p);
-  if(src){const img=document.createElement('img');img.src=src;img.alt='Photo de '+(p.name||'ce produit');img.loading='eager';img.addEventListener('error',()=>{visual.replaceChildren();const placeholder=document.createElement('div');placeholder.className='dropi-detail-placeholder';placeholder.textContent='Photo indisponible';visual.append(placeholder)},{once:true});visual.append(img)}
-  else{const placeholder=document.createElement('div');placeholder.className='dropi-detail-placeholder';placeholder.textContent='Photo à ajouter par la boutique';visual.append(placeholder)}
+  const visual=document.createElement('div');visual.className='dropi-product-detail-visual dropi-product-gallery-v1';
+  const photos=productPhotos(p);let photoIndex=0;
+  const image=document.createElement('img');image.alt='Photo de '+(p.name||'ce produit');image.loading='eager';
+  const placeholder=document.createElement('div');placeholder.className='dropi-detail-placeholder';placeholder.textContent='Photo à ajouter par la boutique';
+  const counter=document.createElement('span');counter.className='dropi-gallery-counter';
+  const previous=document.createElement('button');previous.type='button';previous.className='dropi-gallery-arrow previous';previous.textContent='‹';previous.setAttribute('aria-label','Photo précédente');
+  const next=document.createElement('button');next.type='button';next.className='dropi-gallery-arrow next';next.textContent='›';next.setAttribute('aria-label','Photo suivante');
+  const paintPhoto=()=>{if(!photos.length){visual.replaceChildren(placeholder);return}image.src=photos[photoIndex];image.alt='Photo '+(photoIndex+1)+' sur '+photos.length+' de '+(p.name||'ce produit');counter.textContent=(photoIndex+1)+' / '+photos.length;previous.hidden=photos.length<2;next.hidden=photos.length<2;counter.hidden=photos.length<2;visual.replaceChildren(image,previous,next,counter)};
+  previous.addEventListener('click',()=>{photoIndex=(photoIndex-1+photos.length)%photos.length;paintPhoto()});
+  next.addEventListener('click',()=>{photoIndex=(photoIndex+1)%photos.length;paintPhoto()});
+  image.addEventListener('error',()=>{visual.replaceChildren(placeholder)},{once:true});paintPhoto();
   const info=document.createElement('div');info.className='dropi-product-detail-info';
   const kicker=document.createElement('div');kicker.className='kicker';kicker.textContent=String(p.category_name||p.category||'ARTICLE DROPI');
   const title=document.createElement('h2');title.id='dropiProductDetailTitle';title.textContent=p.name||'Produit';
@@ -3782,4 +3789,14 @@ async function dropiOpenBoutiques(event){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeDetails()});
 })();
 </script>
-</body></html>
+
+<style id="dropi-product-gallery-v1">
+.dropi-product-gallery-v1{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dropi-product-gallery-v1>img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+.dropi-gallery-arrow{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:40px;height:40px;border:1px solid #ffffff80;border-radius:50%;background:#241d18b8;color:white;font-size:29px;line-height:1;cursor:pointer}
+.dropi-gallery-arrow.previous{left:12px}.dropi-gallery-arrow.next{right:12px}
+.dropi-gallery-arrow[hidden],.dropi-gallery-counter[hidden]{display:none}
+.dropi-gallery-counter{position:absolute;right:12px;bottom:12px;padding:6px 10px;border:1px solid #ffffff66;border-radius:999px;background:#241d18c9;color:#fff;font-size:11px;font-weight:850}
+.dropi-gallery-arrow:focus-visible{outline:3px solid #d98b68;outline-offset:3px}
+@media(max-width:650px){.dropi-product-gallery-v1>img{min-height:220px;max-height:34vh}}
+</style>\n</body></html>
