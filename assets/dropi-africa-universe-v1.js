@@ -58,7 +58,7 @@
     '@media(max-width:760px){#view-africa .af27-hero{min-height:430px;border-radius:18px;background-position:58% center}#view-africa .af27-hero:before{background:linear-gradient(0deg,rgba(13,25,19,.92),rgba(13,25,19,.12) 100%)}#view-africa .af27-hero-copy{padding:23px}#view-africa .af27-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#view-africa .af27-card{min-height:205px}#view-africa .af27-card-copy{padding:12px}#view-africa .af27-card-copy strong{font-size:18px}#view-africa .af27-culture{grid-template-columns:1fr}#view-africa .af27-culture-photo{min-height:230px}#view-africa .af27-country-row{grid-template-columns:repeat(2,minmax(0,1fr))}#view-africa .af27-heading{align-items:start;flex-direction:column}#view-africa .af27-seller{align-items:flex-start;flex-direction:column}}',
     '@media(max-width:390px){#view-africa .af27-grid{grid-template-columns:1fr 1fr}#view-africa .af27-card{min-height:180px}}',
     '@media(prefers-reduced-motion:reduce){#view-africa .af27-card img{transition:none}}'
-  ].join('\\n');
+  ].join('\n');
   const style=document.createElement('style');style.id='dropi-africa-traditions-2027';style.textContent=css;document.head.appendChild(style);
 
   const categories=[
