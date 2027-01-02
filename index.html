@@ -3405,7 +3405,7 @@ async function dropiOpenBoutiques(event){
       else item.removeAttribute('aria-current');
     });
     window.scrollTo({top:0,behavior:'smooth'});
-    if(['marketplace','brands','watches'].includes(destination)&&typeof loadProducts==='function'){
+    if(['marketplace','brands','watches','cuisine','supermarket'].includes(destination)&&typeof loadProducts==='function'){
       loadProducts();
     }
     if(destination==='cuisine'&&typeof renderDropiRecipes==='function'){
@@ -4051,7 +4051,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
  }
  document.addEventListener('DOMContentLoaded',()=>{
   renderChoices();
-  $('buildProvisionList')?.addEventListener('click',calculate);
+  $('buildProvisionList')?.addEventListener('click',async()=>{if(typeof products!=='undefined'&&!products.length&&typeof loadProducts==='function')await loadProducts();calculate()});
  });
  const oldLoad=window.loadProducts;
  if(typeof oldLoad==='function')window.loadProducts=async function(...args){const result=await oldLoad.apply(this,args);if($('provisionResults')&&!$('provisionResults').children.length){}return result};
