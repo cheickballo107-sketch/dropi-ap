@@ -147,3 +147,9 @@ Commit complémentaire de l'interface : `8d1ffc4ff2b0b2a3a9d308409cc85d8924d4de9
 2. Recherche et filtres des fiches de base.
 3. Renseignement des prix, vendeurs/fournisseurs, unités finales et quantités disponibles.
 4. Activation commerciale uniquement après confirmation des lots et des prix.
+
+
+### Filtres de rayons du supermarché
+- Les filtres ont été séparés pour faciliter les courses : **Fruits**, **Légumes**, **Tubercules**, **Huiles**, en plus des rayons déjà présents.
+- Commit : `30604271260b2d22f352868d7f9668b77b71003c6c8284138feaac66f5b71ef8`.
+- Les cartes de base restent non achetables tant que le prix, le fournisseur et le stock n'ont pas été confirmés.
