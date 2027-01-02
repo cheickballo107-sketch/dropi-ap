@@ -4136,7 +4136,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   ['v2RiceOwned','v2Breakfast'].forEach(id=>$(id).addEventListener('change',sync));sync();
   $('v2Calculate').addEventListener('click',calculate);
  }
- function catalog(){return Array.isArray(window.products)?window.products:[]}
+ function catalog(){return typeof products!=='undefined'&&Array.isArray(products)?products:(Array.isArray(window.products)?window.products:[])}
  function findCandidates(query){
   const q=norm(query);if(!q)return [];
   return catalog().map(p=>{const name=norm([p.name,p.description,p.category_name,p.category,p.shop_name].join(' '));const words=q.split(' ').filter(Boolean);const score=words.reduce((n,w)=>n+(name.includes(w)?1:0),0);return {p,score,exact:name.includes(q)}}).filter(x=>x.score>0).sort((a,b)=>Number(b.exact)-Number(a.exact)||b.score-a.score).map(x=>x.p);
@@ -4147,7 +4147,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   if(!Number.isInteger(adults)||!Number.isInteger(children)||people<1||people>100||!Number.isInteger(days)||days<1||days>365||![budget,rice,sauce,breakfast].every(Number.isFinite)||[budget,rice,sauce,breakfast].some(x=>x<0)||!Number.isInteger(meals)){out.textContent='Vérifiez le nombre de personnes, la durée et les budgets.';return}
   const riceOwned=$('v2RiceOwned').checked,includeBreakfast=$('v2Breakfast').checked,reuse=$('v2Reuse').checked;
   const totalParts=(riceOwned?0:rice)+sauce+(includeBreakfast?breakfast:0);
-  const recipes=[...document.querySelectorAll('#provisionRecipeChoices input:checked')].map(i=>(window.dropiRecipes||[]).find(r=>r.id===i.value)).filter(Boolean);
+  const recipeSource=typeof dropiRecipes!=='undefined'&&Array.isArray(dropiRecipes)?dropiRecipes:(Array.isArray(window.dropiRecipes)?window.dropiRecipes:[]);const recipes=[...document.querySelectorAll('#provisionRecipeChoices input:checked')].map(i=>recipeSource.find(r=>r.id===i.value)).filter(Boolean);
   if(!recipes.length){out.textContent='Sélectionnez au moins un plat dans la liste des recettes ci-dessus.';return}
   const items=new Map();
   recipes.forEach(r=>(r.ingredients||[]).forEach(pair=>{const name=pair[0],query=pair[1]||pair[0],key=norm(name);if(!items.has(key))items.set(key,{name,query})}));
