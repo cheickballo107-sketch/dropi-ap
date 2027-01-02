@@ -123,3 +123,27 @@ Commit complémentaire de l'interface : `8d1ffc4ff2b0b2a3a9d308409cc85d8924d4de9
 - Dernier commit de remplacement des photos : `40ea8a200780e68f2042f72e1783a209e8f989e95475b25d484e70e55e74ec8f`.
 - Contrôle automatisé du code source après correction : **82 références photo Unsplash, 82 identifiants distincts, aucun identifiant répété** dans `index.html`.
 - Ce contrôle confirme l'absence de doublons d'identifiants dans le HTML source ; il ne remplace pas le contrôle visuel du chargement réel des images sur Android, iPhone et ordinateur.
+
+
+## Mise à jour — accueil et supermarché (2 janvier 2027)
+
+### Accueil — photos restaurées
+- À la demande du propriétaire, restauration des deux références photo précédemment utilisées sur l'accueil : la grande bannière d'accueil (photo Unsplash `photo-1490481651871-ab68de25d43d`) et la tuile Mode (photo Unsplash `photo-1525507119028-ed4c629a60a3`).
+- La disposition et les textes de l'accueil n'ont pas été modifiés.
+- Commit : `f7d43af35531933da0ec2117712472fb194f393d4162477f73c9626821343e43`.
+
+### Supermarché — catalogue de base préparé
+- Ajout d'une grille de **21 fiches de base** illustrées par des photographies distinctes : pommes de terre, patates douces, bananes douces, bananes plantain, tomates, oignons, carottes, choux, laitue/salade, concombres, piments, aubergines, gombos, manioc, igname, oranges, mangues, ananas, avocats, pastèques et huile de cuisine.
+- L'huile est nommée de façon générique ; son type et sa marque pourront être précisés plus tard.
+- Unités indicatives affichées : kg, pièce, litre, filet, régime ou tas selon le produit.
+- Les prix ne sont pas inventés : chaque fiche indique « Prix à renseigner ».
+- Les fiches de base ne sont pas des annonces vendeurs et ne peuvent pas être achetées comme si le stock était déjà confirmé. Le vendeur/approvisionnement, le lot, la quantité disponible et le prix devront être validés avant activation.
+- Le filtre de recherche du supermarché tient compte des fiches de base tout en continuant à afficher séparément les annonces réelles publiées par les vendeurs.
+- Le catalogue est responsive et les images de produits ont des références différentes ; contrôle du code source : 98 références Unsplash uniques, sans identifiant répété dans l'HTML actuel.
+- Commits supermarché : `22d1bd2198dad40e60d0e4a1c0dc6f8388c6e78096725ee8032e95a98b1461d8`, `feb4f2265c4bf337611c409f0faf8f7d264ccd4d010a93853238bbb5baf0f972`, `36eed1ddfa0b3431b111517f099cab7195e78bbdaa64b2adb3538edad9813328`.
+
+### À vérifier au prochain contrôle
+1. Chargement effectif de chaque photo sur le site publié et sur mobile.
+2. Recherche et filtres des fiches de base.
+3. Renseignement des prix, vendeurs/fournisseurs, unités finales et quantités disponibles.
+4. Activation commerciale uniquement après confirmation des lots et des prix.
