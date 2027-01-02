@@ -4,11 +4,11 @@
   window.__dropiAfricaTraditions2027 = true;
 
   const IMG = {
-    mode: 'https://images.pexels.com/photos/34735729/pexels-photo-34735729/free-photo-of-traditional-african-attire-fashion-portrait.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    mode: 'https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946',
     tissus: 'https://www.seamstars.com/assets/blog/african_fabrics_guide.webp',
     bijoux: 'https://images.squarespace-cdn.com/content/v1/5f17619b983c685c7b863b59/1603319009647-UPDHE3GLCRKSA0DO8HSF/resized%2Bbraceletsstill.jpg',
     chaussures: 'https://nyotakazuri.com/cdn/shop/files/WhatsApp_Image_2025-09-19_at_17.16.45_34c74d39.jpg?v=1758614678',
-    artisanat: 'https://zsxkvszxbhpwnvzxdydv.supabase.co/storage/v1/object/public/generated-images/kie/0c2ff1dd-c4c2-4f82-8ca8-c3d53f56fd61/slot-1-1763583237759.png',
+    artisanat: 'https://www.africanpluralart.com/cdn/shop/products/Chokwe_Mask_Wood_D.R_Congo_African_Art.jpg?v=1737137193',
     festival: 'https://s.yimg.com/ny/api/res/1.2/WNdQ1cLe.7OD2La5HgqXeA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/euronews_us_news_articles_566/3f0d490194f85b99ea10d542674744c9',
     kente: 'https://www.mgkente.com/cdn/shop/collections/323.jpg?v=1690130967',
     terroir: 'https://savannahsoulfruits.com/cdn/shop/files/small.jpg?v=1768728358&width=3840',
@@ -17,7 +17,7 @@
     musique: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=1200&q=85',
     cuisine: 'https://www.africanewstracker.com/sites/default/files/2025-05/African%20utensils.jpg',
     soin: 'https://d2j6dbq0eux0bg.cloudfront.net/images/89847032/4151413376.jpg',
-    jeux: 'https://brocaz.fr/data/medias/photos/084/awale-le-jeu.jpg',
+    jeux: 'https://media-files.abidjan.net/photo/activites-de-vacances-a-korhogo-le-ministre-amadou-coulibaly-erige-un-villa_zcjff9i9v8l.jpg',
     cadeaux: 'https://www.reflektiondesign.com/cdn/shop/files/small-african-decor-gift-baskets_d0c233c5-a269-4e5d-b585-4630a06dd3ea_1024x1024.jpg?v=1734737162',
     vannerie: 'https://rufinadesigns.com/cdn/shop/articles/how-long-do-bolga-baskets-last-1_1200x800.jpg?v=1723474982'
   };
@@ -38,7 +38,7 @@
 
     '#view-africa{--af-ink:#17251f;--af-forest:#203d30;--af-clay:#a84e32;--af-gold:#d7a653;--af-paper:#f7f3eb;--af-muted:#746f64;padding:8px 0 34px}',
     '#view-africa .af27-wrap{display:grid;gap:30px}',
-    '#view-africa .af27-hero{position:relative;min-height:480px;display:flex;align-items:end;overflow:hidden;border-radius:25px;color:#fff;background:#263d31;isolation:isolate}',
+    '#view-africa .af27-hero{position:relative;min-height:480px;display:flex;align-items:end;overflow:hidden;border-radius:25px;color:#fff;background:#263d31 url(https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946) center 34%/cover no-repeat;isolation:isolate}',
     '#view-africa .af27-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2}',
     '#view-africa .af27-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,29,22,.91),rgba(14,29,22,.55) 52%,rgba(14,29,22,.08)),linear-gradient(0deg,rgba(14,29,22,.3),transparent 65%);z-index:-1}',
     '#view-africa .af27-hero-copy{max-width:700px;padding:clamp(24px,5vw,58px)}',
@@ -148,11 +148,13 @@
     ['🇨🇩','RDC','Raphia, art Kuba, sculptures, vannerie et créations contemporaines','produits traditionnels RDC raphia Kuba sculptures vannerie artisanat'],
     ['🇲🇦','Maroc','Tapis, cuir, poterie, zellige, vannerie et objets de maison','artisanat marocain tapis cuir poterie zellige vannerie objets maison']  ];
 
-  // Visuel de secours intégré : une image distante en panne ne laisse plus de bannière vide.
+  // Secours photographique : si une source tombe, on garde une vraie photo plutôt qu'un visuel illustré.
   window.__dropiAfricaFallbackImage = window.__dropiAfricaFallbackImage || function(label){
-    const safe=String(label||'Univers Afrique').replace(/[&<>"']/g,' ');
-    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#183629"/><stop offset=".55" stop-color="#9b4d30"/><stop offset="1" stop-color="#d6a653"/></linearGradient><pattern id="p" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M45 4 86 45 45 86 4 45Z M45 20 70 45 45 70 20 45Z" fill="none" stroke="#f5d99a" stroke-opacity=".22" stroke-width="4"/></pattern></defs><rect width="1200" height="800" fill="url(#g)"/><rect width="1200" height="800" fill="url(#p)"/><path d="M0 620Q300 500 600 640T1200 600V800H0Z" fill="#10271d" fill-opacity=".38"/><text x="70" y="670" fill="#fff4dc" font-family="Georgia,serif" font-size="54" font-weight="bold">'+safe+'</text><text x="74" y="720" fill="#f3d49a" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">DROPI · UNIVERS AFRIQUE</text></svg>';
-    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+    const key=String(label||'').toLowerCase();
+    if(key.includes('masque')||key.includes('artisanat')) return 'https://www.africanpluralart.com/cdn/shop/products/Chokwe_Mask_Wood_D.R_Congo_African_Art.jpg?v=1737137193';
+    if(key.includes('jeu')||key.includes('enfance')) return 'https://media-files.abidjan.net/photo/activites-de-vacances-a-korhogo-le-ministre-amadou-coulibaly-erige-un-villa_zcjff9i9v8l.jpg';
+    if(key.includes('mode')||key.includes('tenue')) return 'https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946';
+    return 'https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946';
   };
 
   function search(query){
