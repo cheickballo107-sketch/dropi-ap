@@ -4011,13 +4011,11 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   const ids=[...document.querySelectorAll('#provisionRecipeChoices input:checked')].map(x=>x.value);
   const recipes=(typeof dropiRecipes!=='undefined'?dropiRecipes:[]).filter(r=>ids.includes(r.id));
   if(!recipes.length){results.textContent='Choisissez au moins un plat pour composer votre liste.';return}
-  const factor=people/4*(days/7);
   const map=new Map();
   recipes.forEach(recipe=>recipe.ingredients.forEach(([name,query])=>{
-   const key=norm(name);const current=map.get(key)||{name,query,qty:0};
-   current.qty+=Math.max(1,Math.ceil(factor*0.5*10)/10);map.set(key,current);
+   const key=norm(name);if(!map.has(key))map.set(key,{name,query,qty:1});
   }));
-  provisionRows=[...map.values()].map((x,i)=>{const p=findCatalogProduct(x.query)||findCatalogProduct(x.name);const price=p&&p.price!==null&&p.price!==undefined&&String(p.price).trim()!==''&&Number.isFinite(Number(p.price))?Number(p.price):null;const stock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;return {...x,id:i,product:p,price,stock,selected:true}});
+  provisionRows=[...map.values()].map((x,i)=>{const p=findCatalogProduct(x.query)||findCatalogProduct(x.name);const price=p&&p.price!==null&&p.price!==undefined&&String(p.price).trim()!==''&&Number.isFinite(Number(p.price))?Number(p.price):null;const stock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;return {...x,id:i,product:p,price,stock}});
   renderResults(budget,people,days,recipes.length);
  }
  function renderResults(budget,people,days,recipeCount){
@@ -4028,13 +4026,13 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   provisionRows.forEach((row,index)=>{
    const line=document.createElement('div');line.className='dropi-provision-row';
    const name=document.createElement('div');name.className='dropi-provision-item-name';const b=document.createElement('b');b.textContent=row.name;const small=document.createElement('small');small.textContent=row.product?(row.product.name||'Produit du catalogue'):'Aucun produit correspondant publié';name.append(b,small);
-   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='0.5';qty.value=String(row.qty);qty.setAttribute('aria-label','Quantité de '+row.name);qty.addEventListener('input',()=>{provisionRows[index].qty=Math.max(0,Number(qty.value)||0);updateTotal(budget)});
+   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value=String(row.qty);qty.setAttribute('aria-label','Nombre de conditionnements pour '+row.name);qty.addEventListener('input',()=>{provisionRows[index].qty=Math.max(0,Number(qty.value)||0);updateTotal(budget)});
    const cost=document.createElement('strong');cost.className='dropi-provision-cost';cost.textContent=row.price===null?'Prix indisponible':Math.round(row.qty*row.price).toLocaleString('fr-FR')+' F';
    const remove=document.createElement('button');remove.type='button';remove.className='dropi-provision-remove';remove.textContent='Retirer';remove.addEventListener('click',()=>{provisionRows.splice(index,1);renderResults(budget,people,days,recipeCount)});
    line.append(name,qty,cost,remove);list.append(line);
   });
   const summary=document.createElement('div');summary.className='dropi-provision-summary';summary.id='provisionSummary';
-  const tip=document.createElement('p');tip.className='dropi-provision-disclaimer';tip.textContent='Les prix estimés utilisent uniquement les prix des produits correspondants publiés dans le catalogue DROPI. Les quantités doivent être confirmées avec les conditionnements et les vendeurs.';
+  const tip=document.createElement('p');tip.className='dropi-provision-disclaimer';tip.textContent='La quantité modifiable correspond au nombre de conditionnements du produit du catalogue, pas à un poids ou à une consommation mensuelle calculée. Vérifiez le format du paquet, la taille du foyer et les besoins réels avant commande.';
   root.append(title,intro,list,summary,tip);updateTotal(budget);
  }
  function updateTotal(budget){
@@ -4043,10 +4041,10 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   const unknown=provisionRows.filter(r=>r.price===null);
   const total=known.reduce((sum,r)=>sum+r.qty*r.price,0),remaining=budget-total;
   summary.replaceChildren();
-  const totalLine=document.createElement('div');totalLine.className='dropi-provision-total';totalLine.textContent='Total estimé des articles tarifés : '+Math.round(total).toLocaleString('fr-FR')+' FCFA';
+  const totalLine=document.createElement('div');totalLine.className='dropi-provision-total';totalLine.textContent='Total des conditionnements tarifés : '+Math.round(total).toLocaleString('fr-FR')+' FCFA';
   const budgetLine=document.createElement('div');budgetLine.textContent='Budget : '+budget.toLocaleString('fr-FR')+' FCFA · '+(remaining>=0?'Reste estimé : '+Math.round(remaining).toLocaleString('fr-FR')+' FCFA':'Dépassement estimé : '+Math.round(-remaining).toLocaleString('fr-FR')+' FCFA');
-  const note=document.createElement('p');note.textContent=unknown.length?unknown.length+' article(s) sans prix publié : le total est incomplet et ne permet pas encore de confirmer que le budget suffit.':'Tous les articles de la liste ont un prix correspondant dans le catalogue.';
-  const status=document.createElement('strong');status.className='dropi-provision-status';status.textContent=unknown.length?'Budget à confirmer : des prix manquent.':remaining>=0?'Cette sélection tarifée entre dans le budget estimé.':'Cette sélection dépasse le budget : réduisez les quantités ou retirez des articles.';
+  const daily=budget/(people*days);const note=document.createElement('p');note.textContent='Votre enveloppe représente '+Math.round(daily).toLocaleString('fr-FR')+' FCFA par personne et par jour. '+(unknown.length?unknown.length+' article(s) sans prix publié : le total est incomplet. ':'Tous les articles affichés ont un prix publié. ')+'Cette liste d’ingrédients de recettes n’est pas un plan nutritionnel complet et ne prouve pas que le budget couvre tous les repas.';
+  const status=document.createElement('strong');status.className='dropi-provision-status';status.textContent=unknown.length?'Budget non vérifiable : des prix manquent.':remaining>=0?'Les conditionnements sélectionnés entrent dans le budget, mais la couverture de tous les repas reste à vérifier.':'Cette sélection dépasse le budget : réduisez les conditionnements ou retirez des articles.';
   summary.append(totalLine,budgetLine,note,status);
  }
  document.addEventListener('DOMContentLoaded',()=>{
