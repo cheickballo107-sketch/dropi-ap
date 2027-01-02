@@ -221,6 +221,20 @@
       if(typeof navigate==='function')navigate('seller-space');
     });
   }
+  window.dropiEnsureAfricaTraditions=function(){
+    const root=document.getElementById('view-africa');
+    if(!root)return false;
+    if(root.querySelector('.af27-wrap'))return true;
+    try{
+      delete root.dataset.afTraditionsRendered;
+      render();
+      return !!root.querySelector('.af27-wrap');
+    }catch(error){
+      delete root.dataset.afTraditionsRendered;
+      console.error('DROPI Afrique: impossible de construire la page.',error);
+      return false;
+    }
+  };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
   const observer=new MutationObserver(()=>{const root=document.getElementById('view-africa');if(root&&root.dataset.afTraditionsRendered!=='1')render();});
   observer.observe(document.documentElement,{childList:true,subtree:true});
