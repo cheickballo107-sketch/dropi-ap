@@ -1987,7 +1987,7 @@ const cats=[
 function cardHTML(c){return `<button class="category" onclick="categorySearch('${c[2]}')"><img loading="lazy" src="${c[3]}" alt="${c[0]}"><span class="cattext"><b>${c[0]}</b><small>${c[1]}</small></span></button>`}
 function buildCategoryPages(){ $('exploreCats').innerHTML=cats.map(cardHTML).join('');$('africaCats').innerHTML=cats.filter(c=>c[4]==='africa').map(cardHTML).join('');$('worldCats').innerHTML=cats.filter(c=>c[4]==='world').map(cardHTML).join('')}
 
-function assistantGo(query){const status=document.getElementById('assistantStatus');if(status)status.textContent='Recherche : '+query+' — ouverture des résultats du catalogue.';const s=document.getElementById('search');if(s)s.value=query;const name=/restaurant|burger|plat|grillade/i.test(query)?'restaurant':/marché|course|fruit|légume|épicerie/i.test(query)?'marché':/tradition|kita|wax|bazin/i.test(query)?'vêtement':/nike|chaussure/i.test(query)?'chaussure':query;categorySearch(name)}
+function assistantGo(query){const status=document.getElementById('assistantStatus');if(status)status.textContent='Recherche : '+query+' — ouverture des résultats du catalogue.';const s=document.getElementById('search');if(s)s.value=query;if(/marché|course|fruit|légume|épicerie|supermarché/i.test(query)){navigate('supermarket');const marketSearch=document.getElementById('supermarketSearch');if(marketSearch)marketSearch.value=query;window.searchDropiSupermarket?.(query);return}const name=/restaurant|burger|plat|grillade/i.test(query)?'restaurant':/tradition|kita|wax|bazin/i.test(query)?'vêtement':/nike|chaussure/i.test(query)?'chaussure':query;categorySearch(name)}
 function startDropiVoice(){const status=document.getElementById('assistantStatus');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){if(status)status.textContent='La reconnaissance vocale n’est pas disponible dans ce navigateur. Utilisez les boutons de recherche.';return}const rec=new SR();rec.lang='fr-FR';rec.interimResults=false;rec.maxAlternatives=1;if(status)status.textContent='Je vous écoute…';rec.onresult=e=>assistantGo(e.results[0][0].transcript);rec.onerror=()=>{if(status)status.textContent='Je n’ai pas pu comprendre. Vous pouvez écrire votre recherche.'};rec.onend=()=>{};rec.start()}
 
 
@@ -3618,7 +3618,10 @@ async function dropiOpenBoutiques(event){
       window.dropiEnsureAfricaTraditions();
     }
     window.scrollTo({top:0,behavior:'smooth'});
-    if(['marketplace','brands','watches','cuisine','supermarket'].includes(destination)&&typeof loadProducts==='function'){
+    if(destination==='supermarket'&&typeof loadProducts==='function'){
+      // Le supermarché ne doit pas charger/rendre tout le catalogue dans les autres rubriques.
+      loadProducts({marketOnly:true});
+    }else if(['marketplace','brands','watches'].includes(destination)&&typeof loadProducts==='function'){
       loadProducts();
     }
     if(destination==='cuisine'&&typeof renderDropiRecipes==='function'){
@@ -4696,4 +4699,4 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
 <script src="assets/dropi-performance-guard-2027.js?v=20270102-performance-2" defer></script><script src="assets/dropi-stability-2027.js?v=20270102-stability-2" defer></script>
 <script src="assets/dropi-progressive-catalog-2027.js?v=20270102-progressive-2" defer></script>
 <script src="assets/dropi-market-image-integrity-2027.js?v=20270102-market-photos-final-3" defer></script>\n<script src="assets/dropi-visual-audit-2027.js?v=20270102-visual-audit-1" defer></script>
-<script src="assets/dropi-delivery-rider-cockpit-2027.js?v=20270102-rider-cockpit-1" defer></script></body></html>
+<script src="assets/dropi-delivery-rider-cockpit-2027.js?v=20270102-rider-cockpit-1" defer></script><script src="assets/dropi-market-rider-hardening-2027.js?v=20270102-market-rider-hardening-1" defer></script></body></html>
