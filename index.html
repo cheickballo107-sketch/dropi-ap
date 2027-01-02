@@ -4027,7 +4027,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   recipes.forEach(recipe=>recipe.ingredients.forEach(([name,query])=>{
    const key=norm(name);if(!map.has(key))map.set(key,{name,query,qty:1});
   }));
-  provisionRows=[...map.values()].map((x,i)=>{const p=findCatalogProduct(x.query)||findCatalogProduct(x.name);const price=p&&p.price!==null&&p.price!==undefined&&String(p.price).trim()!==''&&Number.isFinite(Number(p.price))?Number(p.price):null;const rawStock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;const stock=Number.isFinite(rawStock)&&rawStock>=0?rawStock:null;return {...x,id:i,product:p,price,stock}});
+  provisionRows=[...map.values()].map((x,i)=>{const p=findCatalogProduct(x.query)||findCatalogProduct(x.name);const price=p&&p.price!==null&&p.price!==undefined&&String(p.price).trim()!==''&&Number.isFinite(Number(p.price))?Number(p.price):null;const rawStock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;const stock=Number.isFinite(rawStock)&&rawStock>=0?rawStock:null;return {...x,id:i,product:p,price,stock,qty:stock===0?0:1}});
   renderResults(budget,people,days,recipes.length,mealsPerDay);
  }
  function renderResults(budget,people,days,recipeCount,mealsPerDay){
@@ -4038,7 +4038,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   provisionRows.forEach((row,index)=>{
    const line=document.createElement('div');line.className='dropi-provision-row';
    const name=document.createElement('div');name.className='dropi-provision-item-name';const b=document.createElement('b');b.textContent=row.name;const small=document.createElement('small');small.textContent=row.product?(row.product.name||'Produit du catalogue'):'Aucun produit correspondant publié';if(row.product){const category=row.product.category_name||row.product.category;const unit=row.product.unit||row.product.unit_name||row.product.measurement_unit;if(category)small.textContent+=' · Rayon : '+category;if(unit)small.textContent+=' · Unité : '+unit;if(row.stock!==null)small.textContent+=' · '+(row.stock>0?row.stock+' en stock':'Rupture de stock')};name.append(b,small);
-   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value=String(row.qty);qty.setAttribute('aria-label','Nombre de conditionnements pour '+row.name);qty.addEventListener('input',()=>{provisionRows[index].qty=Math.max(0,Number(qty.value)||0);updateTotal(budget,people,days,mealsPerDay)});
+   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';if(row.stock!==null)qty.max=String(row.stock);qty.value=String(row.qty);qty.setAttribute('aria-label','Nombre de conditionnements pour '+row.name);qty.addEventListener('input',()=>{let value=Math.max(0,Math.floor(Number(qty.value)||0));if(row.stock!==null)value=Math.min(value,row.stock);qty.value=String(value);provisionRows[index].qty=value;updateTotal(budget,people,days,mealsPerDay)});
    const cost=document.createElement('strong');cost.className='dropi-provision-cost';cost.textContent=row.price===null?'Prix indisponible':Math.round(row.qty*row.price).toLocaleString('fr-FR')+' F';if(row.stock===0){cost.textContent='Indisponible';cost.style.color='#a33d2c'}
    const remove=document.createElement('button');remove.type='button';remove.className='dropi-provision-remove';remove.textContent='Retirer';remove.addEventListener('click',()=>{provisionRows.splice(index,1);renderResults(budget,people,days,recipeCount,mealsPerDay)});
    line.append(name,qty,cost,remove);list.append(line);
@@ -4049,14 +4049,14 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
  }
  function updateTotal(budget,people,days,mealsPerDay){
   const summary=$('provisionSummary');if(!summary)return;
-  const known=provisionRows.filter(r=>r.price!==null&&r.selected!==false);
+  const known=provisionRows.filter(r=>r.price!==null&&r.stock!==0&&r.selected!==false);
   const unknown=provisionRows.filter(r=>r.price===null);
   const total=known.reduce((sum,r)=>sum+r.qty*r.price,0),remaining=budget-total;
   summary.replaceChildren();
   const totalLine=document.createElement('div');totalLine.className='dropi-provision-total';totalLine.textContent='Total des conditionnements tarifés : '+Math.round(total).toLocaleString('fr-FR')+' FCFA';
   const budgetLine=document.createElement('div');budgetLine.textContent='Budget : '+budget.toLocaleString('fr-FR')+' FCFA · '+(remaining>=0?'Reste estimé : '+Math.round(remaining).toLocaleString('fr-FR')+' FCFA':'Dépassement estimé : '+Math.round(-remaining).toLocaleString('fr-FR')+' FCFA');
   const daily=budget/(people*days),perMeal=daily/mealsPerDay;const outOfStock=provisionRows.filter(r=>r.stock===0).length;const note=document.createElement('p');note.textContent='Votre enveloppe représente environ '+Math.round(daily).toLocaleString('fr-FR')+' FCFA par personne et par jour, soit '+Math.round(perMeal).toLocaleString('fr-FR')+' FCFA par personne et par repas pour '+mealsPerDay+' repas/jour. '+(unknown.length?unknown.length+' article(s) sans prix publié : le total est incomplet. ':'Tous les articles affichés ont un prix publié. ')+(outOfStock?outOfStock+' article(s) sont en rupture de stock. ':'')+'La liste regroupe les ingrédients des plats sélectionnés ; elle ne constitue pas un menu nutritionnel complet ni une garantie de couverture pour toute la période.';
-  const status=document.createElement('strong');status.className='dropi-provision-status';status.textContent=unknown.length?'Budget non vérifiable : des prix manquent.':outOfStock?'Disponibilité à corriger : certains articles sont en rupture de stock.':remaining>=0?'Les conditionnements tarifés entrent dans le budget ; vérifiez les formats et la couverture des repas.':'Cette sélection dépasse le budget : réduisez les conditionnements ou retirez des articles.';
+  const status=document.createElement('strong');status.className='dropi-provision-status';const overStock=provisionRows.some(r=>r.stock!==null&&r.qty>r.stock);status.textContent=unknown.length?'Budget non vérifiable : des prix manquent.':outOfStock?'Disponibilité à corriger : certains articles sont en rupture de stock.':overStock?'Quantités à corriger : un article dépasse le stock publié.':remaining>=0?'Les conditionnements tarifés entrent dans le budget ; vérifiez les formats et la couverture des repas.':'Cette sélection dépasse le budget : réduisez les conditionnements ou retirez des articles.';
   summary.append(totalLine,budgetLine,note,status);
  }
  document.addEventListener('DOMContentLoaded',()=>{
