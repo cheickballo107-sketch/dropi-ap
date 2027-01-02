@@ -46,3 +46,56 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addExplorePanel, {once:true});
   else addExplorePanel();
 })();
+
+
+/* DROPI Africa — identité patrimoniale renforcée et accès vendeur contrôlé */
+(() => {
+  if (window.__dropiAfricaHeritageV2) return;
+  window.__dropiAfricaHeritageV2 = true;
+  const css = document.createElement('style');
+  css.id = 'dropi-africa-heritage-v2-style';
+  css.textContent = '#view-africa{--af-ink:#1d3028;--af-earth:#8b432b;--af-gold:#c49a52;--af-cream:#f7f0e4}#view-africa .pageintro{position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);border:1px solid #d9c6a9;border-radius:23px;background:linear-gradient(120deg,#172d25 0%,#254333 57%,#513b2b 100%);color:#fff;isolation:isolate}#view-africa .pageintro:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.19;background-image:repeating-linear-gradient(45deg,transparent 0 13px,#d9b66f 13px 15px,transparent 15px 28px),repeating-linear-gradient(-45deg,transparent 0 19px,#e9d8b6 19px 21px,transparent 21px 38px);mask-image:linear-gradient(90deg,#000,transparent 85%)}#view-africa .pageintro:after{content:"";position:absolute;right:-45px;bottom:-125px;width:290px;height:290px;border:2px solid rgba(229,190,112,.45);border-radius:50%;box-shadow:0 0 0 15px rgba(229,190,112,.06),0 0 0 32px rgba(229,190,112,.06),0 0 0 50px rgba(229,190,112,.04);z-index:-1}#view-africa .pageintro .kicker{color:#e9c77e;letter-spacing:2px}#view-africa .pageintro h1{max-width:760px;color:#fff;font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-1.3px;margin:9px 0 12px}#view-africa .pageintro .muted{max-width:760px;color:rgba(255,255,255,.84);font-size:13px;line-height:1.75}#view-africa .dropi-africa-intro{border:1px solid #d8c09a;background:linear-gradient(115deg,#fff9ef,#eee0c8 58%,#f6ead8);box-shadow:0 13px 34px rgba(49,37,25,.08)}#view-africa .dropi-africa-intro:before{content:"";position:absolute;right:18px;top:18px;width:92px;height:92px;opacity:.32;background:repeating-linear-gradient(0deg,#9b542f 0 3px,transparent 3px 9px),repeating-linear-gradient(90deg,transparent 0 9px,#9b542f 9px 12px,transparent 12px 18px);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}#view-africa .dropi-africa-intro h2{font-family:Georgia,serif;color:#26382d;max-width:680px}#view-africa .dropi-africa-intro p{color:#5f4c3b}#view-africa .dropi-africa-tags span{border-color:#d8bd8b;background:#fffaf2;color:#65452f}#view-africa .dropi-africa-entry{border:1px solid rgba(190,151,88,.45);border-radius:12px}#view-africa .dropi-africa-entry:after{background:linear-gradient(180deg,rgba(15,30,23,.03) 8%,rgba(15,30,23,.84) 100%)}#view-africa .culture-heading h2,#view-africa .ivory-hero-copy h2,#view-africa .festival-shop h2,#view-africa .seller-tradition h2{font-family:Georgia,serif;color:#25372d}#view-africa .ethnic-card{border-color:#ddcfb9;border-radius:12px;box-shadow:0 8px 22px rgba(43,35,25,.07)}#view-africa .ethnic-card h3{font-family:Georgia,serif;color:#563a2a}#view-africa .tradition-shop{border-color:#ddc9a8;border-radius:11px;background:linear-gradient(145deg,#fffaf1,#efe2cf)}#view-africa .tradition-shop b{font-family:Georgia,serif;color:#543725}#view-africa .festival-shop{border-color:#d5bd94;background:linear-gradient(120deg,#f8f0e3,#e8dcc5)}#view-africa .seller-tradition{border-color:#c9a76e;background:linear-gradient(120deg,#183329,#2b4938);color:#fff}#view-africa .seller-tradition h2{color:#fff}#view-africa .seller-tradition p{color:rgba(255,255,255,.82)}#view-africa .seller-tradition .kicker{color:#e7c47a}#view-africa .seller-tradition .btn{background:#d28a43;color:#1d2e25;border:1px solid #e8c27e;font-weight:850}#topnav button[data-view="africa"]{border-color:rgba(190,151,88,.55)}#topnav button[data-view="africa"]:before{content:"✳";margin-right:6px;color:#c48d47}@media(max-width:760px){#view-africa .pageintro{border-radius:17px}#view-africa .pageintro:after{width:190px;height:190px;right:-85px;bottom:-95px}#view-africa .ethnic-card{border-radius:10px}#view-africa .seller-tradition{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#view-africa *{scroll-behavior:auto!important}}';
+  document.head.appendChild(css);
+  function decorateSellerAccess() {
+    const section = document.querySelector('#view-africa .seller-tradition');
+    if (!section || section.dataset.dropiAccessV2 === '1') return;
+    section.dataset.dropiAccessV2 = '1';
+    const heading = section.querySelector('h2');
+    const paragraph = section.querySelector('p');
+    const button = section.querySelector('button');
+    if (heading) heading.textContent = 'Votre savoir-faire mérite sa place ici.';
+    if (paragraph) paragraph.textContent = 'Artisans, tisserands, créateurs, couturiers et commerçants : connectez-vous à votre compte vendeur DROPI pour présenter vos créations dans cet espace dédié. La navigation reste libre pour les visiteurs ; la mise en vente et la gestion des articles sont réservées aux vendeurs connectés.';
+    if (button) {
+      button.textContent = 'Accéder à mon espace vendeur →';
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!window.currentUser || !window.currentProfile) {
+          const msg = document.getElementById('loginMessage');
+          if (msg) msg.textContent = 'Connectez-vous avec votre compte vendeur DROPI pour proposer vos créations dans Afrique & traditions.';
+          if (typeof window.openLogin === 'function') window.openLogin();
+          return;
+        }
+        if (window.currentProfile.role !== 'seller' && window.currentProfile.role !== 'admin') {
+          alert('La mise en vente dans cet univers nécessite un profil vendeur. Connectez-vous avec un compte vendeur ou demandez l’activation du profil vendeur.');
+          return;
+        }
+        if (typeof window.navigate === 'function') window.navigate('seller-space');
+      }, true);
+    }
+    const note = document.createElement('div');
+    note.className = 'dropi-africa-origin';
+    note.innerHTML = '<strong>Un espace de vente, pas une vitrine anonyme.</strong> Chaque vendeur doit se connecter. Les visiteurs peuvent découvrir les articles, mais seuls les comptes vendeurs autorisés peuvent gérer et publier leurs offres.';
+    section.insertAdjacentElement('afterend', note);
+  }
+  function apply() {
+    const root = document.getElementById('view-africa');
+    if (!root) return;
+    decorateSellerAccess();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, {once:true});
+  else apply();
+  const observer = new MutationObserver(apply);
+  observer.observe(document.documentElement, {childList:true,subtree:true});
+  window.setTimeout(() => observer.disconnect(), 12000);
+})();
