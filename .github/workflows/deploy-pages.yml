@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, re, subprocess
           html = pathlib.Path('_site/index.html').read_text()
-          assets = sorted(set(re.findall(r"""assets/[^"'<\\s)]+""", html)))
+          assets = sorted(set(re.findall(r"""assets/[^"'<\s)]+""", html)))
           for asset in assets:
               asset = asset.split('?', 1)[0]
               target = pathlib.Path('_site') / asset
