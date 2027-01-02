@@ -13,11 +13,11 @@
     kente: 'https://www.mgkente.com/cdn/shop/collections/323.jpg?v=1690130967',
     terroir: 'https://images.hive.blog/0x0/https%3A/files.peakd.com/file/peakd-hive/debbie-ese/23uFTmY2AiZUQbVh9bkSnUXpALNGY3PUtDCsG4wcVeF42WHM6yYAVFVcyXCpEe8hrCFhh.jpg',
     beaute: 'https://cdn.24.co.za/files/Cms/General/d/562/c0c218cffe2746e5ba3d38dc3b0ef462.jpg',
-    maison: 'https://i.pinimg.com/originals/8c/67/0f/8c670f3f6ee731698a4b6b00f220d9ba.jpg',
+    maison: 'https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw0MDI0ODQ5ODEzMi1pbWFnZS1rencyYzE4aC5qcGc.jpg',
     musique: 'https://www.pabsttheatergroup.com/assets/img/2024.11.11-V-Habib-Koite500x500-Web-Thumbnail-cb2069f751.png',
     cuisine: 'https://media.assettype.com/outlooktraveller%2F2026-02-24%2Fdaohs0tq%2FTo_order_contact_0714678114_or_visit_our_website_www_marikiti_Mombasa_com_Payment_option_cash_on.jpg?auto=format%2Ccompress&w=640',
     soin: 'https://d2j6dbq0eux0bg.cloudfront.net/images/89847032/4151413376.jpg',
-    vannerie: 'https://i.pinimg.com/originals/8c/67/0f/8c670f3f6ee731698a4b6b00f220d9ba.jpg'
+    vannerie: 'https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw0MDI0ODQ5ODEzMi1pbWFnZS1rencyYzE4aC5qcGc.jpg'
   };
 
   const css = [
