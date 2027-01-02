@@ -509,3 +509,48 @@
   observer.observe(document.documentElement,{childList:true,subtree:true});
   window.setTimeout(()=>observer.disconnect(),12000);
 })();
+
+
+/* DROPI Afrique & traditions — transparence des visuels culturels (V9) */
+(()=> {
+  if(window.__dropiAfricaVisualLabelsV9) return;
+  window.__dropiAfricaVisualLabelsV9 = true;
+  const install = () => {
+    const root = document.getElementById('view-africa');
+    if(!root) return;
+    if(!document.getElementById('dropi-africa-visual-labels-v9')) {
+      const style = document.createElement('style');
+      style.id = 'dropi-africa-visual-labels-v9';
+      style.textContent = `
+        #view-africa .ethnic-card{position:relative;overflow:hidden}
+        #view-africa .ethnic-card .textile-swatch{position:relative;min-height:150px}
+        #view-africa .ethnic-card .textile-swatch:after{
+          content:"Visuel d’ambiance";position:absolute;left:10px;bottom:10px;
+          padding:5px 8px;border-radius:5px;background:rgba(29,43,35,.82);
+          color:#fff;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.2px
+        }
+        #view-africa .ethnic-card>img{display:block}
+        #view-africa .ethnic-card .dropi-photo-note{
+          position:absolute;top:9px;left:9px;z-index:2;padding:5px 8px;
+          border-radius:5px;background:rgba(29,43,35,.84);color:#fff;
+          font:700 9px/1.2 system-ui,sans-serif
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    root.querySelectorAll('.ethnic-card>img').forEach(img=>{
+      const card=img.closest('.ethnic-card');
+      if(card && !card.querySelector('.dropi-photo-note')){
+        const note=document.createElement('span');
+        note.className='dropi-photo-note';
+        note.textContent='Photo d’illustration';
+        card.appendChild(note);
+      }
+    });
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',install,{once:true});
+  else install();
+  const observer=new MutationObserver(install);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  window.setTimeout(()=>observer.disconnect(),12000);
+})();
