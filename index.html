@@ -1567,6 +1567,15 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 .boutique-card .dropi-shop-tier-badge{line-height:1.35}
 @media(max-width:520px){.dropi-shop-directory-label{margin-top:5px}.dropi-shop-tier-filters{padding-top:5px}}
 </style>
+
+<style id="dropi-africa-and-other-commerce-fix-v1">
+.dropi-africa-category img{object-position:center 42%;}
+#view-home .dropi-africa-category img{object-fit:cover;}
+.other-commerce-results{margin:24px 0 8px;scroll-margin-top:18px}
+.other-commerce-results .section-head{margin-bottom:12px}
+#otherCommerceResults:empty{display:none}
+@media(max-width:620px){.other-commerce-results{margin-top:18px}.other-commerce-results .section-head{align-items:flex-start;gap:8px;flex-direction:column}}
+</style>
 </head>
 <body>
 
@@ -1579,7 +1588,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 <section class="home-categories-block" aria-label="Acheter par catégorie"><div class="home-categories-heading"><div><span class="home-eyebrow">TROUVEZ VOTRE UNIVERS</span><h2>Explorez vos envies</h2><p>Des univers variés, des produits du quotidien aux passions et loisirs.</p></div><span class="home-categories-count">16 univers</span></div><div class="home-category-bar photo-category-bar">
 <button onclick="openDropiSpecialty('Téléphones','téléphone','téléphone')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&q=90" alt="Smartphone récent"><span>Téléphones</span></button>
 <button onclick="openDropiSpecialty('Technologie','informatique','informatique')"><img loading="eager" fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=90" alt="Ordinateur portable"><span>Technologie</span></button>
-<button onclick="openDropiSpecialty('Mode','mode','mode')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=90" alt="Collection de vêtements"><span>Mode</span></button><button class="dropi-africa-category" type="button" onclick="navigate('africa')" aria-label="Explorer Univers Afrique et traditions ivoiriennes"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=640&q=90" alt="Créations et culture africaine"><span>Univers Afrique</span></button>
+<button onclick="openDropiSpecialty('Mode','mode','mode')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=90" alt="Collection de vêtements"><span>Mode</span></button><button class="dropi-africa-category" type="button" onclick="navigate('africa')" aria-label="Explorer Univers Afrique et traditions ivoiriennes"><img loading="lazy" decoding="async" src="https://images.squarespace-cdn.com/content/v1/67e70e55141f9419e1820f8a/31f6ac32-b081-4726-8d23-a35d0f3acb68/Accra_4.jpg?format=1000w" alt="Commerçante africaine devant des tissus wax colorés sur un marché ouest-africain"><span>Univers Afrique</span></button>
 <button onclick="openDropiSpecialty('Maison & électroménager','maison','maison')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=640&q=90" alt="Cuisine et équipement de maison"><span>Maison</span></button>
 <button onclick="openDropiSpecialty('Beauté','beauté','beauté')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=640&q=90" alt="Soin et beauté"><span>Beauté</span></button>
 <button onclick="openDropiSpecialty('Accessoires','accessoires','accessoires')"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=640&q=90" alt="Sac et accessoires"><span>Accessoires</span></button>
@@ -1597,7 +1606,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Sport','sport','sport')"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=850&q=88" alt="Entraînement fitness et musculation"><span>Sport & fitness</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Mode','mode','mode')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=850&q=88" alt="Sélection de vêtements et looks contemporains"><span>Mode & vêtements</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Téléphones','téléphone','téléphone')"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=850&q=88" alt="Téléphone intelligent"><span>Téléphones & tech</span></button>
-  <button class="dropi-visual-card" onclick="navigate('africa')"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=850&q=88" alt="Créations et événement culturel africain"><span>Univers Afrique</span></button>
+  <button class="dropi-visual-card" onclick="navigate('africa')"><img src="https://images.squarespace-cdn.com/content/v1/67e70e55141f9419e1820f8a/31f6ac32-b081-4726-8d23-a35d0f3acb68/Accra_4.jpg?format=1200w" alt="Marché de tissus wax et artisanat ouest-africain"><span>Univers Afrique</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Football','football','sport')"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=850&q=88" alt="Terrain et ballon de football"><span>Football</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Sneakers','sneakers','sport')"><img src="https://acdn-us.mitiendanube.com/stores/003/194/492/products/11-7fda90d963dff86d9117208681394329-1024-1024.webp" alt="Paire de Air Jordan 3 blanche, noire et rouge"><span>Jordan 3</span></button><button class="dropi-visual-card" onclick="openDropiSpecialty('Sneakers rouges','chaussures rouges','sport')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=850&q=88" alt="Chaussure de sport rouge"><span>Sneakers rouges</span></button>
   <button class="dropi-visual-card" onclick="openDropiSpecialty('Audio','audio','casque audio écouteurs')"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=850&q=88" alt="Casque audio"><span>Audio & musique</span></button>
@@ -1645,6 +1654,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
   <div class="other-search-examples"><button type="button" onclick="searchOtherCommerce('Pièces automobiles')">Pièces automobiles</button><button type="button" onclick="searchOtherCommerce('Jouets')">Jouets</button><button type="button" onclick="searchOtherCommerce('Fournitures scolaires')">Fournitures scolaires</button><button type="button" onclick="searchOtherCommerce('Matériel agricole')">Matériel agricole</button><button type="button" onclick="searchOtherCommerce('Instruments de musique')">Instruments de musique</button></div>
  </section>
  <div class="notice">Les résultats proviennent des articles réellement publiés par les boutiques. Si un article n’est pas encore proposé, il apparaîtra lorsqu’un commerçant correspondant aura ouvert sa boutique et publié son offre.</div>
+ <section class="other-commerce-results" aria-live="polite"><div class="section-head"><h2>Articles correspondants</h2><span class="muted" id="otherCommerceResultCount">Lancez une recherche pour voir les articles.</span></div><div class="product-grid" id="otherCommerceResults"></div></section>
 </div>
 <div class="view" id="view-explore"><div class="pageintro"><div class="kicker">Découvrir autrement</div><h1>Exploration DROPI</h1><p class="muted">Choisissez une catégorie pour retrouver directement les articles qui vous intéressent.</p></div><div class="category-grid" id="exploreCats"></div><div class="notice">Les cartes guident vers les catégories du catalogue. Les produits et prix affichés proviennent des données réellement publiées par les vendeurs.</div></div>
 <div class="view" id="view-africa">
@@ -3177,15 +3187,28 @@ function openDropiOtherCommerce(){
 .other-search-examples button{border:1px solid #e8d7c8;background:#fff;border-radius:999px;padding:9px 12px;color:#77533e;font-size:12px;font-weight:750}
 @media(max-width:520px){.other-search-row{display:grid;grid-template-columns:1fr 1fr}.other-search-row input{grid-column:1/-1;width:100%}.other-search-row button{width:100%}}
 </style>
-<script id="dropi-other-universe-functions-v1">
-function searchOtherCommerce(value){
+<script id="dropi-other-universe-functions-v2">
+async function searchOtherCommerce(value){
  const field=document.getElementById('otherCommerceSearch');
  const query=String(value??field?.value??'').trim();
- if(!query){const status=document.getElementById('assistantStatus');if(status)status.textContent='Écrivez ou dites le nom d’un article pour lancer la recherche.';field?.focus();return}
+ const status=document.getElementById('assistantStatus'),root=document.getElementById('otherCommerceResults'),count=document.getElementById('otherCommerceResultCount');
+ if(!query){if(status)status.textContent='Écrivez ou dites le nom d’un article pour lancer la recherche.';field?.focus();return}
  if(field)field.value=query;
- const globalSearch=document.getElementById('search');if(globalSearch)globalSearch.value=query;
- categorySearch(query);
+ if(status)status.textContent='Recherche dans les articles publiés…';
+ if(count)count.textContent='Recherche en cours…';
+ if(root)root.replaceChildren();
+ try{
+  if(!Array.isArray(products)||!products.length)await loadProducts();
+  const normalized=typeof normalizeDropiSearch==='function'?normalizeDropiSearch(query):query.toLocaleLowerCase('fr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+  const terms=normalized.split(/\\s+/).filter(x=>x.length>1);
+  const matches=(products||[]).map(p=>{const hay=typeof normalizeDropiSearch==='function'?normalizeDropiSearch([p.name,p.description,p.shop_name,p.category_name,p.category].join(' ')):[p.name,p.description,p.shop_name,p.category_name,p.category].join(' ').toLocaleLowerCase('fr');const score=terms.reduce((n,t)=>n+(hay.includes(t)?1:0),0);return {p,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.p);
+  if(root)renderProducts('otherCommerceResults',matches);
+  if(count)count.textContent=matches.length+' article(s)';
+  if(status)status.textContent=matches.length?'Résultats pour « '+query+' ». Les articles affichés sont ceux réellement publiés sur DROPI.':'Aucun article publié ne correspond encore à « '+query+' ». Essayez un autre terme.';
+  document.getElementById('otherCommerceResults')?.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){console.error('DROPI autres commerces:',e);if(status)status.textContent='La recherche est momentanément indisponible. Réessayez.';if(count)count.textContent='Recherche indisponible'}
 }
+document.addEventListener('DOMContentLoaded',()=>{const field=document.getElementById('otherCommerceSearch');field?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchOtherCommerce()}})});
 </script>
 <style id="dropi-certified-shop-badge-v1">
 .dropi-certified-badge{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:flex-start;gap:1px;margin:4px 0 0;padding:5px 8px;border:1px solid #cfe5d7;border-radius:9px;background:#f0f8f2;color:#236244;line-height:1.1}
