@@ -4027,7 +4027,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   recipes.forEach(recipe=>recipe.ingredients.forEach(([name,query])=>{
    const key=norm(name);if(!map.has(key))map.set(key,{name,query,qty:1});
   }));
-  provisionRows=[...map.values()].map((x,i)=>{const p=findCatalogProduct(x.query)||findCatalogProduct(x.name);const price=p&&p.price!==null&&p.price!==undefined&&String(p.price).trim()!==''&&Number.isFinite(Number(p.price))?Number(p.price):null;const stock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;return {...x,id:i,product:p,price,stock}});
+  provisionRows=[...map.values()].map((x,i)=>{const p=findCatalogProduct(x.query)||findCatalogProduct(x.name);const price=p&&p.price!==null&&p.price!==undefined&&String(p.price).trim()!==''&&Number.isFinite(Number(p.price))?Number(p.price):null;const rawStock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;const stock=Number.isFinite(rawStock)&&rawStock>=0?rawStock:null;return {...x,id:i,product:p,price,stock}});
   renderResults(budget,people,days,recipes.length,mealsPerDay);
  }
  function renderResults(budget,people,days,recipeCount,mealsPerDay){
@@ -4037,7 +4037,7 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
   const list=document.createElement('div');list.className='dropi-provision-list';
   provisionRows.forEach((row,index)=>{
    const line=document.createElement('div');line.className='dropi-provision-row';
-   const name=document.createElement('div');name.className='dropi-provision-item-name';const b=document.createElement('b');b.textContent=row.name;const small=document.createElement('small');small.textContent=row.product?(row.product.name||'Produit du catalogue'):'Aucun produit correspondant publié';if(row.product&&row.stock!==null){small.textContent+=' · '+(row.stock>0?row.stock+' en stock':'Rupture de stock')};name.append(b,small);
+   const name=document.createElement('div');name.className='dropi-provision-item-name';const b=document.createElement('b');b.textContent=row.name;const small=document.createElement('small');small.textContent=row.product?(row.product.name||'Produit du catalogue'):'Aucun produit correspondant publié';if(row.product){const category=row.product.category_name||row.product.category;const unit=row.product.unit||row.product.unit_name||row.product.measurement_unit;if(category)small.textContent+=' · Rayon : '+category;if(unit)small.textContent+=' · Unité : '+unit;if(row.stock!==null)small.textContent+=' · '+(row.stock>0?row.stock+' en stock':'Rupture de stock')};name.append(b,small);
    const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='1';qty.value=String(row.qty);qty.setAttribute('aria-label','Nombre de conditionnements pour '+row.name);qty.addEventListener('input',()=>{provisionRows[index].qty=Math.max(0,Number(qty.value)||0);updateTotal(budget,people,days,mealsPerDay)});
    const cost=document.createElement('strong');cost.className='dropi-provision-cost';cost.textContent=row.price===null?'Prix indisponible':Math.round(row.qty*row.price).toLocaleString('fr-FR')+' F';if(row.stock===0){cost.textContent='Indisponible';cost.style.color='#a33d2c'}
    const remove=document.createElement('button');remove.type='button';remove.className='dropi-provision-remove';remove.textContent='Retirer';remove.addEventListener('click',()=>{provisionRows.splice(index,1);renderResults(budget,people,days,recipeCount,mealsPerDay)});
