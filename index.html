@@ -3994,10 +3994,22 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
  let provisionRows=[];
  const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim();
  function findCatalogProduct(ingredient){
-  const words=norm(ingredient).split(' ').filter(w=>w.length>2);
+  const wanted=norm(ingredient);
+  const words=wanted.split(' ').filter(w=>w.length>2);
   const list=typeof products!=='undefined'&&Array.isArray(products)?products:[];
-  const candidates=list.map(p=>{const hay=norm([p.name,p.description,p.category_name,p.category].join(' '));let score=words.reduce((n,w)=>n+(hay.includes(w)?1:0),0);return {p,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
-  return candidates[0]?.p||null;
+  if(!wanted||!words.length)return null;
+  const candidates=list.map(p=>{
+   const name=norm(p.name),category=norm([p.category_name,p.category].join(' '));
+   const nameWords=name.split(' ').filter(w=>w.length>2);
+   const matched=words.filter(w=>nameWords.some(n=>n===w||n.startsWith(w)||w.startsWith(n)));
+   const exact=name===wanted||name.includes(wanted)||wanted.includes(name);
+   const score=(exact?100:0)+matched.length*10+(matched.length===words.length?8:0);
+   return {p,score,matched:matched.length,exact,nameWords:nameWords.length};
+  }).filter(x=>x.exact||(x.matched>=2&&x.matched/words.length>=0.67&&x.matched/x.nameWords>=0.5))
+   .sort((a,b)=>b.score-a.score);
+  if(!candidates.length)return null;
+  if(candidates.length>1&&candidates[0].score===candidates[1].score)return null;
+  return candidates[0].p;
  }
  function renderChoices(){
   const root=$('provisionRecipeChoices');if(!root||typeof dropiRecipes==='undefined'||!Array.isArray(dropiRecipes))return;
