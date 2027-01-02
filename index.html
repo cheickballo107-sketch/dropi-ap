@@ -1971,7 +1971,7 @@ function inferDropiSearchIntent(query){
  return null;
 }
 function scoreDropiProduct(product,query,intent){
- const fields=[product.name,product.description,product.shop_name,product.category,product.category_name,product.brand].map(normalizeDropiSearch);
+ const attributeText=typeof product.attributes==='string'?product.attributes:JSON.stringify(product.attributes||{}); const fields=[product.name,product.description,product.shop_name,product.category,product.category_name,product.brand,attributeText].map(normalizeDropiSearch);
  const haystack=fields.join(' '),tokens=normalizeDropiSearch(query).split(' ').filter(Boolean);
  let score=0;
  if(fields[0]===normalizeDropiSearch(query))score+=100;
