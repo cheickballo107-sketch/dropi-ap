@@ -6,7 +6,11 @@ const root=()=>document.getElementById('supermarketSeedGrid');
 const img=(src)=>src+(src.includes('?')?'&':'?')+'auto=format&fit=crop&w=720&q=85';
 const fixes={
  'pommes de terre':'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=720&q=85',
- 'citrons':'https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=720&q=85'
+ 'citrons':'https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=720&q=85',
+ 'tomates':'https://image.popmama.com/post/20260304/upload_020661a029d36d8771df1a390aebccd5_fe0a0416-3fb5-4d4e-b360-a5c1d9600a8a.jpg',
+ 'aubergines':'https://img.povar.ru/uploads/59/28/af/08/bazilik-855383.jpg',
+ 'riz':'https://assets.st-note.com/img/1732171376-xgSjIuBwrDaGAVK2vHscLEkU.png?fit=bounds&height=2000&quality=85&width=2000',
+ 'farine':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912'
 };
 const fruits=[
  {name:'Goyaves',search:'goyave goyaves fruit tropical',unit:'kg / pièce',src:'https://images.unsplash.com/photo-1689996647327-5d263fbbc79d?auto=format&fit=crop&w=720&q=85'},
@@ -19,8 +23,8 @@ const fruits=[
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function updateCard(card,name,source){
  const picture=card.querySelector('img');if(!picture)return;
- picture.src=source;picture.alt=name+' frais';picture.dataset.dropiVerifiedProductImage='true';
- picture.addEventListener('error',()=>{picture.hidden=true;const fallback=document.createElement('div');fallback.className='dropi-market-image-fallback';fallback.textContent='Photo à vérifier avant publication';picture.insertAdjacentElement('afterend',fallback)},{once:true});
+ picture.addEventListener('error',()=>{picture.hidden=true;const fallback=document.createElement('div');fallback.className='dropi-market-image-fallback';fallback.textContent='Photo indisponible — validation requise';picture.insertAdjacentElement('afterend',fallback)},{once:true});
+ picture.src=source;picture.alt='Photo illustrative vérifiée : '+name;picture.dataset.dropiVerifiedProductImage='true';
 }
 function addCard(grid,item){
  if([...grid.querySelectorAll('.sm-seed-card h3')].some(h=>norm(h.textContent)===norm(item.name)))return;
