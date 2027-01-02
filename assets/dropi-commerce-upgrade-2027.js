@@ -24,20 +24,27 @@ const packOptions={
 'Huile de palme':['1 litre','5 litres','20 litres'],'Huile végétale':['1 litre','5 litres','20 litres'],
 'Poulet':['1 kg','carton'],'Viande de bœuf':['1 kg','5 kg'],'Poisson frais':['1 kg','caisse'],'Œufs':['plateau de 30','plateau de 60'],
 'Eau minérale':['unité','pack de 6','carton'],'Jus de fruits':['unité','pack de 6','carton'],
-'Lessive':['sachet','carton'],'Savon':['unité','carton']
+'Lessive':['sachet','carton'],'Savon':['unité','carton'],'Cahier 100 pages':['unité','carton'],'Stylo bleu':['unité','boîte','carton'],'Ramette papier A4':['ramette','carton'],'Croquettes chien':['1 kg','5 kg','10 kg','sac'],'Aliment volaille':['5 kg','25 kg','50 kg','sac'],'Huile moteur':['1 litre','4 litres','carton'],'Ampoule LED':['unité','boîte'],'Drap de lit':['unité','lot'],'T-shirt basique':['unité','lot']
 };
-const wholesaleGroups=new Set(['Épicerie','Vivriers','Boissons','Boucherie & poissonnerie','Légumes']);
+const wholesaleGroups=new Set(['Épicerie','Vivriers','Boissons','Boucherie & poissonnerie','Légumes','Fournitures scolaires & bureau','Maison & cuisine','Bricolage & jardin','Textile & mercerie','Animalerie']);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function installMarket(){
  const view=$('view-marketplace');if(!view||$('dropi-rayons-2027'))return;
  const section=document.createElement('section');section.id='dropi-rayons-2027';section.className='dropi-rayons';
- section.innerHTML='<div class="dropi-rayons-head"><div><span class="dropi-rayons-kicker">DROPI · ACHAT SIMPLIFIÉ</span><h2>Explorez par rayon</h2><p>Accédez rapidement aux familles de produits. Les résultats affichés restent ceux réellement publiés par les vendeurs.</p></div><span class="dropi-rayons-count">6 univers</span></div><div class="dropi-rayons-grid">'+[
+ section.innerHTML='<div class="dropi-rayons-head"><div><span class="dropi-rayons-kicker">DROPI · ACHAT SIMPLIFIÉ</span><h2>Explorez par rayon</h2><p>Accédez rapidement aux familles de produits. Les résultats affichés restent ceux réellement publiés par les vendeurs.</p></div><span class="dropi-rayons-count">13 univers</span></div><div class="dropi-rayons-grid">'+[
  ['Fruits & légumes','Mangues, bananes, tomates, oignons…','mangue'],
  ['Vivriers & produits locaux','Igname, manioc, attiéké, placali…','attiéké'],
  ['Épicerie','Riz, huiles, farine, pâtes…','riz'],
  ['Boissons','Eau, jus et boissons…','boisson'],
  ['Hygiène & entretien','Savon, lessive, dentifrice…','savon'],
- ['Maison & quotidien','Articles utiles pour la maison…','maison']
+ ['Maison & quotidien','Articles utiles pour la maison…','maison'],
+ ['Fournitures scolaires & bureau','Cahiers, stylos, sacs, papier, calculatrices…','cahier'],
+ ['Bébé & puériculture','Couches, lait infantile, biberons, soins…','bébé'],
+ ['Électricité & accessoires','Ampoules, piles, chargeurs, câbles…','ampoule'],
+ ['Animalerie','Croquettes, litière et accessoires…','croquettes'],
+ ['Bricolage & jardin','Outils, peinture, arrosage, quincaillerie…','marteau'],
+ ['Auto & moto','Entretien, accessoires et sécurité…','huile moteur'],
+ ['Textile & mercerie','Linge, couture et articles du quotidien…','fil à coudre']
  ].map((x,i)=>'<button type="button" class="dropi-rayon-card" data-dropi-query="'+esc(x[2])+'"><span>0'+(i+1)+'</span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small><i aria-hidden="true">Explorer →</i></button>').join('')+'</div><p class="dropi-rayons-foot">Les prix, quantités disponibles et qualités sont confirmés par chaque vendeur au moment de la publication.</p>';
  const controls=$('dropiCatalogControls');(controls||view.querySelector('.section-head'))?.insertAdjacentElement('afterend',section);
  section.addEventListener('click',e=>{const b=e.target.closest('[data-dropi-query]');if(!b)return;const input=$('search');if(input){input.value=b.dataset.dropiQuery;input.dispatchEvent(new Event('input',{bubbles:true}));}else if(typeof applySearch==='function')applySearch();});
