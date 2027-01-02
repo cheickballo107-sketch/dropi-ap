@@ -4,7 +4,7 @@
   window.__dropiAfricaTraditions2027 = true;
 
   const IMG = {
-    mode: 'https://static.livebooks.com/dbade8fa1a584f62a804aa32ef9b3d86/i/a396ea355ac149e7973353af44323e12/1/GCuCv726vxAVM9sgguVj4g/Montrose-17.jpg',
+    mode: 'https://neighbourlyguide.simdif.com/images/th/sd_69151638ab586.jpg?no_cache=1769450423',
     tissus: 'https://www.seamstars.com/assets/blog/african_fabrics_guide.webp',
     bijoux: 'https://images.squarespace-cdn.com/content/v1/5f17619b983c685c7b863b59/1603319009647-UPDHE3GLCRKSA0DO8HSF/resized%2Bbraceletsstill.jpg',
     chaussures: 'https://nyotakazuri.com/cdn/shop/files/WhatsApp_Image_2025-09-19_at_17.16.45_34c74d39.jpg?v=1758614678',
