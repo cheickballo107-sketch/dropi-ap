@@ -1647,7 +1647,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 </section>
 <section class="home-shortcuts" aria-label="Autres univers"><button onclick="navigate('brands')">Grandes marques <span>→</span></button><button onclick="navigate('adjamestreet')">Adjamé Street <span>→</span></button><button onclick="navigate('delivery')">Livraison DROPI <span>→</span></button></section>
 </div>
-<div class="view" id="view-cuisine"><div class="pageintro"><div class="kicker">DROPI Marché du mois</div><h1>Choisis ton plat, trouve tes ingrédients.</h1><p class="muted">Cuisine ivoirienne, africaine, européenne et internationale : sélectionne un plat pour voir sa liste d’ingrédients. Les prix et disponibilités seront ceux du catalogue réel.</p></div><div class="cuisine-filters" id="cuisineFilters"><button class="active" data-cuisine="Toutes">Toutes les cuisines</button><button data-cuisine="Ivoirienne">Côte d’Ivoire</button><button data-cuisine="Africaine">Afrique</button><button data-cuisine="Européenne">Europe</button><button data-cuisine="Internationale">Internationale</button></div><div class="cuisine-layout"><div><div class="section-head"><h2>Que veux-tu préparer ?</h2><span class="muted" id="recipeCount"></span></div><div class="recipe-grid" id="recipeGrid"></div></div><aside class="recipe-detail" id="recipeDetail"><div class="recipe-detail-empty"><span>🍲</span><h3>Ton prochain repas commence ici</h3><p>Sélectionne un plat pour découvrir les ingrédients et les quantités indicatives.</p></div></aside></div><div class="notice">Les recettes et quantités sont des suggestions de départ. Ajuste-les selon le nombre de personnes, tes habitudes et les produits réellement disponibles. DROPI ne présente aucun prix ou stock fictif.</div></div>
+<div class="view" id="view-cuisine"><div class="pageintro"><div class="kicker">DROPI Marché du mois</div><h1>Choisis ton plat, trouve tes ingrédients.</h1><p class="muted">Cuisine ivoirienne, africaine, européenne et internationale : sélectionne un plat pour voir sa liste d’ingrédients. Les prix et disponibilités seront ceux du catalogue réel.</p></div><div class="cuisine-filters" id="cuisineFilters"><button class="active" data-cuisine="Toutes">Toutes les cuisines</button><button data-cuisine="Ivoirienne">Côte d’Ivoire</button><button data-cuisine="Africaine">Afrique</button><button data-cuisine="Européenne">Europe</button><button data-cuisine="Internationale">Internationale</button></div><section class="dropi-provision-planner" id="dropiProvisionPlanner"><div class="kicker">NOUVEAU · MON BUDGET PROVISIONS</div><h2>Organisez vos courses selon vos moyens.</h2><p>Indiquez votre budget, le nombre de personnes et la durée à couvrir. Choisissez les plats qui vous intéressent : DROPI prépare une liste modifiable à partir des produits et prix réellement publiés.</p><div class="dropi-provision-fields"><label>Budget disponible (FCFA)<input id="provisionBudget" type="number" min="1" step="500" value="50000"></label><label>Nombre de personnes<input id="provisionPeople" type="number" min="1" max="50" value="4"></label><label>Durée d’approvisionnement (jours)<input id="provisionDays" type="number" min="1" max="365" value="30"></label></div><div class="dropi-provision-meals"><span>Quels plats souhaitez-vous prévoir ?</span><div id="provisionRecipeChoices"></div></div><button class="btn orange" id="buildProvisionList" type="button">Créer ma liste de provisions</button><p class="dropi-provision-disclaimer">Les quantités sont des estimations à ajuster selon l’appétit, les repas pris à l’extérieur et les habitudes du foyer. Aucun prix ne sera inventé.</p><div id="provisionResults" aria-live="polite"></div></section><div class="cuisine-layout"><div><div class="section-head"><h2>Que veux-tu préparer ?</h2><span class="muted" id="recipeCount"></span></div><div class="recipe-grid" id="recipeGrid"></div></div><aside class="recipe-detail" id="recipeDetail"><div class="recipe-detail-empty"><span>🍲</span><h3>Ton prochain repas commence ici</h3><p>Sélectionne un plat pour découvrir les ingrédients et les quantités indicatives.</p></div></aside></div><div class="notice">Les recettes et quantités sont des suggestions de départ. Ajuste-les selon le nombre de personnes, tes habitudes et les produits réellement disponibles. DROPI ne présente aucun prix ou stock fictif.</div></div>
 <div class="view" id="view-supermarket">
  <div class="pageintro"><div class="kicker">DROPI · Supermarché</div><h1>Faites vos courses à votre rythme.</h1><p class="muted">Recherchez directement les produits dont vous avez besoin, parcourez les rayons et consultez les articles réellement publiés par les boutiques.</p></div>
  <section class="dropi-supermarket-panel">
@@ -3987,5 +3987,98 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
 .dropi-supermarket-categories button{flex:none;padding:9px 13px;border:1px solid #e8d9cc;border-radius:999px;background:#fff;color:#6d5848;font-size:11px;font-weight:800;cursor:pointer}
 .dropi-supermarket-categories button.active{border-color:#b95d38;background:#b95d38;color:#fff}
 @media(max-width:620px){.dropi-supermarket-search-row{display:grid;grid-template-columns:1fr 1fr}.dropi-supermarket-search-row input{grid-column:1/-1;width:100%}.dropi-supermarket-search-row button{width:100%;padding:11px 9px}.dropi-supermarket-panel{padding:15px}}
+</style>
+<script id="dropi-provision-planner-v1">
+(function(){
+ const $=id=>document.getElementById(id);
+ let provisionRows=[];
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim();
+ function findCatalogProduct(ingredient){
+  const words=norm(ingredient).split(' ').filter(w=>w.length>2);
+  const list=Array.isArray(window.products)?window.products:[];
+  const candidates=list.map(p=>{const hay=norm([p.name,p.description,p.category_name,p.category].join(' '));let score=words.reduce((n,w)=>n+(hay.includes(w)?1:0),0);return {p,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  return candidates[0]?.p||null;
+ }
+ function renderChoices(){
+  const root=$('provisionRecipeChoices');if(!root||!Array.isArray(window.dropiRecipes))return;
+  root.replaceChildren();
+  window.dropiRecipes.forEach(r=>{const label=document.createElement('label');label.className='dropi-provision-choice';const input=document.createElement('input');input.type='checkbox';input.value=r.id;input.checked=['sauce-graine','kedjenou','alloco'].includes(r.id);const span=document.createElement('span');span.textContent=r.name;label.append(input,span);root.append(label)});
+ }
+ function calculate(){
+  const budget=Number($('provisionBudget')?.value),people=Number($('provisionPeople')?.value),days=Number($('provisionDays')?.value);
+  const results=$('provisionResults');
+  if(!Number.isFinite(budget)||budget<=0||!Number.isInteger(people)||people<1||!Number.isInteger(days)||days<1){results.textContent='Vérifiez le budget, le nombre de personnes et la durée.';return}
+  const ids=[...document.querySelectorAll('#provisionRecipeChoices input:checked')].map(x=>x.value);
+  const recipes=(window.dropiRecipes||[]).filter(r=>ids.includes(r.id));
+  if(!recipes.length){results.textContent='Choisissez au moins un plat pour composer votre liste.';return}
+  const factor=people/4*(days/7);
+  const map=new Map();
+  recipes.forEach(recipe=>recipe.ingredients.forEach(([name,query])=>{
+   const key=norm(name);const current=map.get(key)||{name,query,qty:0};
+   current.qty+=Math.max(1,Math.ceil(factor*0.5*10)/10);map.set(key,current);
+  }));
+  provisionRows=[...map.values()].map((x,i)=>{const p=findCatalogProduct(x.query)||findCatalogProduct(x.name);const price=p&&p.price!==null&&p.price!==undefined&&String(p.price).trim()!==''&&Number.isFinite(Number(p.price))?Number(p.price):null;const stock=p&&p.stock!==null&&p.stock!==undefined&&String(p.stock).trim()!==''?Number(p.stock):null;return {...x,id:i,product:p,price,stock,selected:true}});
+  renderResults(budget,people,days,recipes.length);
+ }
+ function renderResults(budget,people,days,recipeCount){
+  const root=$('provisionResults');root.replaceChildren();
+  const title=document.createElement('h3');title.textContent='Votre liste de provisions estimative';
+  const intro=document.createElement('p');intro.className='muted';intro.textContent=people+' personne(s) · '+days+' jour(s) · '+recipeCount+' plat(s) sélectionné(s)';
+  const list=document.createElement('div');list.className='dropi-provision-list';
+  provisionRows.forEach((row,index)=>{
+   const line=document.createElement('div');line.className='dropi-provision-row';
+   const name=document.createElement('div');name.className='dropi-provision-item-name';const b=document.createElement('b');b.textContent=row.name;const small=document.createElement('small');small.textContent=row.product?(row.product.name||'Produit du catalogue'):'Aucun produit correspondant publié';name.append(b,small);
+   const qty=document.createElement('input');qty.type='number';qty.min='0';qty.step='0.5';qty.value=String(row.qty);qty.setAttribute('aria-label','Quantité de '+row.name);qty.addEventListener('input',()=>{provisionRows[index].qty=Math.max(0,Number(qty.value)||0);updateTotal(budget)});
+   const cost=document.createElement('strong');cost.className='dropi-provision-cost';cost.textContent=row.price===null?'Prix indisponible':Math.round(row.qty*row.price).toLocaleString('fr-FR')+' F';
+   const remove=document.createElement('button');remove.type='button';remove.className='dropi-provision-remove';remove.textContent='Retirer';remove.addEventListener('click',()=>{provisionRows.splice(index,1);renderResults(budget,people,days,recipeCount)});
+   line.append(name,qty,cost,remove);list.append(line);
+  });
+  const summary=document.createElement('div');summary.className='dropi-provision-summary';summary.id='provisionSummary';
+  const tip=document.createElement('p');tip.className='dropi-provision-disclaimer';tip.textContent='Les prix estimés utilisent uniquement les prix des produits correspondants publiés dans le catalogue DROPI. Les quantités doivent être confirmées avec les conditionnements et les vendeurs.';
+  root.append(title,intro,list,summary,tip);updateTotal(budget);
+ }
+ function updateTotal(budget){
+  const summary=$('provisionSummary');if(!summary)return;
+  const known=provisionRows.filter(r=>r.price!==null&&r.selected!==false);
+  const unknown=provisionRows.filter(r=>r.price===null);
+  const total=known.reduce((sum,r)=>sum+r.qty*r.price,0),remaining=budget-total;
+  summary.replaceChildren();
+  const totalLine=document.createElement('div');totalLine.className='dropi-provision-total';totalLine.textContent='Total estimé des articles tarifés : '+Math.round(total).toLocaleString('fr-FR')+' FCFA';
+  const budgetLine=document.createElement('div');budgetLine.textContent='Budget : '+budget.toLocaleString('fr-FR')+' FCFA · '+(remaining>=0?'Reste estimé : '+Math.round(remaining).toLocaleString('fr-FR')+' FCFA':'Dépassement estimé : '+Math.round(-remaining).toLocaleString('fr-FR')+' FCFA');
+  const note=document.createElement('p');note.textContent=unknown.length?unknown.length+' article(s) sans prix publié : le total est incomplet et ne permet pas encore de confirmer que le budget suffit.':'Tous les articles de la liste ont un prix correspondant dans le catalogue.';
+  const status=document.createElement('strong');status.className='dropi-provision-status';status.textContent=unknown.length?'Budget à confirmer : des prix manquent.':remaining>=0?'Cette sélection tarifée entre dans le budget estimé.':'Cette sélection dépasse le budget : réduisez les quantités ou retirez des articles.';
+  summary.append(totalLine,budgetLine,note,status);
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  renderChoices();
+  $('buildProvisionList')?.addEventListener('click',calculate);
+ });
+ const oldLoad=window.loadProducts;
+ if(typeof oldLoad==='function')window.loadProducts=async function(...args){const result=await oldLoad.apply(this,args);if($('provisionResults')&&!$('provisionResults').children.length){}return result};
+})();
+</script>
+<style id="dropi-provision-planner-v1">
+.dropi-provision-planner{margin:22px 0;padding:clamp(17px,3vw,27px);border:1px solid #eadfd5;border-radius:19px;background:linear-gradient(135deg,#fffaf4,#fff 70%);box-shadow:0 9px 28px rgba(65,45,30,.05)}
+.dropi-provision-planner h2{margin:7px 0;font-size:clamp(21px,3vw,29px);color:#392e26}
+.dropi-provision-planner>p{max-width:850px;color:#76685d;line-height:1.6;font-size:13px}
+.dropi-provision-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0}
+.dropi-provision-fields label{display:grid;gap:7px;color:#5d4c3e;font-size:12px;font-weight:800}
+.dropi-provision-fields input,.dropi-provision-row input{width:100%;min-width:0;padding:11px;border:1px solid #e6d9ce;border-radius:10px;background:white;color:#382e26;font:inherit}
+.dropi-provision-meals>span{display:block;margin:8px 0;color:#5d4c3e;font-size:12px;font-weight:850}
+#provisionRecipeChoices{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 17px}
+.dropi-provision-choice{display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid #e9ddd2;border-radius:10px;background:#fff;color:#604e40;font-size:12px;font-weight:700}
+.dropi-provision-choice input{accent-color:#b95d38}
+.dropi-provision-disclaimer{font-size:11px!important;color:#82766c!important}
+#provisionResults{margin-top:20px}
+#provisionResults h3{margin:0 0 6px;color:#3b3028}
+.dropi-provision-list{display:grid;gap:7px;margin:13px 0}
+.dropi-provision-row{display:grid;grid-template-columns:minmax(0,1fr) 82px minmax(85px,auto) auto;align-items:center;gap:9px;padding:10px;border:1px solid #eee5dc;border-radius:11px;background:#fff}
+.dropi-provision-item-name{display:grid;gap:3px;min-width:0}.dropi-provision-item-name b{font-size:12px;color:#42352c}.dropi-provision-item-name small{font-size:10px;color:#8a7b70}
+.dropi-provision-cost{font-size:11px;text-align:right;color:#604b3b}
+.dropi-provision-remove{border:0;background:transparent;color:#a34f32;font-size:10px;font-weight:800;cursor:pointer}
+.dropi-provision-summary{display:grid;gap:7px;padding:15px;border-radius:12px;background:#f7f1ea;color:#59483b;font-size:12px}
+.dropi-provision-total{font-size:15px;font-weight:900;color:#3e3027}
+.dropi-provision-status{margin-top:4px;color:#87502e}
+@media(max-width:620px){.dropi-provision-fields{grid-template-columns:1fr 1fr}.dropi-provision-fields label:first-child{grid-column:1/-1}.dropi-provision-row{grid-template-columns:minmax(0,1fr) 65px;gap:7px}.dropi-provision-cost{text-align:left}.dropi-provision-remove{justify-self:end}.dropi-provision-choice{font-size:11px}}
 </style>
 </body></html>
