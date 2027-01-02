@@ -2775,7 +2775,7 @@ async function loadSellerOrders(){
 }
 async function loadSellerProducts(){
  const root=$('sellerMyProducts');if(!root||!db||!sellerShop?.id)return;root.replaceChildren();
- const {data,error}=await db.from('products').select('id,name,price,stock,is_published,image_urls').eq('shop_id',sellerShop.id).order('created_at',{ascending:false});
+ const {data,error}=await db.from('products').select('id,name,price,stock,is_published,image_urls,attributes').eq('shop_id',sellerShop.id).order('created_at',{ascending:false});
  if(error)throw error;
  if(!data?.length){root.textContent='Aucun produit pour le moment.';return}
  for(const p of data){
@@ -2785,7 +2785,7 @@ async function loadSellerProducts(){
   const meta=document.createElement('div');meta.className='meta';
   const b=document.createElement('b');b.textContent=p.name||'Produit sans nom';
   const small=document.createElement('small');const price=p.price===null||p.price===undefined||String(p.price).trim()===''?NaN:Number(p.price);
-  small.textContent=(Number.isFinite(price)&&price>=0?price.toLocaleString('fr-FR')+' FCFA':'Prix à confirmer')+' · Stock '+(p.stock??'non renseigné')+' · '+(p.is_published?'Publié':'Masqué');meta.append(b,small);
+  const saleUnit=String(p.attributes?.dropi_packaging?.sale_unit_label||'unité');small.textContent=(Number.isFinite(price)&&price>=0?price.toLocaleString('fr-FR')+' FCFA':'Prix à confirmer')+' / '+saleUnit+' · Stock '+(p.stock??'non renseigné')+' '+saleUnit+'(s) · '+(p.is_published?'Publié':'Masqué');meta.append(b,small);
   const btn=document.createElement('button');btn.className='btn ghost';btn.type='button';btn.textContent=p.is_published?'Masquer':'Publier';
   btn.onclick=async()=>{
    const next=!p.is_published,original=btn.textContent;btn.disabled=true;btn.textContent='Mise à jour…';
