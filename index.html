@@ -3995,21 +3995,21 @@ document.addEventListener('DOMContentLoaded',()=>{const field=document.getElemen
  const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim();
  function findCatalogProduct(ingredient){
   const words=norm(ingredient).split(' ').filter(w=>w.length>2);
-  const list=Array.isArray(window.products)?window.products:[];
+  const list=typeof products!=='undefined'&&Array.isArray(products)?products:[];
   const candidates=list.map(p=>{const hay=norm([p.name,p.description,p.category_name,p.category].join(' '));let score=words.reduce((n,w)=>n+(hay.includes(w)?1:0),0);return {p,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
   return candidates[0]?.p||null;
  }
  function renderChoices(){
-  const root=$('provisionRecipeChoices');if(!root||!Array.isArray(window.dropiRecipes))return;
+  const root=$('provisionRecipeChoices');if(!root||typeof dropiRecipes==='undefined'||!Array.isArray(dropiRecipes))return;
   root.replaceChildren();
-  window.dropiRecipes.forEach(r=>{const label=document.createElement('label');label.className='dropi-provision-choice';const input=document.createElement('input');input.type='checkbox';input.value=r.id;input.checked=['sauce-graine','kedjenou','alloco'].includes(r.id);const span=document.createElement('span');span.textContent=r.name;label.append(input,span);root.append(label)});
+  dropiRecipes.forEach(r=>{const label=document.createElement('label');label.className='dropi-provision-choice';const input=document.createElement('input');input.type='checkbox';input.value=r.id;input.checked=['sauce-graine','kedjenou','alloco'].includes(r.id);const span=document.createElement('span');span.textContent=r.name;label.append(input,span);root.append(label)});
  }
  function calculate(){
   const budget=Number($('provisionBudget')?.value),people=Number($('provisionPeople')?.value),days=Number($('provisionDays')?.value);
   const results=$('provisionResults');
   if(!Number.isFinite(budget)||budget<=0||!Number.isInteger(people)||people<1||!Number.isInteger(days)||days<1){results.textContent='Vérifiez le budget, le nombre de personnes et la durée.';return}
   const ids=[...document.querySelectorAll('#provisionRecipeChoices input:checked')].map(x=>x.value);
-  const recipes=(window.dropiRecipes||[]).filter(r=>ids.includes(r.id));
+  const recipes=(typeof dropiRecipes!=='undefined'?dropiRecipes:[]).filter(r=>ids.includes(r.id));
   if(!recipes.length){results.textContent='Choisissez au moins un plat pour composer votre liste.';return}
   const factor=people/4*(days/7);
   const map=new Map();
