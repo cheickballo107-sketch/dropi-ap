@@ -4,11 +4,11 @@
   window.__dropiAfricaTraditions2027 = true;
 
   const IMG = {
-    mode: 'https://mgkente.com/cdn/shop/files/background-editor_output_31605516-5c84-4568-8750-de7124b45e38.png?v=1719692363',
+    mode: 'https://images.pexels.com/photos/34735729/pexels-photo-34735729/free-photo-of-traditional-african-attire-fashion-portrait.jpeg?auto=compress&dpr=1&h=750&w=1260',
     tissus: 'https://www.seamstars.com/assets/blog/african_fabrics_guide.webp',
     bijoux: 'https://images.squarespace-cdn.com/content/v1/5f17619b983c685c7b863b59/1603319009647-UPDHE3GLCRKSA0DO8HSF/resized%2Bbraceletsstill.jpg',
     chaussures: 'https://nyotakazuri.com/cdn/shop/files/WhatsApp_Image_2025-09-19_at_17.16.45_34c74d39.jpg?v=1758614678',
-    artisanat: 'https://images.goway.com/production/hero_image/AdobeStock_275450759.jpeg',
+    artisanat: 'https://zsxkvszxbhpwnvzxdydv.supabase.co/storage/v1/object/public/generated-images/kie/0c2ff1dd-c4c2-4f82-8ca8-c3d53f56fd61/slot-1-1763583237759.png',
     festival: 'https://s.yimg.com/ny/api/res/1.2/WNdQ1cLe.7OD2La5HgqXeA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/euronews_us_news_articles_566/3f0d490194f85b99ea10d542674744c9',
     kente: 'https://www.mgkente.com/cdn/shop/collections/323.jpg?v=1690130967',
     terroir: 'https://savannahsoulfruits.com/cdn/shop/files/small.jpg?v=1768728358&width=3840',
@@ -17,7 +17,7 @@
     musique: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=1200&q=85',
     cuisine: 'https://www.africanewstracker.com/sites/default/files/2025-05/African%20utensils.jpg',
     soin: 'https://d2j6dbq0eux0bg.cloudfront.net/images/89847032/4151413376.jpg',
-    jeux: 'https://www.africaheartwoodproject.org/wp-content/uploads/2016/08/OWAE_1.jpg',
+    jeux: 'https://brocaz.fr/data/medias/photos/084/awale-le-jeu.jpg',
     cadeaux: 'https://www.reflektiondesign.com/cdn/shop/files/small-african-decor-gift-baskets_d0c233c5-a269-4e5d-b585-4630a06dd3ea_1024x1024.jpg?v=1734737162',
     vannerie: 'https://rufinadesigns.com/cdn/shop/articles/how-long-do-bolga-baskets-last-1_1200x800.jpg?v=1723474982'
   };
