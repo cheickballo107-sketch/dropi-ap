@@ -2026,9 +2026,18 @@ async function navigate(name,boutiqueTerm=''){
    if(status)status.textContent='Le catalogue rencontre un problème. Vous pouvez réessayer.';
   }
  }else if(name==='supermarket'){
-  // Navigation locale et immédiate : aucun appel réseau ni rendu global au clic.
-  // Les 51 fiches de base restent consultables sans dépendre de Supabase.
-  window.searchDropiSupermarket?.();
+  // Afficher d'abord la page : le rendu et le réseau ne doivent jamais bloquer le clic.
+  const marketStatus=$('supermarketStatus');
+  if(marketStatus)marketStatus.textContent='Ouverture du supermarché…';
+  window.setTimeout(()=>{
+   try{
+    window.searchDropiSupermarket?.();
+    if(!dropiProductsLoadedOnce&&!dropiProductsLoadPromise)void loadProducts({marketOnly:true});
+   }catch(error){
+    console.error('DROPI supermarché: initialisation différée',error);
+    if(marketStatus)marketStatus.textContent='Les rayons restent accessibles. Le chargement des annonces peut être relancé.';
+   }
+  },0);
  }else if(name==='boutiques'){
   try{await loadBoutiques(boutiqueTerm)}catch(error){console.error('DROPI boutiques:',error)}
  }
