@@ -1948,6 +1948,7 @@ let boutiqueLoadSequence=0;
 let boutiqueCategoryFilter='';
 async function loadBoutiques(term=''){
  const requestId=++boutiqueLoadSequence;
+ boutiqueCategoryFilter='';
  boutiqueSearchTerm=String(term||'');const root=$('boutiquesList'),status=$('boutiquesStatus');if(!root||!status)return;status.textContent='Chargement…';root.replaceChildren();
  if(!db){status.textContent='Service temporairement indisponible';root.textContent='Connexion au catalogue impossible pour le moment.';return}
  try{
