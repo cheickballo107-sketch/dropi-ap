@@ -261,3 +261,70 @@
   `;
   document.head.appendChild(css);
 })();
+
+
+/* DROPI Africa — illustration originale de paysage et de savoir-faire (V5) */
+(() => {
+  if (window.__dropiAfricaIllustrationV5) return;
+  window.__dropiAfricaIllustrationV5 = true;
+  const css = document.createElement('style');
+  css.id = 'dropi-africa-illustration-v5-style';
+  css.textContent = `
+    #view-africa .pageintro{isolation:isolate}
+    #view-africa .dropi-africa-landscape{position:absolute;z-index:0;right:0;bottom:0;width:min(53%,590px);height:100%;opacity:.94;pointer-events:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.42) 19%,#000 48%)}
+    #view-africa .dropi-africa-landscape svg{display:block;width:100%;height:100%}
+    #view-africa .pageintro>.kicker,#view-africa .pageintro>h1,#view-africa .pageintro>.muted{position:relative;z-index:2}
+    #view-africa .dropi-africa-signature{position:relative;z-index:3}
+    #view-africa .pageintro>.muted{max-width:min(680px,68%)}
+    #view-africa .dropi-africa-landscape .af-art-line{fill:none;stroke:#f5d99b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.86}
+    #view-africa .dropi-africa-landscape .af-art-detail{fill:none;stroke:#f3c56c;stroke-width:1.4;opacity:.78}
+    #view-africa .dropi-africa-landscape .af-art-fill{fill:#d58a49}
+    @media(max-width:760px){#view-africa .dropi-africa-landscape{width:72%;height:74%;opacity:.43;mask-image:linear-gradient(90deg,transparent 0%,#000 48%)}#view-africa .pageintro>.muted{max-width:100%;padding-right:4px}}
+    @media(max-width:420px){#view-africa .dropi-africa-landscape{width:88%;height:62%;opacity:.30}}
+  `;
+  document.head.appendChild(css);
+  function insertLandscape(){
+    const intro=document.querySelector('#view-africa .pageintro');
+    if(!intro || intro.querySelector('.dropi-africa-landscape')) return;
+    const art=document.createElement('div');
+    art.className='dropi-africa-landscape';
+    art.setAttribute('aria-hidden','true');
+    art.innerHTML=`
+      <svg viewBox="0 0 620 340" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="afSkyV5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7b65b" stop-opacity=".16"/><stop offset="1" stop-color="#d16d3f" stop-opacity=".06"/></linearGradient>
+          <pattern id="afWeaveV5" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 9H18M9 0V18" stroke="#e9c47d" stroke-width="1" opacity=".22"/><path d="M0 0 18 18M18 0 0 18" stroke="#e9c47d" stroke-width=".7" opacity=".14"/></pattern>
+        </defs>
+        <path d="M0 0H620V340H0Z" fill="url(#afSkyV5)"/>
+        <circle cx="465" cy="83" r="42" fill="#e8b95e" opacity=".75"/><circle cx="465" cy="83" r="56" fill="none" stroke="#f1d69d" stroke-width="1.5" opacity=".45"/>
+        <path d="M0 230Q110 165 220 216T440 201T620 204V340H0Z" fill="#315b42" opacity=".82"/>
+        <path d="M0 263Q140 206 265 250T500 232T620 250V340H0Z" fill="#a95535" opacity=".72"/>
+        <path d="M0 292Q150 245 310 277T620 264V340H0Z" fill="#d18b49" opacity=".44"/>
+        <path d="M0 0H620V340H0Z" fill="url(#afWeaveV5)" opacity=".65"/>
+        <path d="M390 251Q375 211 384 169Q369 141 371 119Q377 102 390 119Q401 91 413 113Q431 96 439 119Q455 111 459 131Q453 155 436 171Q448 211 445 251Z" fill="#d58a49"/>
+        <path d="M413 245Q409 196 415 154M415 167Q394 145 386 125M417 158Q433 139 445 128M413 184Q392 174 382 158M417 190Q438 177 451 160" class="af-art-line"/>
+        <path d="M387 131Q403 119 414 131M420 132Q434 116 447 133M397 150Q410 142 418 151" class="af-art-detail"/>
+        <path d="M466 255V196L515 161L564 196V255Z" fill="#8d492f" stroke="#f0c778" stroke-width="2"/>
+        <path d="M456 198L515 153L574 198" class="af-art-line"/>
+        <path d="M502 255V218Q515 201 528 218V255" fill="#203d30" stroke="#f0c778" stroke-width="2"/>
+        <path d="M478 210H491V224H478ZM540 210H553V224H540Z" fill="#e9bd6b"/>
+        <path d="M467 235H563M515 162V178" class="af-art-detail"/>
+        <path d="M72 267L92 222L112 267Z" fill="#e5ad58" stroke="#f5d99b" stroke-width="1.8"/>
+        <path d="M62 222H122L112 210H72Z" fill="#a95535" stroke="#f5d99b" stroke-width="1.5"/>
+        <path d="M77 267V281M107 267V281M68 281H117" class="af-art-line"/>
+        <path d="M130 274Q145 251 160 274L154 290H136Z" fill="#d58a49" stroke="#f5d99b" stroke-width="1.7"/>
+        <path d="M135 272Q145 260 155 272M138 279H152M140 284H150" class="af-art-detail"/>
+        <path d="M0 310L30 292L60 310L90 292L120 310L150 292L180 310L210 292L240 310L270 292L300 310L330 292L360 310L390 292L420 310L450 292L480 310L510 292L540 310L570 292L600 310L620 298V340H0Z" fill="#203d30" opacity=".7"/>
+        <path d="M0 315H620M0 329H620" stroke="#f1c36b" stroke-width="2" opacity=".8"/>
+        <path d="M14 315L24 329L34 315L44 329L54 315L64 329L74 315L84 329L94 315L104 329L114 315L124 329L134 315L144 329L154 315L164 329L174 315L184 329L194 315L204 329L214 315L224 329L234 315L244 329L254 315L264 329L274 315L284 329L294 315L304 329L314 315L324 329L334 315L344 329L354 315L364 329L374 315L384 329L394 315L404 329L414 315L424 329L434 315L444 329L454 315L464 329L474 315L484 329L494 315L504 329L514 315L524 329L534 315L544 329L554 315L564 329L574 315L584 329L594 315L604 329" fill="none" stroke="#e9bd6b" stroke-width="1.5" opacity=".9"/>
+        <path d="M27 42L43 58L27 74L11 58Z M82 68L94 80L82 92L70 80Z M560 35L576 51L560 67L544 51Z" class="af-art-detail"/>
+        <path d="M27 49V67M18 58H36M560 42V60M551 51H569" class="af-art-line"/>
+      </svg>`;
+    intro.appendChild(art);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',insertLandscape,{once:true});
+  else insertLandscape();
+  const observer=new MutationObserver(insertLandscape);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  window.setTimeout(()=>observer.disconnect(),12000);
+})();
