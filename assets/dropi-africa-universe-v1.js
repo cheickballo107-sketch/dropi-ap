@@ -17,7 +17,7 @@
     musique: 'https://www.pabsttheatergroup.com/assets/img/2024.11.11-V-Habib-Koite500x500-Web-Thumbnail-cb2069f751.png',
     cuisine: 'https://media.assettype.com/outlooktraveller%2F2026-02-24%2Fdaohs0tq%2FTo_order_contact_0714678114_or_visit_our_website_www_marikiti_Mombasa_com_Payment_option_cash_on.jpg?auto=format%2Ccompress&w=640',
     soin: 'https://d2j6dbq0eux0bg.cloudfront.net/images/89847032/4151413376.jpg',
-    vannerie: 'https://ghanacrafts.org/wp-content/uploads/2020/06/bolga-baskets.jpg'
+    vannerie: 'https://www.dilwana.com/cdn/shop/files/Handcrafted_Nile_Amphora_by_Dilwana_5.jpg?v=1755091474&width=720'
   };
 
   const css = [
