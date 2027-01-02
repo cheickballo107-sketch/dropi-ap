@@ -2026,16 +2026,9 @@ async function navigate(name,boutiqueTerm=''){
    if(status)status.textContent='Le catalogue rencontre un problème. Vous pouvez réessayer.';
   }
  }else if(name==='supermarket'){
-  // Afficher immédiatement le marché : le chargement réseau ne doit jamais bloquer la navigation.
+  // Navigation locale et immédiate : aucun appel réseau ni rendu global au clic.
+  // Les 51 fiches de base restent consultables sans dépendre de Supabase.
   window.searchDropiSupermarket?.();
-  if(!dropiProductsLoadedOnce&&!dropiProductsLoadPromise){
-   const status=$('supermarketStatus');
-   if(status)status.textContent='Chargement des annonces disponibles… Les produits de base restent accessibles.';
-   Promise.resolve().then(()=>loadProducts({marketOnly:true})).catch(error=>{
-    console.error('DROPI marché:',error);
-    if(status)status.textContent='Les annonces en ligne sont momentanément indisponibles. Les produits de base restent consultables.';
-   });
-  }
  }else if(name==='boutiques'){
   try{await loadBoutiques(boutiqueTerm)}catch(error){console.error('DROPI boutiques:',error)}
  }
@@ -3624,9 +3617,9 @@ async function dropiOpenBoutiques(event){
       window.dropiEnsureAfricaTraditions();
     }
     window.scrollTo({top:0,behavior:'smooth'});
-    if(destination==='supermarket'&&typeof loadProducts==='function'){
-      // Le supermarché ne doit pas charger/rendre tout le catalogue dans les autres rubriques.
-      loadProducts({marketOnly:true});
+    if(destination==='supermarket'){
+      // Le supermarché s'ouvre en mode local : pas de requête Supabase au clic.
+      window.searchDropiSupermarket?.();
     }else if(['marketplace','brands','watches'].includes(destination)&&typeof loadProducts==='function'){
       loadProducts();
     }
