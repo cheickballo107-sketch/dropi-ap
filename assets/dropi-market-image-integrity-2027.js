@@ -56,6 +56,35 @@ function boot(){
  const mango=[...grid.querySelectorAll('.sm-seed-card')].filter(c=>norm(c.querySelector('h3')?.textContent)==='mangues');
  mango.slice(1).forEach(c=>c.remove());
  fruits.forEach(item=>addCard(grid,item));
+ // Garde-fou : aucune photo cassée ni répétée entre deux produits différents.
+ const seenImages=new Map();
+ grid.querySelectorAll('.sm-seed-card').forEach(card=>{
+  const title=card.querySelector('h3')?.textContent?.trim()||'Produit';
+  const picture=card.querySelector('img');if(!picture)return;
+  picture.alt='Photo du produit : '+title;
+  picture.loading='lazy';picture.decoding='async';
+  if(!picture.dataset.dropiErrorGuard){
+   picture.dataset.dropiErrorGuard='1';
+   picture.addEventListener('error',()=>{
+    picture.hidden=true;
+    if(!picture.nextElementSibling?.classList.contains('dropi-market-image-fallback')){
+     const fallback=document.createElement('div');fallback.className='dropi-market-image-fallback';
+     fallback.textContent='Photo indisponible — fiche à vérifier avant publication';
+     picture.insertAdjacentElement('afterend',fallback);
+    }
+   },{once:true});
+  }
+  const source=picture.getAttribute('src')||picture.src;
+  const key=source.split('?')[0];
+  if(seenImages.has(key)&&norm(seenImages.get(key))!==norm(title)){
+   picture.hidden=true;
+   if(!picture.nextElementSibling?.classList.contains('dropi-market-image-fallback')){
+    const fallback=document.createElement('div');fallback.className='dropi-market-image-fallback';
+    fallback.textContent='Photo masquée : doublon détecté, image spécifique requise';
+    picture.insertAdjacentElement('afterend',fallback);
+   }
+  }else seenImages.set(key,title);
+ });
  const count=document.querySelector('.sm-seed-count');
  if(count)count.textContent=grid.querySelectorAll('.sm-seed-card').length+' références de départ';
  const style=document.createElement('style');style.id='dropi-market-image-integrity-styles';
