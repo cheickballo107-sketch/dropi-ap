@@ -74,7 +74,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const summary=document.createElement('div');summary.className='dropi-family-summary';const sum=document.createElement('strong');sum.textContent='Total estimatif des produits tarifés : '+money(total);summary.append(sum);
    const missing=rows.filter(r=>!r.offers.length);const info=document.createElement('p');info.textContent=missing.length?missing.length+' produit(s) sans offre exploitable : '+missing.map(r=>r.name).join(', ')+'. Le total est incomplet.':'Tous les ingrédients disposent d’au moins une offre avec prix publié.';summary.append(info);
    const sellers=new Set(rows.filter(r=>r.offers.length&&r.qty>0).map(r=>r.offers[r.selected].shop));const split=document.createElement('p');split.textContent=sellers.size+' vendeur(s) dans cette simulation. Les frais de livraison ne sont pas inclus.';summary.append(split);
-   const safety=document.createElement('p');safety.textContent='Préparation uniquement : aucune commande, substitution, dépense ou modification de commande sans validation explicite du client.';summary.append(safety);list.append(summary)}
+   const safety=document.createElement('p');safety.textContent='Préparation uniquement : aucune commande, substitution, dépense ou modification de commande sans validation explicite du client.';summary.append(safety);
+   const reviewButton=document.createElement('button');reviewButton.type='button';reviewButton.className='btn orange';reviewButton.textContent='Vérifier le panier avant commande';
+   const review=document.createElement('div');review.className='dropi-family-review';review.setAttribute('aria-live','polite');
+   reviewButton.addEventListener('click',()=>{
+    review.replaceChildren();const heading=document.createElement('h4');heading.textContent='Contrôle avant validation';review.append(heading);
+    const blockers=[];
+    if(missing.length)blockers.push(missing.length+' ingrédient(s) sans offre tarifée.');
+    const zero=rows.filter(r=>r.offers.length&&r.qty===0);if(zero.length)blockers.push(zero.length+' produit(s) avec quantité nulle.');
+    const unknownStock=rows.filter(r=>r.offers.length&&r.qty>0&&r.offers[r.selected].stock===null);if(unknownStock.length)blockers.push(unknownStock.length+' produit(s) dont le stock n’est pas renseigné.');
+    const lines=document.createElement('ul');if(blockers.length){blockers.forEach(message=>{const li=document.createElement('li');li.textContent=message;lines.append(li)});const status=document.createElement('strong');status.textContent='Panier incomplet : vérifiez ces points avant de poursuivre.';review.append(status,lines)}else{const status=document.createElement('strong');status.textContent='Les produits sélectionnés ont des prix publiés et des quantités positives.';review.append(status)}
+    const delivery=document.createElement('p');delivery.textContent='Étape encore nécessaire : obtenir une estimation de livraison et confirmer l’adresse, les délais et le montant final auprès des vendeurs. Ces informations ne sont pas encore calculées ici.';review.append(delivery);
+    const payment=document.createElement('p');payment.textContent='Aucun paiement ni ordre d’achat n’a été déclenché. La validation finale devra afficher le récapitulatif complet et demander un accord explicite.';review.append(payment);
+   });
+   summary.append(reviewButton,review);list.append(summary)}
   draw();
  }
  function boot(){install();let tries=0;const timer=setInterval(()=>{tries++;install();if($('dropi-family-smart-basket')||tries>=20)clearInterval(timer)},500)}
