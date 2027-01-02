@@ -38,7 +38,7 @@
 
     '#view-africa{--af-ink:#17251f;--af-forest:#203d30;--af-clay:#a84e32;--af-gold:#d7a653;--af-paper:#f7f3eb;--af-muted:#746f64;padding:8px 0 34px}',
     '#view-africa .af27-wrap{display:grid;gap:30px}',
-    '#view-africa .af27-hero{position:relative;min-height:480px;display:flex;align-items:end;overflow:hidden;border-radius:25px;color:#fff;background:#263d31 url(https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946) center 34%/cover no-repeat;isolation:isolate}',
+    '#view-africa .af27-hero{position:relative;min-height:480px;display:flex;align-items:end;overflow:hidden;border-radius:25px;color:#fff;background:#263d31 url(https://images-pw.pixieset.com/elementfield/Q00XMop/DSC_4608KG-7a2c0141-1500.jpg) center 34%/cover no-repeat;isolation:isolate}',
     '#view-africa .af27-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2}',
     '#view-africa .af27-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,29,22,.91),rgba(14,29,22,.55) 52%,rgba(14,29,22,.08)),linear-gradient(0deg,rgba(14,29,22,.3),transparent 65%);z-index:-1}',
     '#view-africa .af27-hero-copy{max-width:700px;padding:clamp(24px,5vw,58px)}',
@@ -148,13 +148,27 @@
     ['🇨🇩','RDC','Raphia, art Kuba, sculptures, vannerie et créations contemporaines','produits traditionnels RDC raphia Kuba sculptures vannerie artisanat'],
     ['🇲🇦','Maroc','Tapis, cuir, poterie, zellige, vannerie et objets de maison','artisanat marocain tapis cuir poterie zellige vannerie objets maison']  ];
 
-  // Secours photographique : si une source tombe, on garde une vraie photo plutôt qu'un visuel illustré.
+  // Secours photographique par catégorie : aucune carte ne retombe sur un visuel illustré.
   window.__dropiAfricaFallbackImage = window.__dropiAfricaFallbackImage || function(label){
     const key=String(label||'').toLowerCase();
-    if(key.includes('masque')||key.includes('artisanat')) return 'https://www.africanpluralart.com/cdn/shop/products/Chokwe_Mask_Wood_D.R_Congo_African_Art.jpg?v=1737137193';
-    if(key.includes('jeu')||key.includes('enfance')) return 'https://media-files.abidjan.net/photo/activites-de-vacances-a-korhogo-le-ministre-amadou-coulibaly-erige-un-villa_zcjff9i9v8l.jpg';
-    if(key.includes('mode')||key.includes('tenue')) return 'https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946';
-    return 'https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946';
+    const photos=[
+      ['mode','https://www.mgkente.com/cdn/shop/files/7466c2996bb54e7e2cf9453b6cbeacf4.jpg?v=1721481419&width=1946'],
+      ['pagnes','https://www.seamstars.com/assets/blog/african_fabrics_guide.webp'],
+      ['bracelets','https://images.squarespace-cdn.com/content/v1/5f17619b983c685c7b863b59/1603319009647-UPDHE3GLCRKSA0DO8HSF/resized%2Bbraceletsstill.jpg'],
+      ['chaussures','https://nyotakazuri.com/cdn/shop/files/WhatsApp_Image_2025-09-19_at_17.16.45_34c74d39.jpg?v=1758614678'],
+      ['masques','https://www.africanpluralart.com/cdn/shop/products/Chokwe_Mask_Wood_D.R_Congo_African_Art.jpg?v=1737137193'],
+      ['festivals','https://s.yimg.com/ny/api/res/1.2/WNdQ1cLe.7OD2La5HgqXeA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/euronews_us_news_articles_566/3f0d490194f85b99ea10d542674744c9'],
+      ['saveurs','https://savannahsoulfruits.com/cdn/shop/files/small.jpg?v=1768728358&width=3840'],
+      ['beaute','https://cdn.24.co.za/files/Cms/General/d/562/c0c218cffe2746e5ba3d38dc3b0ef462.jpg'],
+      ['maison','https://www.dilwana.com/cdn/shop/files/Handcrafted_Nile_Amphora_by_Dilwana_5.jpg?v=1755091474&width=720'],
+      ['instruments','https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=1200&q=85'],
+      ['cuisine','https://www.africanewstracker.com/sites/default/files/2025-05/African%20utensils.jpg'],
+      ['vannerie','https://rufinadesigns.com/cdn/shop/articles/how-long-do-bolga-baskets-last-1_1200x800.jpg?v=1723474982'],
+      ['jeux','https://media-files.abidjan.net/photo/activites-de-vacances-a-korhogo-le-ministre-amadou-coulibaly-erige-un-villa_zcjff9i9v8l.jpg'],
+      ['cadeaux','https://www.reflektiondesign.com/cdn/shop/files/small-african-decor-gift-baskets_d0c233c5-a269-4e5d-b585-4630a06dd3ea_1024x1024.jpg?v=1734737162']
+    ];
+    const found=photos.find(([name])=>key.includes(name));
+    return found?found[1]:'https://images-pw.pixieset.com/elementfield/Q00XMop/DSC_4608KG-7a2c0141-1500.jpg';
   };
 
   function search(query){
