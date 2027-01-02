@@ -68,14 +68,15 @@
     if (button) {
       const secureButton = button.cloneNode(true);
       button.replaceWith(secureButton);
+      secureButton.removeAttribute('onclick');
       secureButton.textContent = 'Accéder à mon espace vendeur →';
       secureButton.addEventListener('click', event => {
         event.preventDefault();
         event.stopImmediatePropagation();
         if (typeof currentUser === 'undefined' || !currentUser || typeof currentProfile === 'undefined' || !currentProfile) {
+          if (typeof window.openLogin === 'function') window.openLogin();
           const msg = document.getElementById('loginMessage');
           if (msg) msg.textContent = 'Connectez-vous avec votre compte vendeur DROPI pour proposer vos créations dans Afrique & traditions.';
-          if (typeof window.openLogin === 'function') window.openLogin();
           return;
         }
         if (currentProfile.role !== 'seller' && currentProfile.role !== 'admin') {
