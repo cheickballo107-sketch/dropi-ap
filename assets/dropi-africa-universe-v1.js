@@ -328,3 +328,46 @@
   observer.observe(document.documentElement,{childList:true,subtree:true});
   window.setTimeout(()=>observer.disconnect(),12000);
 })();
+
+
+/* DROPI Africa — finitions des cartes et hiérarchie visuelle (V6) */
+(() => {
+  if (window.__dropiAfricaFinishingV6) return;
+  window.__dropiAfricaFinishingV6 = true;
+  const css = document.createElement('style');
+  css.id = 'dropi-africa-finishing-v6-style';
+  css.textContent = `
+    #view-africa .dropi-africa-entry{isolation:isolate;overflow:hidden;transform:translateZ(0)}
+    #view-africa .dropi-africa-entry img{filter:saturate(1.08) contrast(1.03);transform:scale(1.001)}
+    #view-africa .dropi-africa-entry:before{
+      content:"";position:absolute;z-index:0;top:12px;right:12px;width:35px;height:35px;
+      border:1px solid rgba(255,232,185,.82);opacity:.88;transform:rotate(45deg);
+      background:repeating-linear-gradient(0deg,rgba(255,232,185,.18) 0 3px,transparent 3px 7px);
+      pointer-events:none;
+    }
+    #view-africa .dropi-africa-entry span,#view-africa .dropi-africa-entry small{position:relative;z-index:1}
+    #view-africa .dropi-africa-entry:hover{box-shadow:0 14px 28px rgba(64,39,23,.22);border-color:#e2b65f!important}
+    #view-africa .culture-heading{position:relative;overflow:hidden}
+    #view-africa .culture-heading:after{
+      content:"";position:absolute;right:14px;top:50%;width:34px;height:34px;
+      border:1px solid rgba(157,76,49,.38);transform:translateY(-50%) rotate(45deg);
+      background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(157,76,49,.16) 5px 7px);
+      pointer-events:none;
+    }
+    #view-africa .ivory-hero,#view-africa .festival-shop,#view-africa .seller-tradition{
+      position:relative;overflow:hidden;
+    }
+    #view-africa .ivory-hero{border-color:#c99a5b}
+    #view-africa .festival-shop{border-radius:16px}
+    #view-africa .seller-tradition{border-radius:18px}
+    #view-africa .dropi-africa-origin{border-radius:0 13px 13px 0}
+    @media(max-width:480px){
+      #view-africa .culture-heading{padding-right:55px}
+      #view-africa .culture-heading:after{right:10px;width:27px;height:27px}
+      #view-africa .dropi-africa-entry:before{top:9px;right:9px;width:27px;height:27px}
+    }
+    @media(hover:none){#view-africa .dropi-africa-entry:hover{box-shadow:0 9px 22px rgba(71,43,25,.15)}}
+    @media(prefers-reduced-motion:reduce){#view-africa .dropi-africa-entry img{transform:none}}
+  `;
+  document.head.appendChild(css);
+})();
