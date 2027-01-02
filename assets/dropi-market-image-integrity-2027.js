@@ -9,8 +9,8 @@ const fixes={
  'citrons':'https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=720&q=85',
  'tomate':'https://images.unsplash.com/photo-1467020323552-36f7bf0e30e6?auto=format&fit=crop&w=720&q=85',
  'tomates':'https://image.popmama.com/post/20260304/upload_020661a029d36d8771df1a390aebccd5_fe0a0416-3fb5-4d4e-b360-a5c1d9600a8a.jpg',
- 'aubergine':'https://img.povar.ru/uploads/59/28/af/08/bazilik-855383.jpg',
- 'aubergines':'https://img.povar.ru/uploads/59/28/af/08/bazilik-855383.jpg',
+ 'aubergine':'https://images.unsplash.com/photo-1692958208966-9e7bbf3cd12f?auto=format&fit=crop&w=720&q=85',
+ 'aubergines':'https://images.unsplash.com/photo-1692958208966-9e7bbf3cd12f?auto=format&fit=crop&w=720&q=85',
  'riz':'https://assets.st-note.com/img/1732171376-xgSjIuBwrDaGAVK2vHscLEkU.png?fit=bounds&height=2000&quality=85&width=2000',
  'farine':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912'
 };
