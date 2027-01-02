@@ -1545,6 +1545,16 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 .dropi-order-total{margin-top:10px;color:#80543c;font-size:13px;font-weight:850}
 .dropi-order-quantity-controls button:focus-visible,.dropi-order-quantity-controls input:focus-visible{outline:3px solid #d98b68;outline-offset:2px}
 </style>
+
+<style id="dropi-shop-category-directory-v1">
+.dropi-shop-category-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:thin}
+.dropi-shop-category-filters button{flex:none;border:1px solid #e8d9cc;border-radius:999px;background:#fff;color:#6d5848;padding:9px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.dropi-shop-category-filters button.active{border-color:#b95d38;background:#b95d38;color:#fff}
+.dropi-shop-tags{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.dropi-shop-tags span{border:1px solid #eaded3;border-radius:7px;background:#fbf7f2;color:#765a47;padding:4px 7px;font-size:10px;font-weight:750}
+.dropi-shop-verification{display:inline-flex;margin:2px 0 9px;padding:5px 8px;border:1px solid #e8e1d9;border-radius:7px;background:#f8f6f2;color:#746d65;font-size:9px;font-weight:800}
+.boutique-card[hidden]{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1613,7 +1623,7 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
   <button class="btn orange" type="submit">Rechercher</button>
   <button class="boutique-clear" id="boutiqueSearchClear" type="button">Effacer</button>
  </form>
-</section><div class="boutique-specialties" aria-label="Spécialités"><button class="active" data-specialty="">Toutes</button><button data-specialty="téléphone">📱 Téléphones</button><button data-specialty="informatique">💻 Informatique</button><button data-specialty="mode">👟 Mode</button><button data-specialty="beauté">✨ Beauté</button><button data-specialty="maison">🏠 Maison</button><button data-specialty="alimentation">🛒 Alimentation</button><button data-specialty="artisanat">🧺 Artisanat</button><button data-specialty="bijoux montres">💍 Montres & bijoux</button><button data-specialty="électroménager">⚡ Électroménager</button><button data-specialty="accessoires">👜 Accessoires</button><button data-specialty="sport">🏀 Sport & équipements</button><button data-specialty="restaurant">🍽️ Restaurants</button><button data-specialty="cuisine africaine">🌍 Cuisine africaine</button><button data-specialty="cuisine européenne">🍝 Cuisine européenne</button><button data-specialty="cuisine ivoirienne">🍲 Cuisine ivoirienne</button><button data-specialty="cuisine internationale">🌐 Cuisine du monde</button><button data-specialty="chaussures">👟 Chaussures</button></div><div class="section-head"><h2>Les marchands</h2><span class="muted" id="boutiquesStatus">Chargement…</span></div><div class="boutique-grid" id="boutiquesList"><div class="skeleton"></div><div class="skeleton"></div></div><div class="notice">Seules les boutiques ayant au moins un produit publié sont présentées. Les vendeurs pourront enrichir leur description pour être retrouvés par spécialité.</div></div>
+</section><div class="boutique-specialties" aria-label="Spécialités"><button class="active" data-specialty="">Toutes</button><button data-specialty="téléphone">📱 Téléphones</button><button data-specialty="informatique">💻 Informatique</button><button data-specialty="mode">👟 Mode</button><button data-specialty="beauté">✨ Beauté</button><button data-specialty="maison">🏠 Maison</button><button data-specialty="alimentation">🛒 Alimentation</button><button data-specialty="artisanat">🧺 Artisanat</button><button data-specialty="bijoux montres">💍 Montres & bijoux</button><button data-specialty="électroménager">⚡ Électroménager</button><button data-specialty="accessoires">👜 Accessoires</button><button data-specialty="sport">🏀 Sport & équipements</button><button data-specialty="restaurant">🍽️ Restaurants</button><button data-specialty="cuisine africaine">🌍 Cuisine africaine</button><button data-specialty="cuisine européenne">🍝 Cuisine européenne</button><button data-specialty="cuisine ivoirienne">🍲 Cuisine ivoirienne</button><button data-specialty="cuisine internationale">🌐 Cuisine du monde</button><button data-specialty="chaussures">👟 Chaussures</button></div><div class="section-head"><h2>Les marchands</h2><span class="muted" id="boutiquesStatus">Chargement…</span></div><div class="dropi-shop-category-filters" id="dropiBoutiqueCategoryFilters" aria-label="Filtrer les boutiques par catégorie"></div><div class="boutique-grid" id="boutiquesList"><div class="skeleton"></div><div class="skeleton"></div></div><div class="notice">Seules les boutiques ayant au moins un produit publié sont présentées. Les vendeurs pourront enrichir leur description pour être retrouvés par spécialité.</div></div>
 <div class="view" id="view-other">
  <div class="pageintro"><div class="kicker">L’univers sans limites de DROPI</div><h1>Autres commerces</h1><p class="muted">Vous cherchez un article qui ne figure pas dans nos univers ? Décrivez-le ou dites son nom : DROPI vous aidera à retrouver les produits publiés correspondants.</p></div>
  <section class="other-search-panel">
@@ -1935,13 +1945,43 @@ function openDropiSpecialty(title,term,specialtyKey){
 }
 let boutiqueSearchTerm='';
 let boutiqueLoadSequence=0;
+let boutiqueCategoryFilter='';
 async function loadBoutiques(term=''){
  const requestId=++boutiqueLoadSequence;
  boutiqueSearchTerm=String(term||'');const root=$('boutiquesList'),status=$('boutiquesStatus');if(!root||!status)return;status.textContent='Chargement…';root.replaceChildren();
  if(!db){status.textContent='Service temporairement indisponible';root.textContent='Connexion au catalogue impossible pour le moment.';return}
- try{const {data,error}=await db.rpc('dropi_public_search_shops',{p_search:boutiqueSearchTerm||null,p_limit:60,p_offset:0});if(error)throw error;if(requestId!==boutiqueLoadSequence)return;const shops=Array.isArray(data)?data:[];status.textContent=shops.length+' boutique(s) trouvée(s)';
- if(!shops.length){const empty=document.createElement('div');empty.className='notice';empty.textContent=boutiqueSearchTerm?'Aucune boutique publiée ne correspond encore à cette spécialité. Essayez une autre catégorie.':'Les marchands arrivent bientôt. Dès qu’une boutique aura publié ses premiers articles, elle apparaîtra ici.';root.append(empty);return}
- for(const shop of shops){const card=document.createElement('article');card.className='boutique-card';const mark=document.createElement('div');mark.className='boutique-mark';mark.textContent=(shop.shop_name||'D').trim().slice(0,1).toLocaleUpperCase('fr');const body=document.createElement('div');body.className='boutique-card-body';const name=document.createElement('h3');name.textContent=shop.shop_name||'Boutique DROPI';const desc=document.createElement('p');desc.textContent=shop.shop_description||'Découvrez les articles publiés par ce marchand.';const count=document.createElement('small');count.textContent=Number(shop.published_products_count||0)+' article(s) disponible(s)';const action=document.createElement('button');action.className='btn orange';action.textContent='Voir les articles →';action.addEventListener('click',()=>openBoutiqueProducts(shop.shop_id,shop.shop_name,shop));body.append(name,desc,count,action);card.append(mark,body);root.append(card)}
+ try{
+  const {data,error}=await db.rpc('dropi_public_search_shops',{p_search:boutiqueSearchTerm||null,p_limit:60,p_offset:0});
+  if(error)throw error;if(requestId!==boutiqueLoadSequence)return;
+  const shops=Array.isArray(data)?data:[];status.textContent=shops.length+' boutique(s) trouvée(s)';
+  const filterRoot=$('dropiBoutiqueCategoryFilters');
+  let categoryMap=new Map();
+  if(shops.length){
+   const ids=shops.map(x=>x.shop_id).filter(Boolean);
+   const {data:products,error:productsError}=await db.from('dropi_public_products').select('shop_id,category_name').in('shop_id',ids);
+   if(productsError)console.warn('Catégories des boutiques indisponibles:',productsError);
+   else (products||[]).forEach(product=>{const category=String(product.category_name||'').trim();if(!category)return;const key=product.shop_id;if(!categoryMap.has(key))categoryMap.set(key,new Set());categoryMap.get(key).add(category)});
+  }
+  const categories=[...new Set([...categoryMap.values()].flatMap(set=>[...set]))].sort((a,b)=>a.localeCompare(b,'fr'));
+  if(filterRoot){
+   filterRoot.replaceChildren();
+   const all=document.createElement('button');all.type='button';all.className='active';all.textContent='Toutes les catégories';all.addEventListener('click',()=>{boutiqueCategoryFilter='';filterRoot.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===all));root.querySelectorAll('.boutique-card').forEach(card=>card.hidden=false);const visible=root.querySelectorAll('.boutique-card:not([hidden])').length;status.textContent=visible+' boutique(s) affichée(s)'});filterRoot.append(all);
+   categories.forEach(category=>{const button=document.createElement('button');button.type='button';button.textContent=category;button.addEventListener('click',()=>{boutiqueCategoryFilter=category;filterRoot.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));let visible=0;root.querySelectorAll('.boutique-card').forEach(card=>{const show=card.dataset.categories.split('|').includes(category);card.hidden=!show;if(show)visible++});status.textContent=visible+' boutique(s) dans « '+category+' »'});filterRoot.append(button)});
+  }
+  if(!shops.length){const empty=document.createElement('div');empty.className='notice';empty.textContent=boutiqueSearchTerm?'Aucune boutique publiée ne correspond encore à cette spécialité. Essayez une autre catégorie.':'Les marchands arrivent bientôt. Dès qu’une boutique aura publié ses premiers articles, elle apparaîtra ici.';root.append(empty);return}
+  for(const shop of shops){
+   const shopCategories=[...(categoryMap.get(shop.shop_id)||[])];const card=document.createElement('article');card.className='boutique-card';card.dataset.categories=shopCategories.join('|');
+   const mark=document.createElement('div');mark.className='boutique-mark';mark.textContent=(shop.shop_name||'D').trim().slice(0,1).toLocaleUpperCase('fr');
+   const body=document.createElement('div');body.className='boutique-card-body';const name=document.createElement('h3');name.textContent=shop.shop_name||'Boutique DROPI';
+   const desc=document.createElement('p');desc.textContent=shop.shop_description||'Découvrez les articles publiés par ce marchand.';
+   const tags=document.createElement('div');tags.className='dropi-shop-tags';
+   shopCategories.slice(0,3).forEach(category=>{const tag=document.createElement('span');tag.textContent=category;tags.append(tag)});
+   const verification=document.createElement('span');verification.className='dropi-shop-verification';verification.textContent='Certification non renseignée';
+   const count=document.createElement('small');count.textContent=Number(shop.published_products_count||0)+' article(s) disponible(s)';
+   const action=document.createElement('button');action.className='btn orange';action.textContent='Voir les articles →';action.addEventListener('click',()=>openBoutiqueProducts(shop.shop_id,shop.shop_name,shop));
+   body.append(name,desc,tags,verification,count,action);card.append(mark,body);root.append(card);
+  }
+  if(boutiqueCategoryFilter){root.querySelectorAll('.boutique-card').forEach(card=>card.hidden=!card.dataset.categories.split('|').includes(boutiqueCategoryFilter))}
  }catch(e){if(requestId!==boutiqueLoadSequence)return;console.error('DROPI boutiques:',e);status.textContent='Boutiques indisponibles';const msg=document.createElement('div');msg.className='notice';msg.textContent='Impossible de charger les boutiques pour le moment. Réessayez dans un instant.';root.append(msg)}
 }
 let currentBoutiqueRows=[];
