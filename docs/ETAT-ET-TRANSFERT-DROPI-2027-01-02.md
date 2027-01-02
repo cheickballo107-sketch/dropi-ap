@@ -153,3 +153,13 @@ Commit complémentaire de l'interface : `8d1ffc4ff2b0b2a3a9d308409cc85d8924d4de9
 - Les filtres ont été séparés pour faciliter les courses : **Fruits**, **Légumes**, **Tubercules**, **Huiles**, en plus des rayons déjà présents.
 - Commit : `30604271260b2d22f352868d7f9668b77b71003c6c8284138feaac66f5b71ef8`.
 - Les cartes de base restent non achetables tant que le prix, le fournisseur et le stock n'ont pas été confirmés.
+
+
+## Extension Supermarché — catalogue de base (2 janvier 2027)
+- Catalogue de préparation étendu à 51 fiches de produits courants.
+- Produits ajoutés : conserves (sardines, thon, tomate concentrée, maïs), riz, pâtes, sucre, farine, sel, lait en poudre, café, thé, boissons, légumineuses, arachides, bouillon, huiles, œufs et poulet.
+- Les fiches sont des modèles d'administration : prix et stock restent à renseigner, aucun chiffre n'est inventé et les fiches ne sont pas présentées comme des annonces de vendeurs déjà publiées.
+- Les unités indicatives sont proposées ; qualité/calibre/variété doivent être précisés par l'administrateur selon le lot (ex. mangues mûres/demi-mûres/vertes, calibre des pommes de terre).
+- Le catalogue inclut les produits alimentaires de base et reste séparé des annonces réelles publiées par les boutiques.
+- Commit catalogue : `227a5dbb649a379913e820728b96774cc0c53677bf6da34b3337a59aa0b0fc06`.
+- Commit qualité et images : `e3d6020f394c8dd317aff5b15bce6635215e8fe7c79af7e403483b32b5e893ed`.
