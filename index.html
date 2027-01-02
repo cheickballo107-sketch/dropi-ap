@@ -4483,7 +4483,7 @@ function countryText(p){return [p.country,p.country_name,p.origin_country,p.coun
 const aliases={'Europe':['europe','france','allemagne','italie','espagne','portugal','belgique','pays-bas','royaume-uni','suisse','turquie'],'Asie':['asie','chine','japon','coree','inde','vietnam','thailande','singapour'],'Amérique du Nord':['amerique du nord','etats-unis','usa','canada','mexique'],'Amérique du Sud':['amerique du sud','bresil','argentine','chili','colombie','perou'],'Moyen-Orient':['moyen-orient','emirats','dubai','arabie saoudite','qatar','liban'],'Océanie':['oceanie','australie','nouvelle-zelande']};
 function openCountry(region){
  const terms=aliases[region]||[region.toLowerCase()];navigate('marketplace').then(()=>{
-  const source=Array.isArray(window.products)?window.products:[];
+  const source=typeof products!=='undefined'&&Array.isArray(products)?products:(Array.isArray(window.products)?window.products:[]);
   const matches=source.filter(p=>{const hay=countryText(p);return terms.some(t=>hay.includes(t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()))});
   const input=document.getElementById('search');if(input)input.value='';
   if(typeof window.renderProducts==='function')window.renderProducts('products',matches);
