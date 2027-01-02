@@ -2005,7 +2005,7 @@ async function sendRecipeToSearch(){const r=recipeData[activeRecipe];const names
 
 function toggleDataMode(){const enabled=!document.body.classList.contains('low-data');document.body.classList.toggle('low-data',enabled);const b=$('dataModeBtn');if(b){b.setAttribute('aria-pressed',enabled?'true':'false');b.textContent=enabled?'Économie de données : activée':'Économie de données : désactivée'}try{localStorage.setItem('dropi_low_data',enabled?'1':'0')}catch(e){}}
 try{const saved=localStorage.getItem('dropi_low_data');if(saved==='0'){document.body.classList.remove('low-data');const b=$('dataModeBtn');if(b){b.setAttribute('aria-pressed','false');b.textContent='Économie de données : désactivée'}}else{document.body.classList.add('low-data')}}catch(e){document.body.classList.add('low-data')}
-async function navigate(name,boutiqueTerm=''){const protectedRoles={'seller-space':['seller'],'deliverer-space':['delivery'],'admin-space':['admin']};const allowed=protectedRoles[name];if(allowed&&(!currentUser||!currentProfile||!allowed.includes(currentProfile.role))){if(!currentUser){$('loginMessage').textContent='Connectez-vous avec un compte '+(name==='seller-space'?'vendeur':name==='deliverer-space'?'livreur':'administrateur')+' pour accéder à cet espace.';openLogin()}else{alert('Cet espace est réservé au profil autorisé.');showDashboard(currentUser,currentProfile)}return}document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const target=$('view-'+name);if(target)target.classList.add('active');document.querySelectorAll('#topnav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='marketplace'||name==='brands'||name==='watches'||name==='supermarket')await loadProducts();if(name==='boutiques')await loadBoutiques(boutiqueTerm);window.scrollTo({top:0,behavior:'smooth'})}
+async function navigate(name,boutiqueTerm=''){const protectedRoles={'seller-space':['seller'],'deliverer-space':['delivery'],'admin-space':['admin']};const allowed=protectedRoles[name];if(allowed&&(!currentUser||!currentProfile||!allowed.includes(currentProfile.role))){if(!currentUser){$('loginMessage').textContent='Connectez-vous avec un compte '+(name==='seller-space'?'vendeur':name==='deliverer-space'?'livreur':'administrateur')+' pour accéder à cet espace.';openLogin()}else{alert('Cet espace est réservé au profil autorisé.');showDashboard(currentUser,currentProfile)}return}document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const target=$('view-'+name);if(target)target.classList.add('active');document.querySelectorAll('#topnav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='supermarket'){if(dropiProductsLoadedOnce){window.searchDropiSupermarket?.()}else{loadProducts({marketOnly:true}).then(()=>window.searchDropiSupermarket?.()).catch(e=>console.warn('DROPI marché:',e))}}else if(name==='marketplace'||name==='brands'||name==='watches'){await loadProducts()}if(name==='boutiques')await loadBoutiques(boutiqueTerm);window.scrollTo({top:0,behavior:'auto'})}
 function openPortalSection(requiredRole,targetId){
  const role=currentProfile?.role;
  if(!currentUser||!role){$('loginMessage').textContent='Connectez-vous avec votre compte '+(requiredRole==='delivery'?'livreur':'vendeur')+' pour accéder à cette rubrique.';openLogin();return}
@@ -2082,7 +2082,8 @@ function renderProducts(rootId,list){
 }
 let dropiProductsLoadPromise=null;
 let dropiProductsLoadedOnce=false;
-async function loadProducts(){
+async function loadProducts(options={}){
+ const marketOnly=options.marketOnly===true;
  if(!db){
   $('catalogStatus').textContent='Supabase indisponible';
   $('homeCatalogStatus').textContent='Catalogue momentanément indisponible.';
@@ -2090,8 +2091,8 @@ async function loadProducts(){
   renderProducts('homeProducts',[]);
   return;
  }
- if(dropiProductsLoadedOnce){applySearch();return;}
- if(dropiProductsLoadPromise)return dropiProductsLoadPromise;
+ if(dropiProductsLoadedOnce){if(marketOnly)window.searchDropiSupermarket?.();else applySearch();return;}
+ if(dropiProductsLoadPromise)return dropiProductsLoadPromise.then(()=>{if(marketOnly)window.searchDropiSupermarket?.()});
  $('catalogStatus').textContent='Chargement du catalogue…';
  $('homeCatalogStatus').textContent='Préparation des produits…';
  $('homeProducts').setAttribute('aria-busy','true');
@@ -2110,7 +2111,7 @@ async function loadProducts(){
    products=(data||[]).map(p=>({...p,shop_name:p.shop_name||p.shops?.name||'Boutique DROPI',category_name:p.category_name||p.product_categories?.name||''}));
    dropiProductsLoadedOnce=true;
    $('catalogStatus').textContent=products.length+' produit(s) chargé(s)';
-   applySearch();
+   if(marketOnly){window.searchDropiSupermarket?.()}else{applySearch()}
   }catch(e){
    console.error('DROPI catalogue:',e);
    $('catalogStatus').textContent='Catalogue indisponible — réessayez.';
