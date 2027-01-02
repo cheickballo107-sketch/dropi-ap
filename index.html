@@ -2080,7 +2080,57 @@ function renderProducts(rootId,list){
  }
  if(!list.length){const empty=document.createElement('div');empty.className='notice';empty.textContent=rootId==='products'&&$('dropiPublicStorefront')?'Aucun article ne correspond à vos critères. Modifiez la recherche ou les filtres pour retrouver les articles de cette boutique.':'Aucun produit publié accessible actuellement. Les articles apparaîtront ici dès que les boutiques auront publié leurs offres.';root.append(empty)}
 }
-async function loadProducts(){if(!db){$('catalogStatus').textContent='Supabase indisponible';$('homeCatalogStatus').textContent='Catalogue momentanément indisponible.';$('homeProducts').setAttribute('aria-busy','false');renderProducts('homeProducts',[]);return}$('catalogStatus').textContent='Chargement…';try{const query=db.from('dropi_public_products').select('id,name,description,price,stock,shop_id,shop_name,category_name,image_urls,created_at,attributes').order('created_at',{ascending:false});const {data,error}=await Promise.race([query,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Délai de chargement dépassé après 15 secondes.')) ,15000))]);if(error)throw error;products=(data||[]).map(p=>({...p,shop_name:p.shops?.name||'Boutique DROPI',category_name:p.product_categories?.name||''}));$('catalogStatus').textContent=products.length+' produit(s) publié(s)';applySearch()}catch(e){console.error('DROPI catalogue:',e);$('catalogStatus').textContent='Catalogue indisponible — réessayez dans un instant.';$('homeCatalogStatus').textContent='Les articles ne peuvent pas être chargés pour le moment.';$('homeProducts').setAttribute('aria-busy','false');['products','homeProducts','brandProducts','watchProducts'].forEach(id=>{const root=$(id);if(!root)return;root.replaceChildren();const box=document.createElement('div');box.className='notice';box.textContent='Le catalogue est momentanément inaccessible. Vérifiez votre connexion puis réessayez.';const retry=document.createElement('button');retry.type='button';retry.className='btn orange';retry.style.marginTop='10px';retry.textContent='Réessayer';retry.addEventListener('click',()=>loadProducts());box.append(retry);root.append(box)})}}
+let dropiProductsLoadPromise=null;
+let dropiProductsLoadedOnce=false;
+async function loadProducts(){
+ if(!db){
+  $('catalogStatus').textContent='Supabase indisponible';
+  $('homeCatalogStatus').textContent='Catalogue momentanément indisponible.';
+  $('homeProducts').setAttribute('aria-busy','false');
+  renderProducts('homeProducts',[]);
+  return;
+ }
+ if(dropiProductsLoadedOnce){applySearch();return;}
+ if(dropiProductsLoadPromise)return dropiProductsLoadPromise;
+ $('catalogStatus').textContent='Chargement du catalogue…';
+ $('homeCatalogStatus').textContent='Préparation des produits…';
+ $('homeProducts').setAttribute('aria-busy','true');
+ const task=(async()=>{
+  try{
+   // Chargement borné : ne jamais demander tout le catalogue d'un seul coup.
+   const query=db.from('dropi_public_products')
+    .select('id,name,description,price,stock,shop_id,shop_name,category_name,image_urls,created_at,attributes')
+    .order('created_at',{ascending:false})
+    .limit(80);
+   const {data,error}=await Promise.race([
+    query,
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('Délai de chargement dépassé.')),10000))
+   ]);
+   if(error)throw error;
+   products=(data||[]).map(p=>({...p,shop_name:p.shop_name||p.shops?.name||'Boutique DROPI',category_name:p.category_name||p.product_categories?.name||''}));
+   dropiProductsLoadedOnce=true;
+   $('catalogStatus').textContent=products.length+' produit(s) chargé(s)';
+   applySearch();
+  }catch(e){
+   console.error('DROPI catalogue:',e);
+   $('catalogStatus').textContent='Catalogue indisponible — réessayez.';
+   $('homeCatalogStatus').textContent='Le catalogue ne répond pas. Vous pouvez réessayer.';
+   $('homeProducts').setAttribute('aria-busy','false');
+   ['products','homeProducts','brandProducts','watchProducts'].forEach(id=>{
+    const root=$(id);if(!root)return;
+    root.replaceChildren();
+    const box=document.createElement('div');box.className='notice';
+    box.textContent='Le catalogue est momentanément inaccessible. Vérifiez votre connexion puis réessayez.';
+    const retry=document.createElement('button');retry.type='button';retry.className='btn orange';
+    retry.style.marginTop='10px';retry.textContent='Réessayer';
+    retry.addEventListener('click',()=>{dropiProductsLoadedOnce=false;loadProducts()});
+    box.append(retry);root.append(box);
+   });
+  }finally{dropiProductsLoadPromise=null;}
+ })();
+ dropiProductsLoadPromise=task;
+ return task;
+}
 function normalizeDropiSearch(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim()}
 function inferDropiSearchIntent(query){
  const q=normalizeDropiSearch(query);
