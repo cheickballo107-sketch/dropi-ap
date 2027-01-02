@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "assets/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -21,10 +22,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
       - name: Prepare static site
         run: |
           mkdir -p _site
-          curl --fail --location --retry 3 "https://raw.githubusercontent.com/cheickballo107-sketch/dropi-ap/main/index.html" --output _site/index.html
+          cp index.html _site/index.html
+          if [ -d assets ]; then cp -R assets _site/assets; fi
           test -s _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
