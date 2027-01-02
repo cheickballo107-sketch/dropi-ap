@@ -1535,6 +1535,16 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
  .dropi-delivery-scene .dropi-story-doodles{width:min(100%,480px)!important;max-width:100%!important;max-height:none!important;height:auto!important;flex:none!important;object-fit:contain!important;object-position:center!important;margin:0 auto}
 }
 </style>
+
+<style id="dropi-product-quantity-v1">
+.dropi-order-quantity{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#4d4036;font-size:12px;font-weight:850}
+.dropi-order-quantity-controls{display:flex;align-items:center;gap:8px}
+.dropi-order-quantity-controls button{width:36px;height:36px;border:1px solid #e7d8cb;border-radius:10px;background:#fff7ef;color:#8c472b;font-size:20px;font-weight:800;cursor:pointer}
+.dropi-order-quantity-controls button:disabled{opacity:.35;cursor:not-allowed}
+.dropi-order-quantity-controls input{width:58px;height:36px;border:1px solid #e7d8cb;border-radius:10px;background:white;color:#30271f;text-align:center;font:700 14px inherit}
+.dropi-order-total{margin-top:10px;color:#80543c;font-size:13px;font-weight:850}
+.dropi-order-quantity-controls button:focus-visible,.dropi-order-quantity-controls input:focus-visible{outline:3px solid #d98b68;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -1822,19 +1832,21 @@ function openPortalSection(requiredRole,targetId){
 }
 function openLogin(){$('loginOverlay').classList.add('open');$('loginMessage').textContent=''}function closeLogin(){$('loginOverlay').classList.remove('open')}function closeWelcome(){const panel=$('welcomeOverlay');if(panel)panel.classList.remove('open');try{localStorage.setItem('dropi_intro_seen_v20','1')}catch(e){}}function showFirstVisit(){try{if(localStorage.getItem('dropi_intro_seen_v20')!=='1')window.setTimeout(()=>{$('welcomeOverlay')?.classList.add('open')},1450)}catch(e){}}
 function productPhotos(p){const raw=p.image_urls||p.images||p.image_url||p.photo_url||p.cover_image||p.image||p.thumbnail_url||[];const values=Array.isArray(raw)?raw:[raw];return [...new Set(values.map(v=>{if(v&&typeof v==='object')v=v.url||v.publicUrl||v.public_url||v.src;return typeof v==='string'&&/^https?:\/\//i.test(v.trim())?v.trim():''}).filter(Boolean))]}function productPhoto(p){return productPhotos(p)[0]||''}
-async function createOrderForProduct(product,button){
+async function createOrderForProduct(product,button,quantity=1){
  if(!db||!product?.id||!product?.shop_id){alert('Ce produit ne peut pas être commandé pour le moment.');return}
  if(!currentUser||currentProfile?.role!=='buyer'){
   $('loginMessage').textContent='Connectez-vous avec un compte acheteur pour commander.';
   openLogin();return;
  }
- if(Number(product.stock||0)<1){alert('Ce produit est actuellement indisponible.');return}
+ const stock=Number(product.stock||0);const qty=Number(quantity);
+ if(!Number.isInteger(qty)||qty<1||qty>stock){alert('La quantité demandée dépasse le stock disponible.');return}
  const rawPrice=product.price;const price=rawPrice===null||rawPrice===undefined||String(rawPrice).trim()===''?NaN:Number(rawPrice);
  if(!Number.isFinite(price)||price<0){alert('Le prix de cet article doit être confirmé par le commerçant avant de pouvoir créer une commande.');return}
- if(!window.confirm('Créer une commande pour « '+(product.name||'ce produit')+' » au prix de '+price.toLocaleString('fr-FR')+' FCFA ? Le paiement et les frais de livraison seront traités séparément.'))return;
+ const total=price*qty;
+ if(!window.confirm('Créer une commande pour « '+(product.name||'ce produit')+' » ?\\nQuantité : '+qty+'\\nPrix unitaire : '+price.toLocaleString('fr-FR')+' FCFA\\nSous-total : '+total.toLocaleString('fr-FR')+' FCFA\\nLe paiement et les frais de livraison seront traités séparément.'))return;
  button.disabled=true;button.textContent='Création…';
  try{
-  const {data,error}=await db.rpc('dropi_create_order',{p_shop_id:product.shop_id,p_items:[{product_id:product.id,quantity:1}]});
+  const {data,error}=await db.rpc('dropi_create_order',{p_shop_id:product.shop_id,p_items:[{product_id:product.id,quantity:qty}]});
   if(error)throw error;
   if(!data)throw new Error('La commande n’a pas été confirmée par le serveur.');
   alert('Commande créée avec succès. Référence : '+String(data).slice(0,8).toUpperCase()+'. Retrouvez-la dans votre espace acheteur.');
@@ -3792,9 +3804,21 @@ async function dropiOpenBoutiques(event){
   const status=document.createElement('span');status.className='dropi-product-detail-status'+(available?'':' unavailable');status.textContent=!stockKnown?'Disponibilité à confirmer':available?'Disponible · '+Number(p.stock)+' en stock':'Indisponible';
   const desc=document.createElement('p');desc.className='dropi-product-detail-description';desc.textContent=String(p.description||'Description non renseignée par la boutique.');
   info.append(kicker,title,shop,price,status,desc);
+  const quantityWrap=document.createElement('div');quantityWrap.className='dropi-order-quantity';
+  const quantityLabel=document.createElement('label');quantityLabel.textContent='Quantité';quantityLabel.htmlFor='dropiDetailQuantity';
+  const quantityControls=document.createElement('div');quantityControls.className='dropi-order-quantity-controls';
+  const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Diminuer la quantité');
+  const quantityInput=document.createElement('input');quantityInput.id='dropiDetailQuantity';quantityInput.type='number';quantityInput.min='1';quantityInput.max=String(Math.max(1,Number(p.stock)||1));quantityInput.step='1';quantityInput.value='1';quantityInput.inputMode='numeric';quantityInput.setAttribute('aria-label','Quantité à commander');
+  const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Augmenter la quantité');
+  quantityControls.append(minus,quantityInput,plus);quantityWrap.append(quantityLabel,quantityControls);
+  const total=document.createElement('div');total.className='dropi-order-total';total.setAttribute('aria-live','polite');
+  const refreshQuantity=()=>{let q=Number(quantityInput.value);if(!Number.isInteger(q)||q<1)q=1;if(q>Number(p.stock||0))q=Math.max(1,Number(p.stock)||1);quantityInput.value=String(q);total.textContent=Number.isFinite(priceValue)&&priceValue>=0?'Sous-total : '+(priceValue*q).toLocaleString('fr-FR')+' FCFA':'Prix à confirmer';minus.disabled=q<=1;plus.disabled=q>=Number(p.stock||0);order.disabled=!available||q>Number(p.stock||0)};
+  minus.addEventListener('click',()=>{quantityInput.value=String(Math.max(1,Number(quantityInput.value||1)-1));refreshQuantity()});
+  plus.addEventListener('click',()=>{quantityInput.value=String(Math.min(Number(p.stock||1),Number(quantityInput.value||1)+1));refreshQuantity()});
+  quantityInput.addEventListener('change',refreshQuantity);quantityInput.addEventListener('input',()=>{const q=Number(quantityInput.value);order.disabled=!available||!Number.isInteger(q)||q<1||q>Number(p.stock||0);if(Number.isInteger(q)&&q>=1&&q<=Number(p.stock||0))total.textContent='Sous-total : '+(priceValue*q).toLocaleString('fr-FR')+' FCFA'});
   const order=document.createElement('button');order.type='button';order.className='btn orange';order.textContent=available?'Commander':'Indisponible';order.disabled=!available;
-  if(available)order.addEventListener('click',()=>{closeDetails();const source=document.querySelector('[data-product-id="'+String(p.id).replace(/["\\]/g,'')+'"] .btn.orange');if(source)createOrderForProduct(p,source);else{const temporary=document.createElement('button');createOrderForProduct(p,temporary)}});
-  info.append(order);body.append(visual,info);content.append(body);
+  if(available)order.addEventListener('click',()=>{const q=Number(quantityInput.value);const source=document.querySelector('[data-product-id="'+String(p.id).replace(/["\\]/g,'')+'"] .btn.orange');closeDetails();if(source)createOrderForProduct(p,source,q);else{const temporary=document.createElement('button');createOrderForProduct(p,temporary,q)}});
+  info.append(quantityWrap,total,order);refreshQuantity();body.append(visual,info);content.append(body);
   overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();
  };
  close.addEventListener('click',closeDetails);
