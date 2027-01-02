@@ -15,7 +15,9 @@ const fixes={
  'riz local':'https://assets.st-note.com/img/1732171376-xgSjIuBwrDaGAVK2vHscLEkU.png?fit=bounds&height=2000&quality=85&width=2000',
  'riz local parfume':'https://assets.st-note.com/img/1732171376-xgSjIuBwrDaGAVK2vHscLEkU.png?fit=bounds&height=2000&quality=85&width=2000',
  'farine':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912',
- 'farine de ble':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912'
+ 'farine de ble':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912',
+ 'lentilles':'https://www.slenderkitchen.com/sites/default/files/styles/gsd-1x1/public/articles/lentils-1_0.jpg',
+ 'macaroni':'https://upload.wikimedia.org/wikipedia/commons/e/ea/Macaroni_closeup.jpg'
 };
 const fruits=[
  {name:'Goyaves',search:'goyave goyaves fruit tropical',unit:'kg / pièce',src:'https://images.unsplash.com/photo-1689996647327-5d263fbbc79d?auto=format&fit=crop&w=720&q=85'},
@@ -63,5 +65,5 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 const observer=new MutationObserver(()=>{if(root()&&!root().dataset.dropiMarketIntegrityReady){root().dataset.dropiMarketIntegrityReady='1';boot()}});
 if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
-const commerce=document.createElement('script');commerce.src='assets/dropi-commerce-upgrade-2027.js?v=20270102-wholesale-2';commerce.defer=true;document.head.append(commerce);
+/* Le catalogue commerce est chargé une seule fois par index.html avec un cache-buster explicite. */
 })();
