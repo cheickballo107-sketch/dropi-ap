@@ -78,8 +78,8 @@
 
     root.querySelectorAll('[data-af-query]').forEach(button => button.addEventListener('click', () => {
       const query = button.getAttribute('data-af-query') || '';
-      if (typeof window.categorySearch === 'function') window.categorySearch(query);
-      else if (typeof window.navigate === 'function') window.navigate('shop');
+      if (typeof categorySearch === 'function') categorySearch(query);
+      else if (typeof navigate === 'function') navigate('marketplace');
     }));
     root.querySelectorAll('[data-af-scroll]').forEach(button => button.addEventListener('click', () => {
       const target = document.getElementById(button.getAttribute('data-af-scroll'));
@@ -87,17 +87,17 @@
     }));
     const seller = root.querySelector('#af27-seller-access');
     if (seller) seller.addEventListener('click', () => {
-      if (!window.currentUser || !window.currentProfile) {
-        if (typeof window.openLogin === 'function') window.openLogin();
+      if (typeof currentUser === 'undefined' || !currentUser || typeof currentProfile === 'undefined' || !currentProfile) {
+        if (typeof openLogin === 'function') openLogin();
         const message = document.getElementById('loginMessage');
         if (message) message.textContent = 'Connectez-vous avec votre compte vendeur DROPI pour proposer vos créations.';
         return;
       }
-      if (window.currentProfile.role !== 'seller' && window.currentProfile.role !== 'admin') {
+      if (currentProfile.role !== 'seller' && currentProfile.role !== 'admin') {
         alert('La mise en vente nécessite un profil vendeur autorisé.');
         return;
       }
-      if (typeof window.navigate === 'function') window.navigate('seller-space');
+      if (typeof navigate === 'function') navigate('seller-space');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, {once:true});
