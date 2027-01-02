@@ -1586,6 +1586,33 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
 @media(max-width:760px){.home-categories-block .home-category-bar.photo-category-bar{gap:9px!important}.home-categories-block .home-category-bar.photo-category-bar button img{height:clamp(92px,26vw,128px)!important}}
 @media(max-width:390px){.home-categories-block .home-category-bar.photo-category-bar{gap:8px!important}.home-categories-block .home-category-bar.photo-category-bar button img{height:92px!important}.home-categories-block .home-category-bar.photo-category-bar button span{font-size:10.5px!important}}
 </style>
+<style id="dropi-africa-signature-restored-v1">
+#view-africa{color:#20382d;background:#f5efe3;padding:14px 0 38px}
+#view-africa .africa-hero{background:linear-gradient(135deg,#203b2e,#10251d);color:#fff;border-radius:28px;padding:clamp(28px,5vw,58px);margin:10px 0 30px;overflow:hidden}
+#view-africa .africa-kicker{color:#e8c77b;font-size:11px;letter-spacing:3px;font-weight:900;text-transform:uppercase}
+#view-africa .africa-hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-1.8px;max-width:760px;margin:18px 0}
+#view-africa .africa-hero p{font-size:clamp(15px,2vw,19px);line-height:1.8;color:#e8e9df;max-width:760px}
+#view-africa .africa-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+#view-africa .africa-actions button{border-radius:15px;padding:15px 20px;font-weight:850;border:1px solid #ffffff70}
+#view-africa .africa-primary{background:#fff;color:#1c392d}
+#view-africa .africa-secondary{background:#ffffff12;color:#fff}
+#view-africa .africa-section-label{font-size:11px;letter-spacing:3px;color:#9b6043;font-weight:900;text-transform:uppercase}
+#view-africa .africa-section-title{font: bold clamp(28px,4vw,42px)/1.1 Georgia,serif;margin:8px 0 22px;color:#1b3026}
+#view-africa .africa-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#view-africa .africa-card{position:relative;isolation:isolate;min-height:250px;border-radius:25px;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:white;background:#30483b;cursor:pointer;transition:transform .22s,box-shadow .22s}
+#view-africa .africa-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #20382d24}
+#view-africa .africa-card.has-photo{background-image:linear-gradient(0deg,rgba(12,24,19,.91),rgba(12,24,19,.05) 88%),var(--africa-photo);background-size:cover;background-position:center}
+#view-africa .africa-card .africa-card-kicker{font-size:10px;letter-spacing:2px;color:#f1d17e;font-weight:900;text-transform:uppercase;margin-bottom:9px}
+#view-africa .africa-card h3{font: bold clamp(24px,3vw,34px)/1.04 Georgia,serif;margin:0 0 12px;max-width:340px}
+#view-africa .africa-card p{font-size:14px;line-height:1.6;color:#f4f2e9;margin:0;max-width:440px}
+#view-africa .africa-style{margin-top:28px;border:1px solid #e3d9c8;border-radius:28px;background:#f0eadc;padding:clamp(24px,4vw,38px);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+#view-africa .africa-style .africa-section-title{font-size:clamp(32px,4.5vw,48px);max-width:570px;margin:10px 0}
+#view-africa .africa-style p{color:#777267;line-height:1.8;max-width:650px}
+#view-africa .africa-style-mark{width:76px;height:76px;border-radius:24px;background:#173b2c;color:#e8c77b;display:grid;place-items:center;font-size:42px}
+@media(max-width:620px){#view-africa{padding-top:8px}#view-africa .africa-hero{border-radius:24px;margin:8px 0 24px;padding:28px 23px}#view-africa .africa-categories{gap:10px}#view-africa .africa-card{min-height:205px;padding:15px;border-radius:21px}#view-africa .africa-card h3{font-size:clamp(20px,5.4vw,27px)}#view-africa .africa-card p{font-size:12px;line-height:1.5}#view-africa .africa-card .africa-card-kicker{font-size:9px;letter-spacing:1.2px}#view-africa .africa-style{grid-template-columns:1fr auto;gap:10px;padding:22px 18px}#view-africa .africa-style-mark{width:56px;height:56px;border-radius:18px;font-size:30px}}
+@media(max-width:370px){#view-africa .africa-card{min-height:190px;padding:12px}#view-africa .africa-card p{font-size:11px}}
+</style>
+
 </head>
 <body>
 
@@ -1687,7 +1714,30 @@ nav.mainnav button.active,nav.mainnav button:hover{background:#f7e8dc;color:#b65
  <section class="other-commerce-results" aria-live="polite"><div class="section-head"><h2>Articles correspondants</h2><span class="muted" id="otherCommerceResultCount">Lancez une recherche pour voir les articles.</span></div><div class="product-grid" id="otherCommerceResults"></div></section>
 </div>
 <div class="view" id="view-explore"><div class="pageintro"><div class="kicker">Découvrir autrement</div><h1>Exploration DROPI</h1><p class="muted">Choisissez une catégorie pour retrouver directement les articles qui vous intéressent.</p></div><div class="category-grid" id="exploreCats"></div><div class="notice">Les cartes guident vers les catégories du catalogue. Les produits et prix affichés proviennent des données réellement publiées par les vendeurs.</div></div>
-<div class="view" id="view-africa" aria-label="Univers Afrique"></div>
+<div class="view" id="view-africa" aria-label="Univers Afrique">
+<section class="africa-hero">
+<div class="africa-kicker">DROPI · AFRIQUE & TRADITIONS</div>
+<h1>Nos traditions.<br>Nos créations.<br>Notre Afrique.</h1>
+<p>Découvrez et achetez les créations du continent : bijoux traditionnels, pagnes, chaussures artisanales, tenues, masques et accessoires de festivals. Chaque produit doit raconter son pays et son savoir-faire.</p>
+<div class="africa-actions"><button class="africa-primary" type="button" onclick="navigate('marketplace')">Explorer les produits africains</button><button class="africa-secondary" type="button" onclick="document.getElementById('dropiAfricaCategories').scrollIntoView({behavior:'smooth'})">Explorer les catégories</button></div>
+</section>
+<section aria-label="Catégories africaines"><div class="africa-section-label">DES PRODUITS QUI NOUS RESSEMBLENT</div><h2 class="africa-section-title">Explorez les catégories</h2>
+<div class="africa-categories" id="dropiAfricaCategories">
+<article class="africa-card" onclick="navigate('marketplace')"><div class="africa-card-kicker">TENUES & PARURES</div><h3>Mode traditionnelle</h3><p>Boubous, ensembles, robes en pagne, kita et tenues de cérémonie.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">TISSAGES & ÉTOFFES</div><h3>Pagnes & textiles</h3><p>Wax, kita, kenté, bogolan, adiré et tissus tissés à la main.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">PERLES & MÉTAUX</div><h3>Bracelets & bijoux</h3><p>Bracelets traditionnels, chaînes, colliers, perles et parures.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">CUIR & TRESSAGE</div><h3>Chaussures africaines</h3><p>Sandales en cuir, chaussures perlées et créations artisanales.</p></article>
+<article class="africa-card"><div class="africa-card-kicker">SCULPTURE & SAVOIR-FAIRE</div><h3>Masques & artisanat</h3><p>Masques, sculptures, poteries, vannerie et objets façonnés.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">FÊTES & TRADITIONS</div><h3>Festivals & cérémonies</h3><p>Accessoires de danse, costumes de fête, parures et objets de cérémonie.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">ÉPICERIE AFRICAINE</div><h3 save="x">Saveurs & terroirs</h3><p>Bissap, gingembre, fonio, attiéké déshydraté, épices, miel et produits du terroir.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">RITUELS DE BEAUTÉ</div><h3>Beauté & soins naturels</h3><p>Beurre de karité, savon noir, huiles végétales, poudres et soins capillaires.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">FIBRES NATURELLES</div><h3>Vannerie & rangement</h3><p>Paniers Bolga, corbeilles, nattes, éventails, sacs tressés et rangements en raphia.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">CUISINE TRADITIONNELLE</div><h3>Cuisine & ustensiles</h3><p>Mortiers, pilons, bols en terre, cuillères en bois, plateaux et accessoires de service.</p></article>
+<article class="africa-card"><div class="africa-card-kicker">TRANSMISSION</div><h3>Jeux, livres & enfance</h3><p>Awalé, jeux traditionnels, poupées en tissu, livres jeunesse et cartes de langues africaines.</p></article>
+<article class="africa-card has-photo" style="--africa-photo:url('https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1000&q=85')" onclick="navigate('marketplace')"><div class="africa-card-kicker">CRÉATIONS PERSONNALISÉES</div><h3>Cadeaux & pièces uniques</h3><p>Coffrets découverte, objets gravés, souvenirs de villes, cadeaux d’entreprise et pièces sur commande.</p></article>
+</div></section>
+<section class="africa-style"><div><div class="africa-section-label">VOTRE CONSEILLER DE STYLE</div><h2 class="africa-section-title">Composez une tenue qui vous ressemble.</h2><p>Associez librement les tissus et inspirations de différentes régions. Vous pouvez demander un ensemble complet ou choisir chaque pièce vous-même.</p></div><div class="africa-style-mark" aria-hidden="true">✳</div></section>
+</div>
 <div class="view" id="view-world"><div class="pageintro"><div class="kicker">Tendances & lifestyle</div><h1>Mode & lifestyle mondial</h1><p class="muted">Les essentiels du quotidien et les tendances internationales.</p></div><div class="category-grid" id="worldCats"></div></div>
 <div class="view" id="view-marketplace"><div class="pageintro"><div class="kicker">Acheter en ligne</div><h1>Tous les produits</h1><p class="muted">Parcourez les articles réellement publiés par les marchands DROPI.</p></div>
 <div class="market-intro"><div class="market-promo"><span class="pulse-label">À explorer</span><b>Les nouveautés des boutiques</b><small>Découvrez les sélections disponibles sur DROPI.</small></div><div class="market-promo alt"><span class="pulse-label">Votre style</span><b>Chaussures & sneakers</b><small>Parcourez les univers par budget et style.</small></div></div>
