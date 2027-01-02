@@ -371,3 +371,62 @@
   `;
   document.head.appendChild(css);
 })();
+
+
+/* DROPI Africa — repères culturels et provenance des créations (V7) */
+(() => {
+  if (window.__dropiAfricaProvenanceV7) return;
+  window.__dropiAfricaProvenanceV7 = true;
+  const css = document.createElement('style');
+  css.id = 'dropi-africa-provenance-v7-style';
+  css.textContent = `
+    #view-africa .dropi-africa-provenance{
+      margin:26px 0 30px;padding:clamp(18px,3vw,27px);
+      border:1px solid #c99b5c;border-radius:17px;
+      background:linear-gradient(135deg,#18382b 0%,#254b37 58%,#70432e 100%);
+      color:#fff;box-shadow:0 12px 28px rgba(59,39,25,.15);position:relative;overflow:hidden;
+    }
+    #view-africa .dropi-africa-provenance:after{
+      content:"";position:absolute;right:-35px;top:-50px;width:170px;height:170px;
+      border:2px solid rgba(239,198,119,.55);transform:rotate(45deg);
+      box-shadow:0 0 0 13px rgba(239,198,119,.07),0 0 0 28px rgba(239,198,119,.05);
+      pointer-events:none;
+    }
+    #view-africa .dropi-africa-provenance .kicker{color:#efc677;letter-spacing:1.7px}
+    #view-africa .dropi-africa-provenance h2{position:relative;z-index:1;margin:7px 0 8px;color:#fff;font:700 clamp(22px,3vw,30px)/1.12 Georgia,serif}
+    #view-africa .dropi-africa-provenance>p{position:relative;z-index:1;max-width:760px;margin:0;color:rgba(255,255,255,.83);font-size:12px;line-height:1.7}
+    #view-africa .dropi-africa-provenance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px;position:relative;z-index:1}
+    #view-africa .dropi-africa-provenance-item{padding:13px;border:1px solid rgba(239,198,119,.35);border-radius:12px;background:rgba(255,248,230,.09)}
+    #view-africa .dropi-africa-provenance-item b{display:block;margin-bottom:5px;color:#f2d28e;font-size:12px}
+    #view-africa .dropi-africa-provenance-item span{display:block;color:rgba(255,255,255,.82);font-size:10px;line-height:1.55}
+    #view-africa .dropi-africa-provenance-note{margin-top:13px;padding:10px 12px;border-left:3px solid #e6b65f;background:rgba(255,255,255,.08);color:#fff4df;font-size:10px;line-height:1.6}
+    @media(max-width:650px){#view-africa .dropi-africa-provenance-grid{grid-template-columns:1fr}#view-africa .dropi-africa-provenance:after{width:115px;height:115px;right:-48px;top:-40px}}
+  `;
+  document.head.appendChild(css);
+  function addProvenanceGuide(){
+    const root=document.getElementById('view-africa');
+    if(!root || root.querySelector('.dropi-africa-provenance')) return;
+    const heading=[...root.querySelectorAll('.culture-heading')].find(el=>/traditions ivoiriennes à l’honneur/i.test(el.textContent));
+    if(!heading) return;
+    const panel=document.createElement('section');
+    panel.className='dropi-africa-provenance';
+    panel.setAttribute('aria-label','Repères pour présenter l’origine des créations');
+    panel.innerHTML=`
+      <div class="kicker">L’ORIGINE AVANT TOUT</div>
+      <h2>Chaque création a son histoire.</h2>
+      <p>DROPI veut mettre en valeur les cultures sans les confondre. Une pièce doit être présentée avec son origine réelle et les informations données par son créateur ou son vendeur.</p>
+      <div class="dropi-africa-provenance-grid">
+        <div class="dropi-africa-provenance-item"><b>01 · Le lieu</b><span>Pays, région ou localité de fabrication, lorsqu’ils sont connus.</span></div>
+        <div class="dropi-africa-provenance-item"><b>02 · Le savoir-faire</b><span>Technique, matière et nom de la création, selon les indications vérifiables de l’artisan.</span></div>
+        <div class="dropi-africa-provenance-item"><b>03 · Le contexte</b><span>Usage quotidien, cérémonie ou fête, uniquement si le créateur le confirme.</span></div>
+      </div>
+      <div class="dropi-africa-provenance-note">Les motifs décoratifs de cette page sont des illustrations d’ambiance. Ils ne sont pas présentés comme des symboles authentiques d’une communauté précise.</div>
+    `;
+    heading.insertAdjacentElement('beforebegin',panel);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addProvenanceGuide,{once:true});
+  else addProvenanceGuide();
+  const observer=new MutationObserver(addProvenanceGuide);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  window.setTimeout(()=>observer.disconnect(),12000);
+})();
