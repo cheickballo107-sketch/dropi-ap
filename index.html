@@ -2026,10 +2026,16 @@ async function navigate(name,boutiqueTerm=''){
    if(status)status.textContent='Le catalogue rencontre un problème. Vous pouvez réessayer.';
   }
  }else if(name==='supermarket'){
-  try{
-   if(dropiProductsLoadedOnce){window.searchDropiSupermarket?.()}
-   else{await loadProducts({marketOnly:true});window.searchDropiSupermarket?.()}
-  }catch(error){console.error('DROPI marché:',error);const status=$('supermarketStatus');if(status)status.textContent='Le catalogue du marché est momentanément indisponible. Réessayez.'}
+  // Afficher immédiatement le marché : le chargement réseau ne doit jamais bloquer la navigation.
+  window.searchDropiSupermarket?.();
+  if(!dropiProductsLoadedOnce&&!dropiProductsLoadPromise){
+   const status=$('supermarketStatus');
+   if(status)status.textContent='Chargement des annonces disponibles… Les produits de base restent accessibles.';
+   Promise.resolve().then(()=>loadProducts({marketOnly:true})).catch(error=>{
+    console.error('DROPI marché:',error);
+    if(status)status.textContent='Les annonces en ligne sont momentanément indisponibles. Les produits de base restent consultables.';
+   });
+  }
  }else if(name==='boutiques'){
   try{await loadBoutiques(boutiqueTerm)}catch(error){console.error('DROPI boutiques:',error)}
  }
