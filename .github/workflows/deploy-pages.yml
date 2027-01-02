@@ -22,14 +22,26 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
       - name: Prepare static site
         run: |
-          mkdir -p _site
-          cp index.html _site/index.html
-          if [ -d assets ]; then cp -R assets _site/assets; fi
+          mkdir -p _site/assets
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/cheickballo107-sketch/dropi-ap/main/index.html" --output _site/index.html
+          curl --fail --location --retry 3 "https://api.github.com/repos/cheickballo107-sketch/dropi-ap/contents/assets?ref=main" --output /tmp/dropi-assets.json
+          python3 - <<'PY'
+          import json, pathlib, urllib.request
+          assets = json.loads(pathlib.Path('/tmp/dropi-assets.json').read_text())
+          for item in assets:
+              if item.get('type') != 'file':
+                  continue
+              url = item.get('download_url')
+              if not url:
+                  continue
+              target = pathlib.Path('_site/assets') / item['name']
+              urllib.request.urlretrieve(url, target)
+              print(f"Downloaded {item['name']} ({target.stat().st_size} bytes)")
+          PY
           test -s _site/index.html
+          test -s _site/assets/dropi-africa-universe-v1.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
