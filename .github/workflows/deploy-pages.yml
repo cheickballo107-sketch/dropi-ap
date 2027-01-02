@@ -22,23 +22,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Prepare static site
+      - name: Prepare static site and referenced assets
+        shell: bash
         run: |
           mkdir -p _site/assets
           curl --fail --location --retry 3 "https://raw.githubusercontent.com/cheickballo107-sketch/dropi-ap/main/index.html" --output _site/index.html
-          curl --fail --location --retry 3 "https://api.github.com/repos/cheickballo107-sketch/dropi-ap/contents/assets?ref=main" --output /tmp/dropi-assets.json
           python3 - <<'PY'
-          import json, pathlib, urllib.request
-          assets = json.loads(pathlib.Path('/tmp/dropi-assets.json').read_text())
-          for item in assets:
-              if item.get('type') != 'file':
-                  continue
-              url = item.get('download_url')
-              if not url:
-                  continue
-              target = pathlib.Path('_site/assets') / item['name']
-              urllib.request.urlretrieve(url, target)
-              print(f"Downloaded {item['name']} ({target.stat().st_size} bytes)")
+          import pathlib, re, subprocess
+          html = pathlib.Path('_site/index.html').read_text()
+          assets = sorted(set(re.findall(r"""assets/[^"'<\\s)]+""", html)))
+          for asset in assets:
+              asset = asset.split('?', 1)[0]
+              target = pathlib.Path('_site') / asset
+              target.parent.mkdir(parents=True, exist_ok=True)
+              url = 'https://raw.githubusercontent.com/cheickballo107-sketch/dropi-ap/main/' + asset
+              subprocess.run(['curl', '--fail', '--location', '--retry', '3', url, '--output', str(target)], check=True)
+              print(f"Downloaded {asset} ({target.stat().st_size} bytes)")
           PY
           test -s _site/index.html
           test -s _site/assets/dropi-africa-universe-v1.js
