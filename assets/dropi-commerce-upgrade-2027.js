@@ -22,11 +22,11 @@ const packOptions={
 'Sucre':['1 kg','5 kg','25 kg','50 kg'],'Sel':['250 g','500 g','1 kg','5 kg','25 kg'],'Pâtes alimentaires':['500 g','1 kg','carton'],
 'Haricot':['1 kg','5 kg','25 kg'],'Haricots rouges':['1 kg','5 kg','25 kg'],'Haricots blancs':['1 kg','5 kg','25 kg'],'Arachide':['250 g','1 kg','5 kg','25 kg'],
 'Huile de palme':['1 litre','5 litres','20 litres'],'Huile végétale':['1 litre','5 litres','20 litres'],
-'Poulet':['1 kg','carton'],'Viande de bœuf':['1 kg','5 kg'],'Poisson frais':['1 kg','caisse'],'Œufs':['plateau de 30','plateau de อล'],
+'Poulet':['1 kg','carton'],'Viande de bœuf':['1 kg','5 kg'],'Poisson frais':['1 kg','caisse'],'Œufs':['plateau de 30','plateau de 60'],
 'Eau minérale':['unité','pack de 6','carton'],'Jus de fruits':['unité','pack de 6','carton'],
 'Lessive':['sachet','carton'],'Savon':['unité','carton']
 };
-const wholesaleGroups=new Set(['Épicerie','Vivriers','Boissons','Boucherie & poissonnerie']);
+const wholesaleGroups=new Set(['Épicerie','Vivriers','Boissons','Boucherie & poissonnerie','Légumes']);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function installMarket(){
  const view=$('view-marketplace');if(!view||$('dropi-rayons-2027'))return;
