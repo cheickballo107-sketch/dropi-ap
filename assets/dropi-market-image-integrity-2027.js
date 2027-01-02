@@ -12,7 +12,10 @@ const fixes={
  'aubergine':'https://images.unsplash.com/photo-1692958208966-9e7bbf3cd12f?auto=format&fit=crop&w=720&q=85',
  'aubergines':'https://images.unsplash.com/photo-1692958208966-9e7bbf3cd12f?auto=format&fit=crop&w=720&q=85',
  'riz':'https://assets.st-note.com/img/1732171376-xgSjIuBwrDaGAVK2vHscLEkU.png?fit=bounds&height=2000&quality=85&width=2000',
- 'farine':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912'
+ 'riz local':'https://assets.st-note.com/img/1732171376-xgSjIuBwrDaGAVK2vHscLEkU.png?fit=bounds&height=2000&quality=85&width=2000',
+ 'riz local parfume':'https://assets.st-note.com/img/1732171376-xgSjIuBwrDaGAVK2vHscLEkU.png?fit=bounds&height=2000&quality=85&width=2000',
+ 'farine':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912',
+ 'farine de ble':'https://hip2save.com/wp-content/uploads/2023/12/aldi-bakers-corner-flour.jpg?resize=912%2C684&strip=all&w=912'
 };
 const fruits=[
  {name:'Goyaves',search:'goyave goyaves fruit tropical',unit:'kg / pièce',src:'https://images.unsplash.com/photo-1689996647327-5d263fbbc79d?auto=format&fit=crop&w=720&q=85'},
