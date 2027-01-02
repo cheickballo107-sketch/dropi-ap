@@ -7,7 +7,7 @@ const img=(src)=>src+(src.includes('?')?'&':'?')+'auto=format&fit=crop&w=720&q=8
 const fixes={
  'pommes de terre':'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=720&q=85',
  'citrons':'https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=720&q=85',
- 'tomate':'https://image.popmama.com/post/20260304/upload_020661a029d36d8771df1a390aebccd5_fe0a0416-3fb5-4d4e-b360-a5c1d9600a8a.jpg',
+ 'tomate':'https://images.unsplash.com/photo-1467020323552-36f7bf0e30e6?auto=format&fit=crop&w=720&q=85',
  'tomates':'https://image.popmama.com/post/20260304/upload_020661a029d36d8771df1a390aebccd5_fe0a0416-3fb5-4d4e-b360-a5c1d9600a8a.jpg',
  'aubergine':'https://img.povar.ru/uploads/59/28/af/08/bazilik-855383.jpg',
  'aubergines':'https://img.povar.ru/uploads/59/28/af/08/bazilik-855383.jpg',
@@ -60,4 +60,5 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 const observer=new MutationObserver(()=>{if(root()&&!root().dataset.dropiMarketIntegrityReady){root().dataset.dropiMarketIntegrityReady='1';boot()}});
 if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
+const commerce=document.createElement('script');commerce.src='assets/dropi-commerce-upgrade-2027.js?v=20270102-wholesale-2';commerce.defer=true;document.head.append(commerce);
 })();
