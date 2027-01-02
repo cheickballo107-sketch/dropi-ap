@@ -150,3 +150,114 @@
   observer.observe(document.documentElement,{childList:true,subtree:true});
   window.setTimeout(()=>observer.disconnect(),12000);
 })();
+
+
+/* DROPI Africa — immersion patrimoniale : décor illustré, couleurs et motifs */
+(() => {
+  if (window.__dropiAfricaImmersionV4) return;
+  window.__dropiAfricaImmersionV4 = true;
+  const css = document.createElement('style');
+  css.id = 'dropi-africa-immersion-v4-style';
+  css.textContent = `
+    /* Cette ambiance ne touche qu'à l'univers Afrique. */
+    #view-africa{
+      --af-terracotta:#a94f32;--af-sun:#e3ad43;--af-indigo:#263d58;
+      --af-leaf:#315b42;--af-clay:#713b2b;--af-cream:#fff4df;
+      position:relative;isolation:isolate;overflow:hidden;
+      padding:16px clamp(10px,2vw,22px) 38px;border-radius:25px;
+      background:
+        radial-gradient(ellipse at 8% 8%,rgba(229,173,67,.24),transparent 26%),
+        radial-gradient(ellipse at 94% 19%,rgba(49,91,66,.20),transparent 24%),
+        radial-gradient(ellipse at 4% 72%,rgba(169,79,50,.16),transparent 25%),
+        linear-gradient(145deg,#f4e2c3 0%,#fff3dc 34%,#e8d0a8 72%,#f6e6c9 100%);
+      box-shadow:inset 0 0 0 1px rgba(119,70,39,.16);
+    }
+    #view-africa:before{
+      content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.42;
+      background-image:
+        repeating-linear-gradient(0deg,transparent 0 34px,rgba(126,65,39,.07) 34px 36px,transparent 36px 68px),
+        repeating-linear-gradient(90deg,transparent 0 34px,rgba(126,65,39,.055) 34px 36px,transparent 36px 68px),
+        radial-gradient(circle at 50% 50%,rgba(255,255,255,.42) 0 2px,transparent 3px);
+      background-size:auto,auto,18px 18px;
+    }
+    #view-africa:after{
+      content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:0;width:min(36vw,370px);height:100%;
+      opacity:.20;background:
+        repeating-linear-gradient(45deg,transparent 0 12px,#9b4b31 12px 15px,transparent 15px 27px),
+        repeating-linear-gradient(-45deg,transparent 0 17px,#d39b37 17px 20px,transparent 20px 35px);
+      mask-image:linear-gradient(180deg,#000,transparent 80%);
+    }
+    #view-africa .pageintro{
+      min-height:265px;display:flex;flex-direction:column;justify-content:center;
+      border:2px solid #d7a34e!important;border-radius:20px!important;
+      background:
+        radial-gradient(circle at 83% 30%,rgba(233,185,87,.22) 0 7%,transparent 7.5%),
+        radial-gradient(circle at 83% 30%,transparent 0 12%,rgba(233,185,87,.30) 12.2% 12.7%,transparent 13%),
+        linear-gradient(112deg,#17372b 0%,#28513b 48%,#78432d 100%)!important;
+      box-shadow:0 15px 35px rgba(68,43,25,.18),inset 0 0 0 5px rgba(242,205,132,.09);
+    }
+    #view-africa .pageintro:before{
+      opacity:.36!important;mask-image:none!important;
+      background:
+        repeating-linear-gradient(45deg,transparent 0 12px,#e4b85e 12px 14px,transparent 14px 27px),
+        repeating-linear-gradient(-45deg,transparent 0 18px,#e7d3a6 18px 20px,transparent 20px 37px),
+        radial-gradient(circle at 80% 35%,#d88a42 0 2px,transparent 3px)!important;
+      background-size:auto,auto,16px 16px!important;
+    }
+    #view-africa .pageintro:after{
+      right:-36px!important;bottom:-132px!important;width:310px!important;height:310px!important;
+      border:3px solid rgba(235,190,101,.7)!important;
+      box-shadow:0 0 0 12px rgba(235,190,101,.12),0 0 0 28px rgba(235,190,101,.10),0 0 0 48px rgba(235,190,101,.08)!important;
+    }
+    #view-africa .dropi-africa-intro{
+      position:relative;overflow:hidden;border:1px solid #c58b4b!important;
+      background:linear-gradient(115deg,#fff4df 0%,#f0d7ae 56%,#f8e9ce 100%)!important;
+      box-shadow:0 12px 30px rgba(89,54,30,.12)!important;
+    }
+    #view-africa .dropi-africa-intro:after{
+      content:"";position:absolute;right:18px;bottom:-30px;width:125px;height:125px;opacity:.20;
+      border:10px double #9d4c31;transform:rotate(45deg);pointer-events:none;
+    }
+    #view-africa .dropi-africa-intro:before{
+      content:"";position:absolute;right:58px;bottom:10px;width:48px;height:48px;opacity:.34;
+      background:repeating-linear-gradient(0deg,#a54f32 0 4px,transparent 4px 9px);
+      clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+    }
+    #view-africa .dropi-africa-entry{
+      min-height:205px!important;border:2px solid #c18a4a!important;border-radius:15px!important;
+      box-shadow:0 9px 22px rgba(71,43,25,.15);background-color:#6b4933;
+    }
+    #view-africa .dropi-africa-entry:after{
+      background:linear-gradient(180deg,rgba(22,36,27,.02) 5%,rgba(22,36,27,.88) 100%)!important;
+    }
+    #view-africa .dropi-africa-entry span{font-family:Georgia,serif;font-size:16px!important}
+    #view-africa .culture-heading,#view-africa .ivory-hero,#view-africa .festival-shop,
+    #view-africa .seller-tradition,#view-africa .ethnic-card,#view-africa .tradition-shop{
+      box-shadow:0 9px 24px rgba(78,49,28,.09);
+    }
+    #view-africa .culture-heading{padding:15px 17px;border-left:5px solid #b45b35;border-radius:0 13px 13px 0;background:linear-gradient(90deg,#f1d7ae,#fff3df 75%)}
+    #view-africa .ethnic-card{background:linear-gradient(145deg,#fffaf0,#f0dfc2)!important;border:1px solid #d3a66b!important}
+    #view-africa .tradition-shop{background:linear-gradient(135deg,#f9e8c9,#fff8e9)!important}
+    #view-africa .festival-shop{background:linear-gradient(115deg,#e9c47f,#f8e9cb 55%,#d7a06b)!important}
+    #view-africa .seller-tradition{
+      border:2px solid #d7ad62!important;
+      background:
+        repeating-linear-gradient(135deg,rgba(226,184,98,.09) 0 9px,transparent 9px 19px),
+        linear-gradient(115deg,#17382b,#31553d 58%,#75422d)!important;
+    }
+    #view-africa .dropi-africa-origin{
+      border-left-color:#bd6a37!important;
+      background:linear-gradient(100deg,#fff0d8,#f4dfbd)!important;
+      color:#59402e!important;
+    }
+    #view-africa .dropi-africa-origin strong{color:#733d29!important}
+    @media(max-width:760px){
+      #view-africa{padding:9px 8px 25px;border-radius:17px}
+      #view-africa .pageintro{min-height:245px!important}
+      #view-africa .dropi-africa-entry{min-height:168px!important}
+    }
+    @media(max-width:390px){#view-africa .dropi-africa-entry{min-height:145px!important}}
+    @media(prefers-reduced-motion:reduce){#view-africa *{animation:none!important;transition:none!important}}
+  `;
+  document.head.appendChild(css);
+})();
