@@ -114,3 +114,12 @@ Commit complémentaire de l'interface : `8d1ffc4ff2b0b2a3a9d308409cc85d8924d4de9
 ### Contrôle de publication
 - Le commit précédent `440150767d57314e49a545866519a14bf542238c13e9bad5d5283926ac2e80a9` a bien terminé son workflow GitHub Pages avec succès.
 - Le commit d'extension Mode ci-dessus vient d'être écrit sur `main`. Son workflow de déploiement doit être contrôlé avant d'affirmer que cette dernière extension est visible publiquement.
+
+
+### Audit global supplémentaire des visuels — 2 janvier 2027
+- Après extension des cartes Mode, un contrôle de l'ensemble des références photographiques de `index.html` a révélé plusieurs réutilisations entre rubriques.
+- Les visuels répétés ont été remplacés par de nouvelles photographies Unsplash distinctes : défilé de mode avec accessoires, duo éditorial en studio, mode africaine contemporaine et présentation de produits de soin.
+- Les nouvelles photographies ont été choisies sur des pages Unsplash indiquant une utilisation gratuite sous licence Unsplash.
+- Dernier commit de remplacement des photos : `40ea8a200780e68f2042f72e1783a209e8f989e95475b25d484e70e55e74ec8f`.
+- Contrôle automatisé du code source après correction : **82 références photo Unsplash, 82 identifiants distincts, aucun identifiant répété** dans `index.html`.
+- Ce contrôle confirme l'absence de doublons d'identifiants dans le HTML source ; il ne remplace pas le contrôle visuel du chargement réel des images sur Android, iPhone et ordinateur.
